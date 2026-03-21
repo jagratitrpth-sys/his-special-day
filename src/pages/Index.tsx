@@ -1,10 +1,35 @@
-import { motion } from "framer-motion";
+import { useState, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import { Clock, Gift, Star, Heart, Music } from "lucide-react";
 import nightBg from "@/assets/night-bg.jpg";
 import StarField from "@/components/StarField";
+import Confetti from "@/components/Confetti";
+
+const giftItems = [
+  { id: "clock", icon: Clock, label: "A Song For You", route: "/darkhaast", color: "hsl(42 80% 55%)" },
+  { id: "placeholder1", icon: Gift, label: "Coming Soon", route: null, color: "hsl(205 65% 62%)" },
+  { id: "placeholder2", icon: Star, label: "Coming Soon", route: null, color: "hsl(280 50% 60%)" },
+  { id: "placeholder3", icon: Heart, label: "Coming Soon", route: null, color: "hsl(340 50% 55%)" },
+  { id: "placeholder4", icon: Music, label: "Coming Soon", route: null, color: "hsl(42 70% 75%)" },
+];
 
 const Index = () => {
   const navigate = useNavigate();
+  const [isOpen, setIsOpen] = useState(false);
+  const [showConfetti, setShowConfetti] = useState(false);
+  const [hoverSparks, setHoverSparks] = useState(false);
+
+  const handleUnwrap = useCallback(() => {
+    if (isOpen) return;
+    setIsOpen(true);
+    setShowConfetti(true);
+    setTimeout(() => setShowConfetti(false), 1200);
+  }, [isOpen]);
+
+  const handleGiftClick = (route: string | null) => {
+    if (route) navigate(route);
+  };
 
   return (
     <div
@@ -38,106 +63,185 @@ const Index = () => {
         </motion.p>
       </motion.div>
 
-      {/* Big Gift Box */}
+      {/* Gift Box */}
       <motion.div
-        className="relative z-20 cursor-pointer group"
+        className="relative z-20"
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 1.2, duration: 0.8, type: "spring" }}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={() => navigate("/letter")}
+        onHoverStart={() => setHoverSparks(true)}
+        onHoverEnd={() => setHoverSparks(false)}
       >
-        <div className="relative" style={{ filter: "drop-shadow(0 20px 40px rgba(0,0,0,0.5))" }}>
-          {/* Box lid - slightly offset on hover */}
-          <motion.div
-            className="relative z-10 w-56 h-14 md:w-80 md:h-18 rounded-t-md mx-auto"
-            style={{
-              background: "linear-gradient(180deg, hsl(205 65% 62%) 0%, hsl(205 60% 52%) 100%)",
-              boxShadow: "0 -2px 8px rgba(0,0,0,0.15), inset 0 1px 0 hsl(205 70% 72%)",
-            }}
-            animate={{ y: [0, -3, 0] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-          >
-            {/* Lid ribbon horizontal */}
-            <div className="ribbon-shimmer absolute left-0 right-0 top-1/2 -translate-y-1/2 h-5 md:h-6"
-              style={{ background: "linear-gradient(180deg, hsl(0 0% 98%) 0%, hsl(0 0% 88%) 50%, hsl(0 0% 98%) 100%)" }}
-            />
-            {/* Lid ribbon vertical */}
-            <div className="ribbon-shimmer absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-5 md:w-6"
-              style={{ background: "linear-gradient(90deg, hsl(0 0% 98%) 0%, hsl(0 0% 88%) 50%, hsl(0 0% 98%) 100%)" }}
-            />
-          </motion.div>
+        {/* Hover sparkles */}
+        <AnimatePresence>
+          {hoverSparks && !isOpen && (
+            <>
+              {[...Array(8)].map((_, i) => (
+                <motion.div
+                  key={`spark-${i}`}
+                  className="absolute z-30 text-primary pointer-events-none"
+                  style={{
+                    left: `${10 + Math.random() * 80}%`,
+                    top: `${10 + Math.random() * 80}%`,
+                  }}
+                  initial={{ opacity: 0, scale: 0 }}
+                  animate={{ opacity: [0, 1, 0], scale: [0, 1, 0], rotate: [0, 180, 360] }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 1.2, delay: i * 0.15, repeat: Infinity }}
+                >
+                  ✦
+                </motion.div>
+              ))}
+            </>
+          )}
+        </AnimatePresence>
 
-          {/* Box body */}
-          <div className="relative w-56 h-44 md:w-80 md:h-56 rounded-b-md mx-auto"
-            style={{
-              background: "linear-gradient(180deg, hsl(205 55% 50%) 0%, hsl(205 50% 42%) 100%)",
-              boxShadow: "inset 0 2px 4px rgba(0,0,0,0.2), inset 0 -1px 0 hsl(205 60% 55%)",
-            }}
-          >
-            {/* Vertical ribbon */}
-            <div className="ribbon-shimmer absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-5 md:w-6"
-              style={{ background: "linear-gradient(90deg, hsl(0 0% 95%) 0%, hsl(0 0% 85%) 50%, hsl(0 0% 95%) 100%)" }}
-            />
-            {/* Horizontal ribbon */}
-            <div className="ribbon-shimmer absolute left-0 right-0 top-1/2 -translate-y-1/2 h-5 md:h-6"
-              style={{ background: "linear-gradient(180deg, hsl(0 0% 95%) 0%, hsl(0 0% 85%) 50%, hsl(0 0% 95%) 100%)" }}
-            />
-            {/* Subtle inner edge highlight */}
-            <div className="absolute inset-0 rounded-b-md"
-              style={{ boxShadow: "inset 0 1px 0 hsl(205 60% 58% / 0.5)" }}
-            />
-          </div>
+        <Confetti active={showConfetti} originX={50} originY={40} />
 
-          {/* Ribbon bow */}
-          <div className="absolute -top-12 md:-top-14 left-1/2 -translate-x-1/2 flex items-end z-20">
-            {/* Left loop */}
-            <div className="w-10 h-16 md:w-14 md:h-20 rounded-full -rotate-[25deg] origin-bottom-right"
-              style={{
-                background: "radial-gradient(ellipse at 40% 40%, hsl(0 0% 98%) 0%, hsl(0 0% 90%) 60%, hsl(0 0% 82%) 100%)",
-                boxShadow: "1px 2px 6px rgba(0,0,0,0.2)",
-              }}
-            />
-            {/* Right loop */}
-            <div className="w-10 h-16 md:w-14 md:h-20 rounded-full rotate-[25deg] origin-bottom-left -ml-4"
-              style={{
-                background: "radial-gradient(ellipse at 60% 40%, hsl(0 0% 98%) 0%, hsl(0 0% 90%) 60%, hsl(0 0% 82%) 100%)",
-                boxShadow: "-1px 2px 6px rgba(0,0,0,0.2)",
-              }}
-            />
-            {/* Center knot */}
-            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-5 h-5 md:w-6 md:h-6 rounded-full"
-              style={{
-                background: "radial-gradient(circle at 40% 35%, hsl(0 0% 98%), hsl(0 0% 85%))",
-                boxShadow: "0 2px 4px rgba(0,0,0,0.2)",
-              }}
-            />
-            {/* Tail left */}
-            <div className="absolute -bottom-3 left-1/2 -translate-x-[120%] w-4 h-8 md:w-5 md:h-10 -rotate-[15deg]"
-              style={{
-                background: "linear-gradient(180deg, hsl(0 0% 92%) 0%, hsl(0 0% 96%) 100%)",
-                clipPath: "polygon(30% 0%, 100% 0%, 70% 100%, 0% 100%)",
-              }}
-            />
-            {/* Tail right */}
-            <div className="absolute -bottom-3 left-1/2 translate-x-[20%] w-4 h-8 md:w-5 md:h-10 rotate-[15deg]"
-              style={{
-                background: "linear-gradient(180deg, hsl(0 0% 92%) 0%, hsl(0 0% 96%) 100%)",
-                clipPath: "polygon(0% 0%, 70% 0%, 100% 100%, 30% 100%)",
-              }}
-            />
-          </div>
-        </div>
-
-        {/* Tap hint */}
-        <motion.p
-          className="text-center mt-5 font-serif text-sm text-gold-light/80"
-          animate={{ opacity: [0.5, 1, 0.5] }}
-          transition={{ duration: 2, repeat: Infinity }}
+        <motion.div
+          className="relative cursor-pointer group"
+          whileHover={!isOpen ? { scale: 1.05 } : {}}
+          whileTap={!isOpen ? { scale: 0.95 } : {}}
+          onClick={handleUnwrap}
         >
-          Tap to unwrap ✨
-        </motion.p>
+          <div className="relative" style={{ filter: "drop-shadow(0 20px 40px rgba(0,0,0,0.5))" }}>
+            {/* Box lid */}
+            <motion.div
+              className="relative z-10 w-56 h-14 md:w-80 md:h-18 rounded-t-md mx-auto"
+              style={{
+                background: "linear-gradient(180deg, hsl(205 65% 62%) 0%, hsl(205 60% 52%) 100%)",
+                boxShadow: "0 -2px 8px rgba(0,0,0,0.15), inset 0 1px 0 hsl(205 70% 72%)",
+              }}
+              animate={
+                isOpen
+                  ? { y: -120, rotateX: -50, opacity: 0 }
+                  : { y: [0, -3, 0] }
+              }
+              transition={
+                isOpen
+                  ? { duration: 0.6, ease: "easeOut" }
+                  : { duration: 3, repeat: Infinity, ease: "easeInOut" }
+              }
+            >
+              <div
+                className="ribbon-shimmer absolute left-0 right-0 top-1/2 -translate-y-1/2 h-5 md:h-6"
+                style={{ background: "linear-gradient(180deg, hsl(0 0% 98%) 0%, hsl(0 0% 88%) 50%, hsl(0 0% 98%) 100%)" }}
+              />
+              <div
+                className="ribbon-shimmer absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-5 md:w-6"
+                style={{ background: "linear-gradient(90deg, hsl(0 0% 98%) 0%, hsl(0 0% 88%) 50%, hsl(0 0% 98%) 100%)" }}
+              />
+            </motion.div>
+
+            {/* Ribbon bow - hides when open */}
+            <motion.div
+              className="absolute -top-12 md:-top-14 left-1/2 -translate-x-1/2 flex items-end z-20"
+              animate={isOpen ? { y: -120, opacity: 0 } : {}}
+              transition={{ duration: 0.5 }}
+            >
+              <div className="w-10 h-16 md:w-14 md:h-20 rounded-full -rotate-[25deg] origin-bottom-right"
+                style={{
+                  background: "radial-gradient(ellipse at 40% 40%, hsl(0 0% 98%) 0%, hsl(0 0% 90%) 60%, hsl(0 0% 82%) 100%)",
+                  boxShadow: "1px 2px 6px rgba(0,0,0,0.2)",
+                }}
+              />
+              <div className="w-10 h-16 md:w-14 md:h-20 rounded-full rotate-[25deg] origin-bottom-left -ml-4"
+                style={{
+                  background: "radial-gradient(ellipse at 60% 40%, hsl(0 0% 98%) 0%, hsl(0 0% 90%) 60%, hsl(0 0% 82%) 100%)",
+                  boxShadow: "-1px 2px 6px rgba(0,0,0,0.2)",
+                }}
+              />
+              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-5 h-5 md:w-6 md:h-6 rounded-full"
+                style={{
+                  background: "radial-gradient(circle at 40% 35%, hsl(0 0% 98%), hsl(0 0% 85%))",
+                  boxShadow: "0 2px 4px rgba(0,0,0,0.2)",
+                }}
+              />
+              <div className="absolute -bottom-3 left-1/2 -translate-x-[120%] w-4 h-8 md:w-5 md:h-10 -rotate-[15deg]"
+                style={{
+                  background: "linear-gradient(180deg, hsl(0 0% 92%) 0%, hsl(0 0% 96%) 100%)",
+                  clipPath: "polygon(30% 0%, 100% 0%, 70% 100%, 0% 100%)",
+                }}
+              />
+              <div className="absolute -bottom-3 left-1/2 translate-x-[20%] w-4 h-8 md:w-5 md:h-10 rotate-[15deg]"
+                style={{
+                  background: "linear-gradient(180deg, hsl(0 0% 92%) 0%, hsl(0 0% 96%) 100%)",
+                  clipPath: "polygon(0% 0%, 70% 0%, 100% 100%, 30% 100%)",
+                }}
+              />
+            </motion.div>
+
+            {/* Box body */}
+            <div
+              className="relative w-56 h-44 md:w-80 md:h-56 rounded-b-md mx-auto overflow-hidden"
+              style={{
+                background: "linear-gradient(180deg, hsl(205 55% 50%) 0%, hsl(205 50% 42%) 100%)",
+                boxShadow: "inset 0 2px 4px rgba(0,0,0,0.2), inset 0 -1px 0 hsl(205 60% 55%)",
+              }}
+            >
+              {/* Ribbons on body */}
+              <div
+                className="ribbon-shimmer absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-5 md:w-6"
+                style={{ background: "linear-gradient(90deg, hsl(0 0% 95%) 0%, hsl(0 0% 85%) 50%, hsl(0 0% 95%) 100%)" }}
+              />
+              <div
+                className="ribbon-shimmer absolute left-0 right-0 top-1/2 -translate-y-1/2 h-5 md:h-6"
+                style={{ background: "linear-gradient(180deg, hsl(0 0% 95%) 0%, hsl(0 0% 85%) 50%, hsl(0 0% 95%) 100%)" }}
+              />
+              <div className="absolute inset-0 rounded-b-md" style={{ boxShadow: "inset 0 1px 0 hsl(205 60% 58% / 0.5)" }} />
+
+              {/* Gift items inside (visible when open) */}
+              <AnimatePresence>
+                {isOpen && (
+                  <div className="absolute inset-0 flex flex-wrap items-center justify-center gap-3 p-4 z-30">
+                    {giftItems.map((item, i) => (
+                      <motion.button
+                        key={item.id}
+                        className="flex flex-col items-center gap-1 group/item"
+                        initial={{ y: 60, opacity: 0, scale: 0 }}
+                        animate={{ y: 0, opacity: 1, scale: 1 }}
+                        transition={{ delay: 0.3 + i * 0.12, type: "spring", stiffness: 300, damping: 15 }}
+                        whileHover={{ scale: 1.15, y: -5 }}
+                        whileTap={{ scale: 0.9 }}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleGiftClick(item.route);
+                        }}
+                      >
+                        <div
+                          className="w-12 h-12 md:w-14 md:h-14 rounded-lg flex items-center justify-center backdrop-blur-sm border border-white/30 transition-shadow group-hover/item:shadow-lg"
+                          style={{
+                            background: `linear-gradient(135deg, ${item.color}, hsl(0 0% 100% / 0.15))`,
+                            boxShadow: `0 4px 12px ${item.color.replace(")", " / 0.3)")}`,
+                          }}
+                        >
+                          <item.icon className="w-6 h-6 md:w-7 md:h-7 text-white drop-shadow-md" />
+                        </div>
+                        <span className="text-[10px] md:text-xs font-serif text-gold-light whitespace-nowrap">
+                          {item.label}
+                        </span>
+                      </motion.button>
+                    ))}
+                  </div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+
+          {/* Tap hint */}
+          <AnimatePresence>
+            {!isOpen && (
+              <motion.p
+                className="text-center mt-5 font-serif text-sm text-gold-light/80"
+                animate={{ opacity: [0.5, 1, 0.5] }}
+                transition={{ duration: 2, repeat: Infinity }}
+                exit={{ opacity: 0 }}
+              >
+                Tap to unwrap ✨
+              </motion.p>
+            )}
+          </AnimatePresence>
+        </motion.div>
       </motion.div>
 
       {/* Floating hearts */}
