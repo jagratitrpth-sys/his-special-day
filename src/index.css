@@ -98,6 +98,32 @@
   animation: sparkle 2s ease-in-out infinite;
 }
 
+@keyframes ribbon-shimmer {
+  0% { transform: translateX(-100%) skewX(-15deg); }
+  100% { transform: translateX(200%) skewX(-15deg); }
+}
+
+.ribbon-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.ribbon-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsl(0 0% 100% / 0.0) 30%,
+    hsl(0 0% 100% / 0.45) 50%,
+    hsl(0 0% 100% / 0.0) 70%,
+    transparent 100%
+  );
+  animation: ribbon-shimmer 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
 .font-display {
   font-family: var(--font-display);
 }
