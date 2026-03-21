@@ -77,11 +77,11 @@ const Index = () => {
             }}
           >
             {/* Vertical ribbon */}
-            <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-5 md:w-6"
+            <div className="ribbon-shimmer absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-5 md:w-6"
               style={{ background: "linear-gradient(90deg, hsl(0 0% 95%) 0%, hsl(0 0% 85%) 50%, hsl(0 0% 95%) 100%)" }}
             />
             {/* Horizontal ribbon */}
-            <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-5 md:h-6"
+            <div className="ribbon-shimmer absolute left-0 right-0 top-1/2 -translate-y-1/2 h-5 md:h-6"
               style={{ background: "linear-gradient(180deg, hsl(0 0% 95%) 0%, hsl(0 0% 85%) 50%, hsl(0 0% 95%) 100%)" }}
             />
             {/* Subtle inner edge highlight */}
