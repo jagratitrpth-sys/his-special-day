@@ -48,48 +48,91 @@ const Index = () => {
         whileTap={{ scale: 0.95 }}
         onClick={() => navigate("/letter")}
       >
-        {/* Box body */}
-        <div className="relative w-52 h-44 md:w-72 md:h-56 rounded-lg overflow-hidden shadow-2xl"
-          style={{
-            background: "repeating-linear-gradient(90deg, hsl(200 70% 75%) 0px, hsl(200 70% 75%) 18px, hsl(0 0% 95%) 18px, hsl(0 0% 95%) 28px)",
-          }}
-        >
-          {/* Vertical ribbon */}
-          <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-6 md:w-8"
-            style={{ background: "hsl(340 60% 78%)" }}
-          />
-          {/* Horizontal ribbon */}
-          <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-6 md:h-8"
-            style={{ background: "hsl(340 60% 78%)" }}
-          />
-          {/* Lid line */}
-          <div className="absolute left-0 right-0 top-0 h-[38%] rounded-t-lg border-b-4"
+        <div className="relative" style={{ filter: "drop-shadow(0 20px 40px rgba(0,0,0,0.5))" }}>
+          {/* Box lid - slightly offset on hover */}
+          <motion.div
+            className="relative z-10 w-56 h-14 md:w-80 md:h-18 rounded-t-md mx-auto"
             style={{
-              borderColor: "hsl(200 50% 60%)",
-              background: "repeating-linear-gradient(90deg, hsl(200 70% 78%) 0px, hsl(200 70% 78%) 18px, hsl(0 0% 96%) 18px, hsl(0 0% 96%) 28px)",
+              background: "linear-gradient(180deg, hsl(205 65% 62%) 0%, hsl(205 60% 52%) 100%)",
+              boxShadow: "0 -2px 8px rgba(0,0,0,0.15), inset 0 1px 0 hsl(205 70% 72%)",
             }}
-          />
-        </div>
+            animate={{ y: [0, -3, 0] }}
+            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+          >
+            {/* Lid ribbon horizontal */}
+            <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-5 md:h-6"
+              style={{ background: "linear-gradient(180deg, hsl(0 0% 98%) 0%, hsl(0 0% 88%) 50%, hsl(0 0% 98%) 100%)" }}
+            />
+            {/* Lid ribbon vertical */}
+            <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-5 md:w-6"
+              style={{ background: "linear-gradient(90deg, hsl(0 0% 98%) 0%, hsl(0 0% 88%) 50%, hsl(0 0% 98%) 100%)" }}
+            />
+          </motion.div>
 
-        {/* Ribbon bow */}
-        <div className="absolute -top-8 md:-top-10 left-1/2 -translate-x-1/2 flex items-end gap-0">
-          {/* Left loop */}
-          <div className="w-10 h-14 md:w-14 md:h-18 rounded-full border-4 -rotate-[30deg] origin-bottom-right"
-            style={{ borderColor: "hsl(340 60% 78%)", background: "hsl(340 65% 82% / 0.6)" }}
-          />
-          {/* Right loop */}
-          <div className="w-10 h-14 md:w-14 md:h-18 rounded-full border-4 rotate-[30deg] origin-bottom-left -ml-3"
-            style={{ borderColor: "hsl(340 60% 78%)", background: "hsl(340 65% 82% / 0.6)" }}
-          />
-          {/* Center knot */}
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-5 h-5 md:w-6 md:h-6 rounded-full"
-            style={{ background: "hsl(340 60% 75%)" }}
-          />
+          {/* Box body */}
+          <div className="relative w-52 h-36 md:w-76 md:h-48 rounded-b-md mx-auto"
+            style={{
+              background: "linear-gradient(180deg, hsl(205 55% 50%) 0%, hsl(205 50% 42%) 100%)",
+              boxShadow: "inset 0 2px 4px rgba(0,0,0,0.2), inset 0 -1px 0 hsl(205 60% 55%)",
+            }}
+          >
+            {/* Vertical ribbon */}
+            <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-5 md:w-6"
+              style={{ background: "linear-gradient(90deg, hsl(0 0% 95%) 0%, hsl(0 0% 85%) 50%, hsl(0 0% 95%) 100%)" }}
+            />
+            {/* Horizontal ribbon */}
+            <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-5 md:h-6"
+              style={{ background: "linear-gradient(180deg, hsl(0 0% 95%) 0%, hsl(0 0% 85%) 50%, hsl(0 0% 95%) 100%)" }}
+            />
+            {/* Subtle inner edge highlight */}
+            <div className="absolute inset-0 rounded-b-md"
+              style={{ boxShadow: "inset 0 1px 0 hsl(205 60% 58% / 0.5)" }}
+            />
+          </div>
+
+          {/* Ribbon bow */}
+          <div className="absolute -top-12 md:-top-14 left-1/2 -translate-x-1/2 flex items-end z-20">
+            {/* Left loop */}
+            <div className="w-10 h-16 md:w-14 md:h-20 rounded-full -rotate-[25deg] origin-bottom-right"
+              style={{
+                background: "radial-gradient(ellipse at 40% 40%, hsl(0 0% 98%) 0%, hsl(0 0% 90%) 60%, hsl(0 0% 82%) 100%)",
+                boxShadow: "1px 2px 6px rgba(0,0,0,0.2)",
+              }}
+            />
+            {/* Right loop */}
+            <div className="w-10 h-16 md:w-14 md:h-20 rounded-full rotate-[25deg] origin-bottom-left -ml-4"
+              style={{
+                background: "radial-gradient(ellipse at 60% 40%, hsl(0 0% 98%) 0%, hsl(0 0% 90%) 60%, hsl(0 0% 82%) 100%)",
+                boxShadow: "-1px 2px 6px rgba(0,0,0,0.2)",
+              }}
+            />
+            {/* Center knot */}
+            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-5 h-5 md:w-6 md:h-6 rounded-full"
+              style={{
+                background: "radial-gradient(circle at 40% 35%, hsl(0 0% 98%), hsl(0 0% 85%))",
+                boxShadow: "0 2px 4px rgba(0,0,0,0.2)",
+              }}
+            />
+            {/* Tail left */}
+            <div className="absolute -bottom-3 left-1/2 -translate-x-[120%] w-4 h-8 md:w-5 md:h-10 -rotate-[15deg]"
+              style={{
+                background: "linear-gradient(180deg, hsl(0 0% 92%) 0%, hsl(0 0% 96%) 100%)",
+                clipPath: "polygon(30% 0%, 100% 0%, 70% 100%, 0% 100%)",
+              }}
+            />
+            {/* Tail right */}
+            <div className="absolute -bottom-3 left-1/2 translate-x-[20%] w-4 h-8 md:w-5 md:h-10 rotate-[15deg]"
+              style={{
+                background: "linear-gradient(180deg, hsl(0 0% 92%) 0%, hsl(0 0% 96%) 100%)",
+                clipPath: "polygon(0% 0%, 70% 0%, 100% 100%, 30% 100%)",
+              }}
+            />
+          </div>
         </div>
 
         {/* Tap hint */}
         <motion.p
-          className="text-center mt-3 font-serif text-sm text-gold-light/80"
+          className="text-center mt-5 font-serif text-sm text-gold-light/80"
           animate={{ opacity: [0.5, 1, 0.5] }}
           transition={{ duration: 2, repeat: Infinity }}
         >
