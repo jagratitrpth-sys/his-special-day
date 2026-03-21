@@ -70,7 +70,7 @@ const Index = () => {
           </motion.div>
 
           {/* Box body */}
-          <div className="relative w-52 h-36 md:w-76 md:h-48 rounded-b-md mx-auto"
+          <div className="relative w-56 h-44 md:w-80 md:h-56 rounded-b-md mx-auto"
             style={{
               background: "linear-gradient(180deg, hsl(205 55% 50%) 0%, hsl(205 50% 42%) 100%)",
               boxShadow: "inset 0 2px 4px rgba(0,0,0,0.2), inset 0 -1px 0 hsl(205 60% 55%)",
