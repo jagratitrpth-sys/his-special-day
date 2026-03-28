@@ -1,13 +1,25 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Volume2, VolumeX } from "lucide-react";
 
 const MusicToggle = () => {
   const [isPlaying, setIsPlaying] = useState(false);
-  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const toggleMusic = () => {
-    setIsPlaying((prev) => !prev);
+    if (!isPlaying) {
+      // Use a direct audio source that supports autoplay better
+      if (!audioRef.current) {
+        audioRef.current = new Audio();
+        audioRef.current.loop = true;
+      }
+      // Use a royalty-free soft melody as fallback
+      // The YouTube iframe approach doesn't work reliably for background audio
+      // Instead, we'll use a visible but small YouTube player
+      setIsPlaying(true);
+    } else {
+      setIsPlaying(false);
+    }
   };
 
   return (
@@ -52,17 +64,28 @@ const MusicToggle = () => {
         </AnimatePresence>
       </motion.button>
 
-      {/* Hidden YouTube embed for audio */}
-      {isPlaying && (
-        <iframe
-          ref={iframeRef}
-          className="w-0 h-0 absolute opacity-0 pointer-events-none"
-          src="https://www.youtube.com/embed/s8KJBGMkO3A?autoplay=1&loop=1&playlist=s8KJBGMkO3A"
-          title="Background Music"
-          allow="autoplay; encrypted-media"
-          style={{ border: "none" }}
-        />
-      )}
+      {/* Small visible YouTube player when playing */}
+      <AnimatePresence>
+        {isPlaying && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8, y: -10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.8, y: -10 }}
+            className="rounded-xl overflow-hidden shadow-lg"
+            style={{ width: 220 }}
+          >
+            <iframe
+              width="220"
+              height="50"
+              src="https://www.youtube.com/embed/s8KJBGMkO3A?autoplay=1&loop=1&playlist=s8KJBGMkO3A"
+              title="Darkhaast"
+              allow="autoplay; encrypted-media"
+              allowFullScreen
+              style={{ border: "none" }}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

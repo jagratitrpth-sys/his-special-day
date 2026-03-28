@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Play, Pause } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import nightBg from "@/assets/night-bg.jpg";
-import MagicalBackground from "@/components/MagicalBackground";
+import GlitterTrail from "@/components/GlitterTrail";
 
 const lyrics = [
   { time: 0, text: "Raahon mein mere saath chal tu" },
@@ -63,7 +63,7 @@ const DarkhaastPage = () => {
       style={{ backgroundImage: `url(${nightBg})`, backgroundSize: "cover", backgroundPosition: "center" }}
     >
       <div className="absolute inset-0 bg-background/70 backdrop-blur-sm" />
-      <MagicalBackground />
+      <GlitterTrail />
 
       {/* Back button */}
       <motion.button
