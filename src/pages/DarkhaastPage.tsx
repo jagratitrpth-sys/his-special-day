@@ -39,7 +39,10 @@ const DarkhaastPage = () => {
 
     timerRef.current = setInterval(() => {
       const elapsed = (Date.now() - startTimeRef.current) / 1000;
-      const lineIndex = lyrics.findLastIndex((l) => l.time <= elapsed);
+      let lineIndex = -1;
+      for (let i = lyrics.length - 1; i >= 0; i--) {
+        if (lyrics[i].time <= elapsed) { lineIndex = i; break; }
+      }
       if (lineIndex !== currentLine) {
         setCurrentLine(lineIndex);
       }
