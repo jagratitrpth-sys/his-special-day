@@ -77,7 +77,7 @@ const MusicToggle = () => {
             <iframe
               width="220"
               height="50"
-              src="https://www.youtube.com/embed/s8KJBGMkO3A?autoplay=1&loop=1&playlist=s8KJBGMkO3A"
+              src="https://www.youtube.com/embed/LMnJp_dSdnw?autoplay=1&loop=1&playlist=LMnJp_dSdnw&start=52"
               title="Darkhaast"
               allow="autoplay; encrypted-media"
               allowFullScreen

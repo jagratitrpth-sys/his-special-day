@@ -157,7 +157,7 @@ const DarkhaastPage = () => {
         <iframe
           className="w-full rounded-xl overflow-hidden"
           height="80"
-          src="https://www.youtube.com/embed/s8KJBGMkO3A?autoplay=1&loop=1&playlist=s8KJBGMkO3A"
+          src="https://www.youtube.com/embed/LMnJp_dSdnw?autoplay=1&loop=1&playlist=LMnJp_dSdnw&start=52"
           title="Darkhaast - Arijit Singh"
           allow="autoplay; encrypted-media"
           allowFullScreen
