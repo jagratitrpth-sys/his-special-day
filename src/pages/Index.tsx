@@ -39,7 +39,7 @@ const Index = () => {
       style={{ backgroundImage: `url(${nightBg})`, backgroundSize: "cover", backgroundPosition: "center" }}
     >
       <div className="absolute inset-0 bg-background/40" />
-      <MagicalBackground />
+      <GlitterTrail />
       <StarField />
       <MusicToggle />
 
