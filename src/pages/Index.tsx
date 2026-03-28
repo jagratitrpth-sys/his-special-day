@@ -5,7 +5,7 @@ import { Clock, Gift, Star, Heart, Music } from "lucide-react";
 import nightBg from "@/assets/night-bg.jpg";
 import StarField from "@/components/StarField";
 import Confetti from "@/components/Confetti";
-import MagicalBackground from "@/components/MagicalBackground";
+import GlitterTrail from "@/components/GlitterTrail";
 import MusicToggle from "@/components/MusicToggle";
 
 const giftItems = [
