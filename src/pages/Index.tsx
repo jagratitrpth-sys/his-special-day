@@ -5,6 +5,8 @@ import { Clock, Gift, Star, Heart, Music } from "lucide-react";
 import nightBg from "@/assets/night-bg.jpg";
 import StarField from "@/components/StarField";
 import Confetti from "@/components/Confetti";
+import MagicalBackground from "@/components/MagicalBackground";
+import MusicToggle from "@/components/MusicToggle";
 
 const giftItems = [
   { id: "clock", icon: Clock, label: "A Song For You", route: "/darkhaast", color: "hsl(42 80% 55%)" },
@@ -37,7 +39,9 @@ const Index = () => {
       style={{ backgroundImage: `url(${nightBg})`, backgroundSize: "cover", backgroundPosition: "center" }}
     >
       <div className="absolute inset-0 bg-background/40" />
+      <MagicalBackground />
       <StarField />
+      <MusicToggle />
 
       <motion.div
         className="relative z-10 text-center px-4 mb-8"

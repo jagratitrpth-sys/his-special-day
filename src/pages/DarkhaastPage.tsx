@@ -1,43 +1,66 @@
-import { motion } from "framer-motion";
-import { ArrowLeft } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowLeft, Play, Pause } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import nightBg from "@/assets/night-bg.jpg";
+import MagicalBackground from "@/components/MagicalBackground";
 
-const verses = [
-  [
-    "Raahon mein mere saath chal tu",
-    "Thaame mera haath chal tu",
-    "Waqt jitna bhi ho haasil",
-    "Saara mere naam kar tu",
-  ],
-  [
-    "Waqt jitna bhi ho haasil",
-    "Saara mere naam kar tu",
-  ],
-  [
-    "Ki armaan hai yeh",
-    "Guzaarish jaan hai yeh",
-    "Tu meri baahon mein duniya bhula de",
-  ],
-  [
-    "Jo ab lamhaat hai yeh",
-    "(Jo ab lamhaat hai yeh)",
-    "Bade hi khaas hai yeh",
-    "(Bade hi khaas hai yeh)",
-    "Tu meri baahon mein duniya bhula de",
-  ],
+const lyrics = [
+  { time: 0, text: "Raahon mein mere saath chal tu" },
+  { time: 4, text: "Thaame mera haath chal tu" },
+  { time: 8, text: "Waqt jitna bhi ho haasil" },
+  { time: 12, text: "Saara mere naam kar tu" },
+  { time: 18, text: "" },
+  { time: 20, text: "Waqt jitna bhi ho haasil" },
+  { time: 24, text: "Saara mere naam kar tu" },
+  { time: 30, text: "" },
+  { time: 32, text: "Ki armaan hai yeh" },
+  { time: 36, text: "Guzaarish jaan hai yeh" },
+  { time: 40, text: "Tu meri baahon mein duniya bhula de" },
+  { time: 46, text: "" },
+  { time: 48, text: "Jo ab lamhaat hai yeh" },
+  { time: 52, text: "(Jo ab lamhaat hai yeh)" },
+  { time: 56, text: "Bade hi khaas hai yeh" },
+  { time: 60, text: "(Bade hi khaas hai yeh)" },
+  { time: 64, text: "Tu meri baahon mein duniya bhula de" },
 ];
 
 const DarkhaastPage = () => {
   const navigate = useNavigate();
+  const [currentLine, setCurrentLine] = useState(-1);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const startTimeRef = useRef(Date.now());
+
+  useEffect(() => {
+    if (!isPlaying) return;
+
+    startTimeRef.current = Date.now() - (currentLine >= 0 ? (lyrics[currentLine]?.time ?? 0) * 1000 : 0);
+
+    timerRef.current = setInterval(() => {
+      const elapsed = (Date.now() - startTimeRef.current) / 1000;
+      const lineIndex = lyrics.findLastIndex((l) => l.time <= elapsed);
+      if (lineIndex !== currentLine) {
+        setCurrentLine(lineIndex);
+      }
+      if (elapsed > 70) {
+        startTimeRef.current = Date.now();
+        setCurrentLine(-1);
+      }
+    }, 200);
+
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
+  }, [isPlaying]);
 
   return (
     <div
       className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden"
       style={{ backgroundImage: `url(${nightBg})`, backgroundSize: "cover", backgroundPosition: "center" }}
     >
-      {/* Dark overlay with blur feel */}
       <div className="absolute inset-0 bg-background/70 backdrop-blur-sm" />
+      <MagicalBackground />
 
       {/* Back button */}
       <motion.button
@@ -61,34 +84,53 @@ const DarkhaastPage = () => {
         "
       </motion.div>
 
-      {/* Lyrics */}
-      <div className="relative z-10 max-w-md md:max-w-lg px-6 text-center space-y-6">
-        {verses.map((verse, vi) => (
-          <motion.div
-            key={vi}
-            className="space-y-1"
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 + vi * 0.3, duration: 0.6 }}
-          >
-            {verse.map((line, li) => (
-              <p
-                key={li}
-                className="font-serif text-base md:text-lg text-foreground/85 italic leading-relaxed"
-              >
-                {line}
-              </p>
-            ))}
-          </motion.div>
-        ))}
+      {/* Karaoke-style lyrics */}
+      <div className="relative z-10 max-w-md md:max-w-lg px-6 text-center h-48 flex flex-col items-center justify-center">
+        <AnimatePresence mode="wait">
+          {currentLine >= 0 && lyrics[currentLine]?.text && (
+            <motion.p
+              key={currentLine}
+              className="font-serif text-xl md:text-2xl italic leading-relaxed"
+              style={{ color: "hsl(42 70% 75%)" }}
+              initial={{ opacity: 0, y: 20, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -20, scale: 0.9 }}
+              transition={{ duration: 0.5 }}
+            >
+              {lyrics[currentLine].text}
+            </motion.p>
+          )}
+        </AnimatePresence>
+
+        {/* Previous and next lines (dimmed) */}
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-8 pointer-events-none">
+          {currentLine > 0 && lyrics[currentLine - 1]?.text && (
+            <motion.p
+              className="font-serif text-sm md:text-base italic text-foreground/20 absolute -top-2"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+            >
+              {lyrics[currentLine - 1].text}
+            </motion.p>
+          )}
+          {currentLine < lyrics.length - 1 && lyrics[currentLine + 1]?.text && (
+            <motion.p
+              className="font-serif text-sm md:text-base italic text-foreground/20 absolute -bottom-2"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+            >
+              {lyrics[currentLine + 1].text}
+            </motion.p>
+          )}
+        </div>
       </div>
 
       {/* Divider */}
       <motion.div
-        className="relative z-10 w-16 h-0.5 bg-accent mt-10 mb-6"
+        className="relative z-10 w-16 h-0.5 bg-accent mt-8 mb-6"
         initial={{ scaleX: 0 }}
         animate={{ scaleX: 1 }}
-        transition={{ delay: 2, duration: 0.6 }}
+        transition={{ delay: 1, duration: 0.6 }}
       />
 
       {/* Song title & artist */}
@@ -96,7 +138,7 @@ const DarkhaastPage = () => {
         className="relative z-10 text-center"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 2.2, duration: 0.8 }}
+        transition={{ delay: 1.2, duration: 0.8 }}
       >
         <h2 className="font-display text-3xl md:text-4xl text-primary mb-1">Darkhaast</h2>
         <p className="font-serif text-sm text-muted-foreground">Arijit Singh</p>
@@ -107,12 +149,12 @@ const DarkhaastPage = () => {
         className="relative z-10 mt-8 w-full max-w-sm px-6"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 2.5, duration: 0.6 }}
+        transition={{ delay: 1.5, duration: 0.6 }}
       >
         <iframe
           className="w-full rounded-xl overflow-hidden"
           height="80"
-          src="https://www.youtube.com/embed/s8KJBGMkO3A?autoplay=1&loop=1"
+          src="https://www.youtube.com/embed/s8KJBGMkO3A?autoplay=1&loop=1&playlist=s8KJBGMkO3A"
           title="Darkhaast - Arijit Singh"
           allow="autoplay; encrypted-media"
           allowFullScreen
