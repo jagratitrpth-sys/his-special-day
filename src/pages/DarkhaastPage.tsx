@@ -63,7 +63,7 @@ const DarkhaastPage = () => {
       style={{ backgroundImage: `url(${nightBg})`, backgroundSize: "cover", backgroundPosition: "center" }}
     >
       <div className="absolute inset-0 bg-background/70 backdrop-blur-sm" />
-      <MagicalBackground />
+      <GlitterTrail />
 
       {/* Back button */}
       <motion.button
