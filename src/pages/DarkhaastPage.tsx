@@ -109,166 +109,138 @@ const DarkhaastPage = () => {
         Back
       </motion.button>
 
-      {/* Main 2-column layout: lyrics | message */}
-      <div className="relative z-10 w-full max-w-6xl px-4 flex flex-col md:flex-row items-center justify-center gap-6 md:gap-14">
+      {/* "Song For You" heading */}
+      <motion.h1
+        className="relative z-10 font-display text-5xl md:text-7xl text-center mb-6"
+        style={{ color: "hsl(330 80% 65%)" }}
+        initial={{ opacity: 0, y: -30, scale: 0.9 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 1, ease: "easeOut" }}
+      >
+        Song For You ♥
+      </motion.h1>
 
-        {/* Left: Lyrics + song info */}
-        <div className="flex flex-col items-center flex-shrink-0">
-          {/* Quote mark */}
-          <motion.div
-            className="text-accent text-7xl md:text-8xl font-display leading-none mb-4"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            "
-          </motion.div>
-
-          {/* Karaoke-style lyrics */}
-          <div className="max-w-md md:max-w-lg px-6 text-center h-48 flex flex-col items-center justify-center relative">
-            <AnimatePresence mode="wait">
-              {currentLine >= 0 && lyrics[currentLine]?.text && (
-                <motion.p
-                  key={currentLine}
-                  className="font-serif text-xl md:text-2xl italic leading-relaxed"
-                  style={{ color: "hsl(42 70% 75%)" }}
-                  initial={{ opacity: 0, y: 20, scale: 0.9 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -20, scale: 0.9 }}
-                  transition={{ duration: 0.5 }}
-                >
-                  {lyrics[currentLine].text}
-                </motion.p>
-              )}
-            </AnimatePresence>
-
-            {/* Previous and next lines (dimmed) */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-8 pointer-events-none">
-              {currentLine > 0 && lyrics[currentLine - 1]?.text && (
-                <motion.p
-                  className="font-serif text-sm md:text-base italic text-foreground/20 absolute -top-2"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                >
-                  {lyrics[currentLine - 1].text}
-                </motion.p>
-              )}
-              {currentLine < lyrics.length - 1 && lyrics[currentLine + 1]?.text && (
-                <motion.p
-                  className="font-serif text-sm md:text-base italic text-foreground/20 absolute -bottom-2"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                >
-                  {lyrics[currentLine + 1].text}
-                </motion.p>
-              )}
-            </div>
-          </div>
-
-          {/* Divider */}
-          <motion.div
-            className="w-16 h-0.5 bg-accent mt-8 mb-6"
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ delay: 1, duration: 0.6 }}
-          />
-
-          {/* Song title & artist */}
-          <motion.div
-            className="text-center"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.2, duration: 0.8 }}
-          >
-            <h2 className="font-display text-3xl md:text-4xl text-primary mb-1">Darkhaast</h2>
-            <p className="font-serif text-sm text-muted-foreground">Arijit Singh</p>
-          </motion.div>
-
-          {/* Embedded YouTube audio */}
-          <motion.div
-            className="mt-6 w-full max-w-sm px-6"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.5, duration: 0.6 }}
-          >
-            <iframe
-              className="w-full rounded-xl overflow-hidden"
-              height="80"
-              src="https://www.youtube.com/embed/LMnJp_dSdnw?autoplay=1&loop=1&playlist=LMnJp_dSdnw&start=52"
-              title="Darkhaast - Arijit Singh"
-              allow="autoplay; encrypted-media"
-              allowFullScreen
-              style={{ border: "none", opacity: 0.9 }}
-            />
-          </motion.div>
-        </div>
-
-        {/* Right: Personal message — enhanced hot pink Apple-style */}
-        <motion.div
-          className="flex-1 max-w-sm hidden md:block"
-          initial={{ opacity: 0, x: 40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 1.8, duration: 1 }}
-        >
-          <div
-            className="relative rounded-2xl p-6 overflow-hidden"
-            style={{
-              background: "linear-gradient(135deg, hsl(330 60% 15% / 0.6), hsl(340 40% 10% / 0.5))",
-              backdropFilter: "blur(20px)",
-              border: "1px solid hsl(330 80% 60% / 0.2)",
-              boxShadow: "0 8px 32px hsl(330 80% 50% / 0.15), inset 0 1px 0 hsl(330 80% 70% / 0.1)",
-            }}
-          >
-            {/* Glow accent */}
-            <div
-              className="absolute -top-10 -right-10 w-32 h-32 rounded-full pointer-events-none"
-              style={{ background: "radial-gradient(circle, hsl(330 80% 60% / 0.15), transparent 70%)" }}
-            />
-            <div
-              className="absolute -bottom-8 -left-8 w-24 h-24 rounded-full pointer-events-none"
-              style={{ background: "radial-gradient(circle, hsl(330 80% 60% / 0.1), transparent 70%)" }}
-            />
-
-            <p
-              className="font-serif text-sm italic leading-relaxed relative z-10"
-              style={{ color: "hsl(330 80% 70%)" }}
-            >
-              <TypewriterText text={MESSAGE} delay={2.5} />
-            </p>
-
-            {/* Heart accent */}
-            <motion.div
-              className="absolute top-3 right-4 text-lg"
-              style={{ color: "hsl(330 80% 60% / 0.4)" }}
-              animate={{ scale: [1, 1.2, 1], opacity: [0.4, 0.7, 0.4] }}
-              transition={{ duration: 2, repeat: Infinity }}
-            >
-              ♥
-            </motion.div>
-          </div>
-        </motion.div>
-      </div>
-
-      {/* Mobile: message below */}
+      {/* Personal message */}
       <motion.div
-        className="relative z-10 md:hidden mt-6 px-6 max-w-sm"
+        className="relative z-10 max-w-lg px-6 mb-6"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 2, duration: 0.8 }}
+        transition={{ delay: 1, duration: 0.8 }}
       >
         <div
-          className="rounded-2xl p-5 overflow-hidden relative"
+          className="relative rounded-2xl p-5 overflow-hidden"
           style={{
-            background: "linear-gradient(135deg, hsl(330 60% 15% / 0.6), hsl(340 40% 10% / 0.5))",
+            background: "linear-gradient(135deg, hsl(330 60% 15% / 0.5), hsl(340 40% 10% / 0.4))",
             backdropFilter: "blur(20px)",
             border: "1px solid hsl(330 80% 60% / 0.2)",
+            boxShadow: "0 8px 32px hsl(330 80% 50% / 0.12), inset 0 1px 0 hsl(330 80% 70% / 0.1)",
           }}
         >
-          <p className="font-serif text-xs italic leading-relaxed" style={{ color: "hsl(330 80% 70%)" }}>
-            <TypewriterText text={MESSAGE} delay={2.5} />
+          <p
+            className="font-serif text-xs md:text-sm italic leading-relaxed relative z-10"
+            style={{ color: "hsl(330 80% 70%)" }}
+          >
+            <TypewriterText text={MESSAGE} delay={2} />
           </p>
+          <motion.span
+            className="absolute top-2 right-3 text-base"
+            style={{ color: "hsl(330 80% 60% / 0.4)" }}
+            animate={{ scale: [1, 1.2, 1], opacity: [0.4, 0.7, 0.4] }}
+            transition={{ duration: 2, repeat: Infinity }}
+          >
+            ♥
+          </motion.span>
         </div>
       </motion.div>
+
+      {/* Quote mark */}
+      <motion.div
+        className="relative z-10 text-accent text-7xl md:text-8xl font-display leading-none mb-4"
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+      >
+        "
+      </motion.div>
+
+      {/* Karaoke-style lyrics */}
+      <div className="relative z-10 max-w-md md:max-w-lg px-6 text-center h-48 flex flex-col items-center justify-center">
+        <AnimatePresence mode="wait">
+          {currentLine >= 0 && lyrics[currentLine]?.text && (
+            <motion.p
+              key={currentLine}
+              className="font-serif text-xl md:text-2xl italic leading-relaxed"
+              style={{ color: "hsl(42 70% 75%)" }}
+              initial={{ opacity: 0, y: 20, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -20, scale: 0.9 }}
+              transition={{ duration: 0.5 }}
+            >
+              {lyrics[currentLine].text}
+            </motion.p>
+          )}
+        </AnimatePresence>
+
+        {/* Previous and next lines (dimmed) */}
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-8 pointer-events-none">
+          {currentLine > 0 && lyrics[currentLine - 1]?.text && (
+            <motion.p
+              className="font-serif text-sm md:text-base italic text-foreground/20 absolute -top-2"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+            >
+              {lyrics[currentLine - 1].text}
+            </motion.p>
+          )}
+          {currentLine < lyrics.length - 1 && lyrics[currentLine + 1]?.text && (
+            <motion.p
+              className="font-serif text-sm md:text-base italic text-foreground/20 absolute -bottom-2"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+            >
+              {lyrics[currentLine + 1].text}
+            </motion.p>
+          )}
+        </div>
+      </div>
+
+      {/* Divider */}
+      <motion.div
+        className="relative z-10 w-16 h-0.5 bg-accent mt-8 mb-6"
+        initial={{ scaleX: 0 }}
+        animate={{ scaleX: 1 }}
+        transition={{ delay: 1, duration: 0.6 }}
+      />
+
+      {/* Song title & artist */}
+      <motion.div
+        className="relative z-10 text-center"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.2, duration: 0.8 }}
+      >
+        <h2 className="font-display text-3xl md:text-4xl text-primary mb-1">Darkhaast</h2>
+        <p className="font-serif text-sm text-muted-foreground">Arijit Singh</p>
+      </motion.div>
+
+      {/* Embedded YouTube audio */}
+      <motion.div
+        className="relative z-10 mt-6 w-full max-w-sm px-6"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.5, duration: 0.6 }}
+      >
+        <iframe
+          className="w-full rounded-xl overflow-hidden"
+          height="80"
+          src="https://www.youtube.com/embed/LMnJp_dSdnw?autoplay=1&loop=1&playlist=LMnJp_dSdnw&start=52"
+          title="Darkhaast - Arijit Singh"
+          allow="autoplay; encrypted-media"
+          allowFullScreen
+          style={{ border: "none", opacity: 0.9 }}
+        />
+      </motion.div>
+
 
       {/* Subtle floating particles */}
       {[...Array(5)].map((_, i) => (
