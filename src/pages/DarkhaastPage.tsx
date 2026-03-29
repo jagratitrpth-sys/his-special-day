@@ -165,6 +165,30 @@ const DarkhaastPage = () => {
         />
       </motion.div>
 
+      {/* Personal message on left, gif on right */}
+      <motion.div
+        className="relative z-10 w-full max-w-5xl px-6 mt-10 flex flex-col md:flex-row items-center justify-between gap-6"
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 2, duration: 0.8 }}
+      >
+        {/* Message */}
+        <div className="flex-1 max-w-md">
+          <p className="font-serif text-sm md:text-base italic leading-relaxed text-gold-light/90">
+            I know the lyrics don't match the lyrics written there 😂, but despite this, or any other thing I can assure you that I will always match you in my own way and in hatho mai mera hath tham, bus mere sath chal tu and that also means I should be more special than anyone else understood 😌 warna thop dalegi tereko ☺️
+          </p>
+        </div>
+
+        {/* Gif */}
+        <div className="flex-shrink-0">
+          <img
+            src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExN2JnN2FzdDhjOHpicmZ5ODQwN2tlbDQ0c20wYTdjeWd1ZGY2enh0diZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/WrYa0Qdz9pKLuDwDzx/giphy.gif"
+            alt="Cute gif"
+            className="w-40 h-40 md:w-52 md:h-52 rounded-xl object-cover shadow-lg"
+          />
+        </div>
+      </motion.div>
+
       {/* Subtle floating particles */}
       {[...Array(5)].map((_, i) => (
         <motion.div

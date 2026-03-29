@@ -23,10 +23,10 @@ const SHAPES = ["circle", "rect", "star", "streamer", "ring"] as const;
 const Confetti = ({ active, originX = 50, originY = 50 }: ConfettiProps) => {
   const particles = useMemo(
     () =>
-      Array.from({ length: 60 }, (_, i) => ({
+      Array.from({ length: 80 }, (_, i) => ({
         id: i,
         angle: (Math.random() * 360 * Math.PI) / 180,
-        distance: 80 + Math.random() * 200,
+        distance: 120 + Math.random() * 300,
         size: 4 + Math.random() * 8,
         color: COLORS[Math.floor(Math.random() * COLORS.length)],
         rotateX: Math.random() * 1080 - 540,

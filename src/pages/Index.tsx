@@ -100,7 +100,9 @@ const Index = () => {
           )}
         </AnimatePresence>
 
-        <Confetti active={showConfetti} originX={50} originY={40} />
+        {/* Dramatic side confetti bursts */}
+        <Confetti active={showConfetti} originX={-15} originY={50} />
+        <Confetti active={showConfetti} originX={115} originY={50} />
 
         <motion.div
           className="relative cursor-pointer group"
