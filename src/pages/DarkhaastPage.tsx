@@ -109,24 +109,10 @@ const DarkhaastPage = () => {
         Back
       </motion.button>
 
-      {/* Main 3-column layout: message | lyrics | gif */}
-      <div className="relative z-10 w-full max-w-6xl px-4 flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10">
-        
-        {/* Left: Personal message with typewriter */}
-        <motion.div
-          className="flex-1 max-w-xs hidden md:block"
-          initial={{ opacity: 0, x: -30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 1.5, duration: 0.8 }}
-        >
-          <div className="bg-background/30 backdrop-blur-md rounded-xl p-5 border border-gold-light/10">
-            <p className="font-serif text-xs md:text-sm italic leading-relaxed text-gold-light/90">
-              <TypewriterText text={MESSAGE} delay={2.5} />
-            </p>
-          </div>
-        </motion.div>
+      {/* Main 2-column layout: lyrics | message */}
+      <div className="relative z-10 w-full max-w-6xl px-4 flex flex-col md:flex-row items-center justify-center gap-6 md:gap-14">
 
-        {/* Center: Lyrics + song info */}
+        {/* Left: Lyrics + song info */}
         <div className="flex flex-col items-center flex-shrink-0">
           {/* Quote mark */}
           <motion.div
@@ -217,17 +203,51 @@ const DarkhaastPage = () => {
           </motion.div>
         </div>
 
-        {/* Right: Gif */}
+        {/* Right: Personal message — enhanced hot pink Apple-style */}
         <motion.div
-          className="flex-1 max-w-xs hidden md:flex items-center justify-center"
-          initial={{ opacity: 0, x: 30 }}
+          className="flex-1 max-w-sm hidden md:block"
+          initial={{ opacity: 0, x: 40 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 1.8, duration: 0.8 }}
+          transition={{ delay: 1.8, duration: 1 }}
         >
-          <img
-            src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExN2JnN2FzdDhjOHpicmZ5ODQwN2tlbDQ0c20wYTdjeWd1ZGY2enh0diZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/WrYa0Qdz9pKLuDwDzx/giphy.gif"
-            alt="Cute gif"
-            className="w-44 h-44 md:w-52 md:h-52 rounded-xl object-cover shadow-lg border border-gold-light/10"
+          <div
+            className="relative rounded-2xl p-6 overflow-hidden"
+            style={{
+              background: "linear-gradient(135deg, hsl(330 60% 15% / 0.6), hsl(340 40% 10% / 0.5))",
+              backdropFilter: "blur(20px)",
+              border: "1px solid hsl(330 80% 60% / 0.2)",
+              boxShadow: "0 8px 32px hsl(330 80% 50% / 0.15), inset 0 1px 0 hsl(330 80% 70% / 0.1)",
+            }}
+          >
+            {/* Glow accent */}
+            <div
+              className="absolute -top-10 -right-10 w-32 h-32 rounded-full pointer-events-none"
+              style={{ background: "radial-gradient(circle, hsl(330 80% 60% / 0.15), transparent 70%)" }}
+            />
+            <div
+              className="absolute -bottom-8 -left-8 w-24 h-24 rounded-full pointer-events-none"
+              style={{ background: "radial-gradient(circle, hsl(330 80% 60% / 0.1), transparent 70%)" }}
+            />
+
+            <p
+              className="font-serif text-sm italic leading-relaxed relative z-10"
+              style={{ color: "hsl(330 80% 70%)" }}
+            >
+              <TypewriterText text={MESSAGE} delay={2.5} />
+            </p>
+
+            {/* Heart accent */}
+            <motion.div
+              className="absolute top-3 right-4 text-lg"
+              style={{ color: "hsl(330 80% 60% / 0.4)" }}
+              animate={{ scale: [1, 1.2, 1], opacity: [0.4, 0.7, 0.4] }}
+              transition={{ duration: 2, repeat: Infinity }}
+            >
+              ♥
+            </motion.div>
+          </div>
+        </motion.div>
+      </div>
           />
         </motion.div>
       </div>
