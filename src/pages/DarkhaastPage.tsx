@@ -248,23 +248,27 @@ const DarkhaastPage = () => {
           </div>
         </motion.div>
       </div>
-          />
-        </motion.div>
-      </div>
 
-      {/* Mobile: message & gif below */}
-      <div className="relative z-10 md:hidden flex flex-col items-center gap-4 mt-6 px-6">
-        <div className="bg-background/30 backdrop-blur-md rounded-xl p-4 border border-gold-light/10">
-          <p className="font-serif text-xs italic leading-relaxed text-gold-light/90">
+      {/* Mobile: message below */}
+      <motion.div
+        className="relative z-10 md:hidden mt-6 px-6 max-w-sm"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 2, duration: 0.8 }}
+      >
+        <div
+          className="rounded-2xl p-5 overflow-hidden relative"
+          style={{
+            background: "linear-gradient(135deg, hsl(330 60% 15% / 0.6), hsl(340 40% 10% / 0.5))",
+            backdropFilter: "blur(20px)",
+            border: "1px solid hsl(330 80% 60% / 0.2)",
+          }}
+        >
+          <p className="font-serif text-xs italic leading-relaxed" style={{ color: "hsl(330 80% 70%)" }}>
             <TypewriterText text={MESSAGE} delay={2.5} />
           </p>
         </div>
-        <img
-          src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExN2JnN2FzdDhjOHpicmZ5ODQwN2tlbDQ0c20wYTdjeWd1ZGY2enh0diZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/WrYa0Qdz9pKLuDwDzx/giphy.gif"
-          alt="Cute gif"
-          className="w-36 h-36 rounded-xl object-cover shadow-lg"
-        />
-      </div>
+      </motion.div>
 
       {/* Subtle floating particles */}
       {[...Array(5)].map((_, i) => (
