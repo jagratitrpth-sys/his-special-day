@@ -91,7 +91,7 @@ const DarkhaastPage = () => {
 
   return (
     <div
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-80 pb-20"
+      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-40 pb-20"
       style={{ backgroundImage: `url(${nightBg})`, backgroundSize: "cover", backgroundPosition: "center" }}
     >
       <div className="absolute inset-0 bg-background/70 backdrop-blur-sm" />
