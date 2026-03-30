@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Volume2, VolumeX } from "lucide-react";
 import MagicalBackground from "@/components/MagicalBackground";
+import GlitterTrail from "@/components/GlitterTrail";
+import StarField from "@/components/StarField";
 
 const TARGET_DATE = new Date("2026-05-29T00:00:00");
 
@@ -28,6 +30,8 @@ const CountdownPage = () => {
   const navigate = useNavigate();
   const [timeLeft, setTimeLeft] = useState<TimeLeft>(getTimeLeft());
 
+  const [isPlaying, setIsPlaying] = useState(false);
+
   useEffect(() => {
     const timer = setInterval(() => setTimeLeft(getTimeLeft()), 1000);
     return () => clearInterval(timer);
@@ -43,6 +47,62 @@ const CountdownPage = () => {
   return (
     <div className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-background">
       <MagicalBackground />
+      <GlitterTrail />
+      <StarField />
+
+      {/* Music toggle */}
+      <div className="fixed top-6 right-6 z-50 flex flex-col items-end gap-2">
+        <motion.button
+          onClick={() => setIsPlaying(!isPlaying)}
+          className="flex items-center gap-2 px-4 py-2 rounded-full backdrop-blur-md border border-border/50 font-serif text-sm transition-colors"
+          style={{ background: "hsl(232 35% 15% / 0.8)", color: "hsl(42 70% 75%)" }}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 1 }}
+        >
+          {isPlaying ? <Volume2 size={16} /> : <VolumeX size={16} />}
+          <span>{isPlaying ? "Playing" : "Play Music"}</span>
+          <AnimatePresence>
+            {isPlaying && (
+              <div className="flex items-end gap-0.5 h-4 ml-1">
+                {[0, 1, 2].map((i) => (
+                  <motion.div
+                    key={i}
+                    className="w-0.5 rounded-full"
+                    style={{ background: "hsl(42 80% 55%)" }}
+                    initial={{ height: 2 }}
+                    animate={{ height: [4, 14, 6, 12, 4] }}
+                    transition={{ duration: 1, delay: i * 0.15, repeat: Infinity, ease: "easeInOut" }}
+                  />
+                ))}
+              </div>
+            )}
+          </AnimatePresence>
+        </motion.button>
+        <AnimatePresence>
+          {isPlaying && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8, y: -10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.8, y: -10 }}
+              className="rounded-xl overflow-hidden shadow-lg"
+              style={{ width: 220 }}
+            >
+              <iframe
+                width="220"
+                height="50"
+                src="https://www.youtube.com/embed/5u4xTa3LR2U?autoplay=1&loop=1&playlist=5u4xTa3LR2U"
+                title="Countdown Music"
+                allow="autoplay; encrypted-media"
+                allowFullScreen
+                style={{ border: "none" }}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
 
       {/* Back button */}
       <motion.button
