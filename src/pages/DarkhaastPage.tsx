@@ -210,6 +210,38 @@ const DarkhaastPage = () => {
         />
       </motion.div>
 
+      {/* Personal message */}
+      <motion.div
+        className="relative z-10 max-w-lg px-6 mt-8 mb-6"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1, duration: 0.8 }}
+      >
+        <div
+          className="relative rounded-2xl p-5 overflow-hidden"
+          style={{
+            background: "linear-gradient(135deg, hsl(330 60% 15% / 0.5), hsl(340 40% 10% / 0.4))",
+            backdropFilter: "blur(20px)",
+            border: "1px solid hsl(330 80% 60% / 0.2)",
+            boxShadow: "0 8px 32px hsl(330 80% 50% / 0.12), inset 0 1px 0 hsl(330 80% 70% / 0.1)",
+          }}
+        >
+          <p
+            className="font-serif text-xs md:text-sm italic leading-relaxed relative z-10"
+            style={{ color: "hsl(330 80% 70%)" }}
+          >
+            <TypewriterText text={MESSAGE} delay={2} />
+          </p>
+          <motion.span
+            className="absolute top-2 right-3 text-base"
+            style={{ color: "hsl(330 80% 60% / 0.4)" }}
+            animate={{ scale: [1, 1.2, 1], opacity: [0.4, 0.7, 0.4] }}
+            transition={{ duration: 2, repeat: Infinity }}
+          >
+            ♥
+          </motion.span>
+        </div>
+      </motion.div>
 
       {/* Subtle floating particles */}
       {[...Array(5)].map((_, i) => (
