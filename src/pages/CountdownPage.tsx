@@ -30,6 +30,8 @@ const CountdownPage = () => {
   const navigate = useNavigate();
   const [timeLeft, setTimeLeft] = useState<TimeLeft>(getTimeLeft());
 
+  const [isPlaying, setIsPlaying] = useState(false);
+
   useEffect(() => {
     const timer = setInterval(() => setTimeLeft(getTimeLeft()), 1000);
     return () => clearInterval(timer);
