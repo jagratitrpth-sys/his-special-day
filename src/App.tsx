@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index.tsx";
 import LetterPage from "./pages/LetterPage.tsx";
 import DarkhaastPage from "./pages/DarkhaastPage.tsx";
+import CountdownPage from "./pages/CountdownPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -20,6 +21,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/letter" element={<LetterPage />} />
           <Route path="/darkhaast" element={<DarkhaastPage />} />
+          <Route path="/countdown" element={<CountdownPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
