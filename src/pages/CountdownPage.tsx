@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Volume2, VolumeX } from "lucide-react";
 import MagicalBackground from "@/components/MagicalBackground";
+import GlitterTrail from "@/components/GlitterTrail";
+import StarField from "@/components/StarField";
 
 const TARGET_DATE = new Date("2026-05-29T00:00:00");
 
