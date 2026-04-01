@@ -147,31 +147,31 @@ const Index = () => {
             >
               <div className="w-10 h-16 md:w-14 md:h-20 rounded-full -rotate-[25deg] origin-bottom-right"
                 style={{
-                  background: "radial-gradient(ellipse at 40% 40%, hsl(42 90% 75%) 0%, hsl(42 80% 60%) 60%, hsl(42 70% 50%) 100%)",
+                  background: "radial-gradient(ellipse at 40% 40%, hsl(0 0% 98%) 0%, hsl(0 0% 90%) 60%, hsl(0 0% 82%) 100%)",
                   boxShadow: "1px 2px 6px rgba(0,0,0,0.2)",
                 }}
               />
               <div className="w-10 h-16 md:w-14 md:h-20 rounded-full rotate-[25deg] origin-bottom-left -ml-4"
                 style={{
-                  background: "radial-gradient(ellipse at 60% 40%, hsl(42 90% 75%) 0%, hsl(42 80% 60%) 60%, hsl(42 70% 50%) 100%)",
+                  background: "radial-gradient(ellipse at 60% 40%, hsl(0 0% 98%) 0%, hsl(0 0% 90%) 60%, hsl(0 0% 82%) 100%)",
                   boxShadow: "-1px 2px 6px rgba(0,0,0,0.2)",
                 }}
               />
               <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-5 h-5 md:w-6 md:h-6 rounded-full"
                 style={{
-                  background: "radial-gradient(circle at 40% 35%, hsl(42 90% 75%), hsl(42 80% 55%))",
+                  background: "radial-gradient(circle at 40% 35%, hsl(0 0% 98%), hsl(0 0% 85%))",
                   boxShadow: "0 2px 4px rgba(0,0,0,0.2)",
                 }}
               />
               <div className="absolute -bottom-3 left-1/2 -translate-x-[120%] w-4 h-8 md:w-5 md:h-10 -rotate-[15deg]"
                 style={{
-                  background: "linear-gradient(180deg, hsl(42 85% 65%) 0%, hsl(42 90% 72%) 100%)",
+                  background: "linear-gradient(180deg, hsl(0 0% 92%) 0%, hsl(0 0% 96%) 100%)",
                   clipPath: "polygon(30% 0%, 100% 0%, 70% 100%, 0% 100%)",
                 }}
               />
               <div className="absolute -bottom-3 left-1/2 translate-x-[20%] w-4 h-8 md:w-5 md:h-10 rotate-[15deg]"
                 style={{
-                  background: "linear-gradient(180deg, hsl(42 85% 65%) 0%, hsl(42 90% 72%) 100%)",
+                  background: "linear-gradient(180deg, hsl(0 0% 92%) 0%, hsl(0 0% 96%) 100%)",
                   clipPath: "polygon(0% 0%, 70% 0%, 100% 100%, 30% 100%)",
                 }}
               />
