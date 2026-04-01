@@ -115,17 +115,17 @@ const Index = () => {
             <motion.div
               className="relative z-10 w-56 h-14 md:w-80 md:h-18 rounded-t-md mx-auto"
               style={{
-                background: "linear-gradient(180deg, hsl(205 65% 62%) 0%, hsl(205 60% 52%) 100%)",
-                boxShadow: "0 -2px 8px rgba(0,0,0,0.15), inset 0 1px 0 hsl(205 70% 72%)",
+                background: "linear-gradient(180deg, hsl(330 70% 55%) 0%, hsl(330 65% 45%) 100%)",
+                boxShadow: "0 -2px 8px rgba(0,0,0,0.15), inset 0 1px 0 hsl(330 75% 65%)",
               }}
               animate={
                 isOpen
-                  ? { y: -120, rotateX: -50, opacity: 0 }
-                  : { y: [0, -3, 0] }
+                  ? { y: -180, rotateX: -70, rotateZ: 15, scale: 0.6, opacity: 0 }
+                  : { y: [0, -5, 0], rotateZ: [0, -1, 0, 1, 0] }
               }
               transition={
                 isOpen
-                  ? { duration: 0.6, ease: "easeOut" }
+                  ? { duration: 0.8, ease: [0.22, 1, 0.36, 1] }
                   : { duration: 3, repeat: Infinity, ease: "easeInOut" }
               }
             >
