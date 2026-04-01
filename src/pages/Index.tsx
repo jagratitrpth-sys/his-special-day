@@ -179,22 +179,22 @@ const Index = () => {
 
             {/* Box body */}
             <div
-              className="relative w-56 h-44 md:w-80 md:h-56 rounded-b-md mx-auto overflow-hidden"
+              className="relative w-56 h-44 md:w-80 md:h-56 rounded-b-md mx-auto overflow-visible"
               style={{
-                background: "linear-gradient(180deg, hsl(330 60% 48%) 0%, hsl(330 55% 38%) 100%)",
-                boxShadow: "inset 0 2px 4px rgba(0,0,0,0.2), inset 0 -1px 0 hsl(330 65% 55%)",
+                background: "linear-gradient(180deg, hsl(205 55% 50%) 0%, hsl(205 50% 42%) 100%)",
+                boxShadow: "inset 0 2px 4px rgba(0,0,0,0.2), inset 0 -1px 0 hsl(205 60% 55%)",
               }}
             >
               {/* Ribbons on body */}
               <div
                 className="ribbon-shimmer absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-5 md:w-6"
-                style={{ background: "linear-gradient(90deg, hsl(42 90% 70%) 0%, hsl(42 80% 55%) 50%, hsl(42 90% 70%) 100%)" }}
+                style={{ background: "linear-gradient(90deg, hsl(0 0% 95%) 0%, hsl(0 0% 85%) 50%, hsl(0 0% 95%) 100%)" }}
               />
               <div
                 className="ribbon-shimmer absolute left-0 right-0 top-1/2 -translate-y-1/2 h-5 md:h-6"
-                style={{ background: "linear-gradient(180deg, hsl(42 90% 70%) 0%, hsl(42 80% 55%) 50%, hsl(42 90% 70%) 100%)" }}
+                style={{ background: "linear-gradient(180deg, hsl(0 0% 95%) 0%, hsl(0 0% 85%) 50%, hsl(0 0% 95%) 100%)" }}
               />
-              <div className="absolute inset-0 rounded-b-md" style={{ boxShadow: "inset 0 1px 0 hsl(330 65% 55% / 0.5)" }} />
+              <div className="absolute inset-0 rounded-b-md" style={{ boxShadow: "inset 0 1px 0 hsl(205 60% 58% / 0.5)" }} />
 
               {/* Magical glow burst on open */}
               <AnimatePresence>
@@ -202,12 +202,95 @@ const Index = () => {
                   <motion.div
                     className="absolute inset-0 z-20 pointer-events-none"
                     initial={{ opacity: 0 }}
-                    animate={{ opacity: [0, 0.8, 0] }}
+                    animate={{ opacity: [0, 0.9, 0] }}
                     transition={{ duration: 1.2 }}
                     style={{
-                      background: "radial-gradient(circle at 50% 30%, hsl(330 80% 70% / 0.6), hsl(42 80% 55% / 0.3), transparent 70%)",
+                      background: "radial-gradient(circle at 50% 20%, hsl(42 80% 70% / 0.7), hsl(205 60% 60% / 0.3), transparent 70%)",
                     }}
                   />
+                )}
+              </AnimatePresence>
+
+              {/* Sparkle particles bursting out */}
+              <AnimatePresence>
+                {isOpen && (
+                  <>
+                    {[...Array(20)].map((_, i) => {
+                      const angle = (i / 20) * 360;
+                      const distance = 80 + Math.random() * 120;
+                      const x = Math.cos((angle * Math.PI) / 180) * distance;
+                      const y = Math.sin((angle * Math.PI) / 180) * distance - 40;
+                      const size = 4 + Math.random() * 8;
+                      const colors = [
+                        "hsl(42 90% 65%)",
+                        "hsl(205 70% 65%)",
+                        "hsl(330 70% 65%)",
+                        "hsl(0 0% 95%)",
+                        "hsl(280 60% 65%)",
+                      ];
+                      const color = colors[i % colors.length];
+                      return (
+                        <motion.div
+                          key={`sparkle-${i}`}
+                          className="absolute z-50 pointer-events-none rounded-full"
+                          style={{
+                            width: size,
+                            height: size,
+                            left: "50%",
+                            top: "30%",
+                            background: `radial-gradient(circle, ${color}, transparent)`,
+                            boxShadow: `0 0 ${size * 2}px ${color}`,
+                          }}
+                          initial={{ x: 0, y: 0, opacity: 1, scale: 0 }}
+                          animate={{
+                            x: x,
+                            y: y,
+                            opacity: [1, 1, 0],
+                            scale: [0, 1.5, 0.5],
+                            rotate: [0, 360],
+                          }}
+                          transition={{
+                            duration: 1.2 + Math.random() * 0.8,
+                            delay: 0.1 + i * 0.03,
+                            ease: "easeOut",
+                          }}
+                        />
+                      );
+                    })}
+                    {/* Star sparkles */}
+                    {[...Array(8)].map((_, i) => {
+                      const angle = (i / 8) * 360;
+                      const distance = 60 + Math.random() * 100;
+                      const x = Math.cos((angle * Math.PI) / 180) * distance;
+                      const y = Math.sin((angle * Math.PI) / 180) * distance - 60;
+                      return (
+                        <motion.div
+                          key={`star-${i}`}
+                          className="absolute z-50 pointer-events-none text-primary"
+                          style={{
+                            left: "50%",
+                            top: "30%",
+                            fontSize: 12 + Math.random() * 10,
+                          }}
+                          initial={{ x: 0, y: 0, opacity: 1, scale: 0 }}
+                          animate={{
+                            x: x,
+                            y: y,
+                            opacity: [1, 1, 0],
+                            scale: [0, 1.8, 0],
+                            rotate: [0, 180, 360],
+                          }}
+                          transition={{
+                            duration: 1.5,
+                            delay: 0.2 + i * 0.08,
+                            ease: "easeOut",
+                          }}
+                        >
+                          ✦
+                        </motion.div>
+                      );
+                    })}
+                  </>
                 )}
               </AnimatePresence>
 
