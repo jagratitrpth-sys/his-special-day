@@ -11,7 +11,7 @@ import MusicToggle from "@/components/MusicToggle";
 const giftItems = [
   { id: "music", icon: Music, label: "A Song For You", route: "/darkhaast", color: "hsl(42 80% 55%)" },
   { id: "clock", icon: Clock, label: "Countdown", route: "/countdown", color: "hsl(205 65% 62%)" },
-  { id: "placeholder2", icon: Star, label: "Coming Soon", route: null, color: "hsl(280 50% 60%)" },
+  { id: "scroll", icon: Star, label: "A Letter", route: "/scroll-letter", color: "hsl(280 50% 60%)" },
   { id: "placeholder3", icon: Heart, label: "Coming Soon", route: null, color: "hsl(340 50% 55%)" },
   { id: "placeholder4", icon: Gift, label: "Coming Soon", route: null, color: "hsl(42 70% 75%)" },
 ];
