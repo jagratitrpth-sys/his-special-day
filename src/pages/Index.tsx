@@ -258,8 +258,8 @@ const Index = () => {
                       );
                     })}
                     {/* Star sparkles */}
-                    {[...Array(8)].map((_, i) => {
-                      const angle = (i / 8) * 360;
+                    {[...Array(30)].map((_, i) => {
+                      const angle = (i / 30) * 360;
                       const distance = 60 + Math.random() * 100;
                       const x = Math.cos((angle * Math.PI) / 180) * distance;
                       const y = Math.sin((angle * Math.PI) / 180) * distance - 60;
