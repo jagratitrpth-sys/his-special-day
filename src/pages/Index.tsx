@@ -142,8 +142,8 @@ const Index = () => {
             {/* Ribbon bow - hides when open */}
             <motion.div
               className="absolute -top-12 md:-top-14 left-1/2 -translate-x-1/2 flex items-end z-20"
-              animate={isOpen ? { y: -120, opacity: 0 } : {}}
-              transition={{ duration: 0.5 }}
+              animate={isOpen ? { y: -180, opacity: 0, rotateZ: -20, scale: 0.5 } : {}}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="w-10 h-16 md:w-14 md:h-20 rounded-full -rotate-[25deg] origin-bottom-right"
                 style={{
