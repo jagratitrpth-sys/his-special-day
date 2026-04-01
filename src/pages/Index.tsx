@@ -159,19 +159,19 @@ const Index = () => {
               />
               <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-5 h-5 md:w-6 md:h-6 rounded-full"
                 style={{
-                  background: "radial-gradient(circle at 40% 35%, hsl(0 0% 98%), hsl(0 0% 85%))",
+                  background: "radial-gradient(circle at 40% 35%, hsl(42 90% 75%), hsl(42 80% 55%))",
                   boxShadow: "0 2px 4px rgba(0,0,0,0.2)",
                 }}
               />
               <div className="absolute -bottom-3 left-1/2 -translate-x-[120%] w-4 h-8 md:w-5 md:h-10 -rotate-[15deg]"
                 style={{
-                  background: "linear-gradient(180deg, hsl(0 0% 92%) 0%, hsl(0 0% 96%) 100%)",
+                  background: "linear-gradient(180deg, hsl(42 85% 65%) 0%, hsl(42 90% 72%) 100%)",
                   clipPath: "polygon(30% 0%, 100% 0%, 70% 100%, 0% 100%)",
                 }}
               />
               <div className="absolute -bottom-3 left-1/2 translate-x-[20%] w-4 h-8 md:w-5 md:h-10 rotate-[15deg]"
                 style={{
-                  background: "linear-gradient(180deg, hsl(0 0% 92%) 0%, hsl(0 0% 96%) 100%)",
+                  background: "linear-gradient(180deg, hsl(42 85% 65%) 0%, hsl(42 90% 72%) 100%)",
                   clipPath: "polygon(0% 0%, 70% 0%, 100% 100%, 30% 100%)",
                 }}
               />
