@@ -115,8 +115,8 @@ const Index = () => {
             <motion.div
               className="relative z-10 w-56 h-14 md:w-80 md:h-18 rounded-t-md mx-auto"
               style={{
-                background: "linear-gradient(180deg, hsl(330 70% 55%) 0%, hsl(330 65% 45%) 100%)",
-                boxShadow: "0 -2px 8px rgba(0,0,0,0.15), inset 0 1px 0 hsl(330 75% 65%)",
+                background: "linear-gradient(180deg, hsl(205 65% 62%) 0%, hsl(205 60% 52%) 100%)",
+                boxShadow: "0 -2px 8px rgba(0,0,0,0.15), inset 0 1px 0 hsl(205 70% 72%)",
               }}
               animate={
                 isOpen
@@ -131,11 +131,11 @@ const Index = () => {
             >
               <div
                 className="ribbon-shimmer absolute left-0 right-0 top-1/2 -translate-y-1/2 h-5 md:h-6"
-                style={{ background: "linear-gradient(180deg, hsl(42 90% 70%) 0%, hsl(42 80% 55%) 50%, hsl(42 90% 70%) 100%)" }}
+                style={{ background: "linear-gradient(180deg, hsl(0 0% 98%) 0%, hsl(0 0% 88%) 50%, hsl(0 0% 98%) 100%)" }}
               />
               <div
                 className="ribbon-shimmer absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-5 md:w-6"
-                style={{ background: "linear-gradient(90deg, hsl(42 90% 70%) 0%, hsl(42 80% 55%) 50%, hsl(42 90% 70%) 100%)" }}
+                style={{ background: "linear-gradient(90deg, hsl(0 0% 98%) 0%, hsl(0 0% 88%) 50%, hsl(0 0% 98%) 100%)" }}
               />
             </motion.div>
 
