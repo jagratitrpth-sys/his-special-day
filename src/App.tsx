@@ -23,6 +23,7 @@ const App = () => (
           <Route path="/letter" element={<LetterPage />} />
           <Route path="/darkhaast" element={<DarkhaastPage />} />
           <Route path="/countdown" element={<CountdownPage />} />
+          <Route path="/scroll-letter" element={<ScrollLetterPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
