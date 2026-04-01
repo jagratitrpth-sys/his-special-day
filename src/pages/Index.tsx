@@ -147,13 +147,13 @@ const Index = () => {
             >
               <div className="w-10 h-16 md:w-14 md:h-20 rounded-full -rotate-[25deg] origin-bottom-right"
                 style={{
-                  background: "radial-gradient(ellipse at 40% 40%, hsl(0 0% 98%) 0%, hsl(0 0% 90%) 60%, hsl(0 0% 82%) 100%)",
+                  background: "radial-gradient(ellipse at 40% 40%, hsl(42 90% 75%) 0%, hsl(42 80% 60%) 60%, hsl(42 70% 50%) 100%)",
                   boxShadow: "1px 2px 6px rgba(0,0,0,0.2)",
                 }}
               />
               <div className="w-10 h-16 md:w-14 md:h-20 rounded-full rotate-[25deg] origin-bottom-left -ml-4"
                 style={{
-                  background: "radial-gradient(ellipse at 60% 40%, hsl(0 0% 98%) 0%, hsl(0 0% 90%) 60%, hsl(0 0% 82%) 100%)",
+                  background: "radial-gradient(ellipse at 60% 40%, hsl(42 90% 75%) 0%, hsl(42 80% 60%) 60%, hsl(42 70% 50%) 100%)",
                   boxShadow: "-1px 2px 6px rgba(0,0,0,0.2)",
                 }}
               />
