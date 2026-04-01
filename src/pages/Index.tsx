@@ -110,7 +110,7 @@ const Index = () => {
           whileTap={!isOpen ? { scale: 0.95 } : {}}
           onClick={handleUnwrap}
         >
-          <div className="relative" style={{ filter: "drop-shadow(0 20px 40px rgba(0,0,0,0.5))" }}>
+          <div className="relative" style={{ filter: "drop-shadow(0 20px 40px rgba(0,0,0,0.5))", perspective: "800px" }}>
             {/* Box lid */}
             <motion.div
               className="relative z-10 w-56 h-14 md:w-80 md:h-18 rounded-t-md mx-auto"
