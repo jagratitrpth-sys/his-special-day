@@ -110,68 +110,68 @@ const Index = () => {
           whileTap={!isOpen ? { scale: 0.95 } : {}}
           onClick={handleUnwrap}
         >
-          <div className="relative" style={{ filter: "drop-shadow(0 20px 40px rgba(0,0,0,0.5))" }}>
+          <div className="relative" style={{ filter: "drop-shadow(0 20px 40px rgba(0,0,0,0.5))", perspective: "800px" }}>
             {/* Box lid */}
             <motion.div
               className="relative z-10 w-56 h-14 md:w-80 md:h-18 rounded-t-md mx-auto"
               style={{
-                background: "linear-gradient(180deg, hsl(205 65% 62%) 0%, hsl(205 60% 52%) 100%)",
-                boxShadow: "0 -2px 8px rgba(0,0,0,0.15), inset 0 1px 0 hsl(205 70% 72%)",
+                background: "linear-gradient(180deg, hsl(330 70% 55%) 0%, hsl(330 65% 45%) 100%)",
+                boxShadow: "0 -2px 8px rgba(0,0,0,0.15), inset 0 1px 0 hsl(330 75% 65%)",
               }}
               animate={
                 isOpen
-                  ? { y: -120, rotateX: -50, opacity: 0 }
-                  : { y: [0, -3, 0] }
+                  ? { y: -180, rotateX: -70, rotateZ: 15, scale: 0.6, opacity: 0 }
+                  : { y: [0, -5, 0], rotateZ: [0, -1, 0, 1, 0] }
               }
               transition={
                 isOpen
-                  ? { duration: 0.6, ease: "easeOut" }
+                  ? { duration: 0.8, ease: [0.22, 1, 0.36, 1] }
                   : { duration: 3, repeat: Infinity, ease: "easeInOut" }
               }
             >
               <div
                 className="ribbon-shimmer absolute left-0 right-0 top-1/2 -translate-y-1/2 h-5 md:h-6"
-                style={{ background: "linear-gradient(180deg, hsl(0 0% 98%) 0%, hsl(0 0% 88%) 50%, hsl(0 0% 98%) 100%)" }}
+                style={{ background: "linear-gradient(180deg, hsl(42 90% 70%) 0%, hsl(42 80% 55%) 50%, hsl(42 90% 70%) 100%)" }}
               />
               <div
                 className="ribbon-shimmer absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-5 md:w-6"
-                style={{ background: "linear-gradient(90deg, hsl(0 0% 98%) 0%, hsl(0 0% 88%) 50%, hsl(0 0% 98%) 100%)" }}
+                style={{ background: "linear-gradient(90deg, hsl(42 90% 70%) 0%, hsl(42 80% 55%) 50%, hsl(42 90% 70%) 100%)" }}
               />
             </motion.div>
 
             {/* Ribbon bow - hides when open */}
             <motion.div
               className="absolute -top-12 md:-top-14 left-1/2 -translate-x-1/2 flex items-end z-20"
-              animate={isOpen ? { y: -120, opacity: 0 } : {}}
-              transition={{ duration: 0.5 }}
+              animate={isOpen ? { y: -180, opacity: 0, rotateZ: -20, scale: 0.5 } : {}}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="w-10 h-16 md:w-14 md:h-20 rounded-full -rotate-[25deg] origin-bottom-right"
                 style={{
-                  background: "radial-gradient(ellipse at 40% 40%, hsl(0 0% 98%) 0%, hsl(0 0% 90%) 60%, hsl(0 0% 82%) 100%)",
+                  background: "radial-gradient(ellipse at 40% 40%, hsl(42 90% 75%) 0%, hsl(42 80% 60%) 60%, hsl(42 70% 50%) 100%)",
                   boxShadow: "1px 2px 6px rgba(0,0,0,0.2)",
                 }}
               />
               <div className="w-10 h-16 md:w-14 md:h-20 rounded-full rotate-[25deg] origin-bottom-left -ml-4"
                 style={{
-                  background: "radial-gradient(ellipse at 60% 40%, hsl(0 0% 98%) 0%, hsl(0 0% 90%) 60%, hsl(0 0% 82%) 100%)",
+                  background: "radial-gradient(ellipse at 60% 40%, hsl(42 90% 75%) 0%, hsl(42 80% 60%) 60%, hsl(42 70% 50%) 100%)",
                   boxShadow: "-1px 2px 6px rgba(0,0,0,0.2)",
                 }}
               />
               <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-5 h-5 md:w-6 md:h-6 rounded-full"
                 style={{
-                  background: "radial-gradient(circle at 40% 35%, hsl(0 0% 98%), hsl(0 0% 85%))",
+                  background: "radial-gradient(circle at 40% 35%, hsl(42 90% 75%), hsl(42 80% 55%))",
                   boxShadow: "0 2px 4px rgba(0,0,0,0.2)",
                 }}
               />
               <div className="absolute -bottom-3 left-1/2 -translate-x-[120%] w-4 h-8 md:w-5 md:h-10 -rotate-[15deg]"
                 style={{
-                  background: "linear-gradient(180deg, hsl(0 0% 92%) 0%, hsl(0 0% 96%) 100%)",
+                  background: "linear-gradient(180deg, hsl(42 85% 65%) 0%, hsl(42 90% 72%) 100%)",
                   clipPath: "polygon(30% 0%, 100% 0%, 70% 100%, 0% 100%)",
                 }}
               />
               <div className="absolute -bottom-3 left-1/2 translate-x-[20%] w-4 h-8 md:w-5 md:h-10 rotate-[15deg]"
                 style={{
-                  background: "linear-gradient(180deg, hsl(0 0% 92%) 0%, hsl(0 0% 96%) 100%)",
+                  background: "linear-gradient(180deg, hsl(42 85% 65%) 0%, hsl(42 90% 72%) 100%)",
                   clipPath: "polygon(0% 0%, 70% 0%, 100% 100%, 30% 100%)",
                 }}
               />
@@ -181,20 +181,35 @@ const Index = () => {
             <div
               className="relative w-56 h-44 md:w-80 md:h-56 rounded-b-md mx-auto overflow-hidden"
               style={{
-                background: "linear-gradient(180deg, hsl(205 55% 50%) 0%, hsl(205 50% 42%) 100%)",
-                boxShadow: "inset 0 2px 4px rgba(0,0,0,0.2), inset 0 -1px 0 hsl(205 60% 55%)",
+                background: "linear-gradient(180deg, hsl(330 60% 48%) 0%, hsl(330 55% 38%) 100%)",
+                boxShadow: "inset 0 2px 4px rgba(0,0,0,0.2), inset 0 -1px 0 hsl(330 65% 55%)",
               }}
             >
               {/* Ribbons on body */}
               <div
                 className="ribbon-shimmer absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-5 md:w-6"
-                style={{ background: "linear-gradient(90deg, hsl(0 0% 95%) 0%, hsl(0 0% 85%) 50%, hsl(0 0% 95%) 100%)" }}
+                style={{ background: "linear-gradient(90deg, hsl(42 90% 70%) 0%, hsl(42 80% 55%) 50%, hsl(42 90% 70%) 100%)" }}
               />
               <div
                 className="ribbon-shimmer absolute left-0 right-0 top-1/2 -translate-y-1/2 h-5 md:h-6"
-                style={{ background: "linear-gradient(180deg, hsl(0 0% 95%) 0%, hsl(0 0% 85%) 50%, hsl(0 0% 95%) 100%)" }}
+                style={{ background: "linear-gradient(180deg, hsl(42 90% 70%) 0%, hsl(42 80% 55%) 50%, hsl(42 90% 70%) 100%)" }}
               />
-              <div className="absolute inset-0 rounded-b-md" style={{ boxShadow: "inset 0 1px 0 hsl(205 60% 58% / 0.5)" }} />
+              <div className="absolute inset-0 rounded-b-md" style={{ boxShadow: "inset 0 1px 0 hsl(330 65% 55% / 0.5)" }} />
+
+              {/* Magical glow burst on open */}
+              <AnimatePresence>
+                {isOpen && (
+                  <motion.div
+                    className="absolute inset-0 z-20 pointer-events-none"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: [0, 0.8, 0] }}
+                    transition={{ duration: 1.2 }}
+                    style={{
+                      background: "radial-gradient(circle at 50% 30%, hsl(330 80% 70% / 0.6), hsl(42 80% 55% / 0.3), transparent 70%)",
+                    }}
+                  />
+                )}
+              </AnimatePresence>
 
               {/* Gift items inside (visible when open) */}
               <AnimatePresence>
