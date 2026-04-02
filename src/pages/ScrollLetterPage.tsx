@@ -120,11 +120,11 @@ const ScrollLetterPage = () => {
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 4.2, type: "spring", bounce: 0.4 }}
                 >
-                  <p className="font-display text-3xl md:text-4xl font-bold" style={{ color: "#d4145a" }}>
-                    HAPPY!!!!!!! BIRTHDAY!!!!!!<br />BOYFRIEND!!!!!!!
+                  <p className="text-3xl md:text-4xl font-black tracking-wide uppercase" style={{ color: "#d4145a", letterSpacing: "0.08em" }}>
+                    HAPPY BIRTHDAY
                   </p>
-                  <p className="text-3xl mt-4">
-                    🥳🎂🎉🎂🥳🥳🎂🎉🎉🎉
+                  <p className="text-3xl md:text-4xl font-black tracking-wide uppercase mt-1" style={{ color: "#d4145a", letterSpacing: "0.08em" }}>
+                    BOYFRIEND ❤️
                   </p>
                 </motion.div>
               </div>
