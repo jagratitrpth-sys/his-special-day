@@ -1,7 +1,7 @@
 import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { Clock, Gift, Star, Heart, Music } from "lucide-react";
+import { Clock, Gift, Star, Heart, Music, Cake } from "lucide-react";
 import nightBg from "@/assets/night-bg.jpg";
 import StarField from "@/components/StarField";
 import Confetti from "@/components/Confetti";
