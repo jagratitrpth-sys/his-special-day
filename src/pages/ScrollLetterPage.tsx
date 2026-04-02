@@ -17,6 +17,7 @@ const nicknames = [
 
 const ScrollLetterPage = () => {
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     // Auto-play music from 0:20
@@ -30,6 +31,15 @@ const ScrollLetterPage = () => {
       <div className="absolute inset-0 bg-background/30" />
       <StarField />
       <GlitterTrail />
+
+      {/* Back button */}
+      <button
+        onClick={() => navigate("/")}
+        className="fixed top-6 left-6 z-50 flex items-center gap-2 px-4 py-2 rounded-full bg-black/50 text-white backdrop-blur-sm hover:bg-black/70 transition-colors"
+      >
+        <ArrowLeft size={18} />
+        <span className="text-sm font-medium">Back</span>
+      </button>
 
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 py-16">
         <motion.div
@@ -51,7 +61,7 @@ const ScrollLetterPage = () => {
                 The Unique Address
               </h2>
 
-              <div className="font-serif text-base md:text-lg leading-relaxed space-y-5" style={{ color: "hsl(30 30% 20%)" }}>
+              <div className="font-serif text-base md:text-lg leading-relaxed space-y-5" style={{ color: "#1a1a1a" }}>
                 <p>
                   Well, to begin this I have to address you — and you do know that you have at least a dozen names according to me, like:
                 </p>
@@ -86,6 +96,37 @@ const ScrollLetterPage = () => {
                 >
                   Our first meeting will give you the reason for the last one 😉
                 </motion.p>
+
+                <motion.div
+                  className="space-y-5 mt-8 pt-6"
+                  style={{ borderTop: "1px solid hsl(30 35% 65%)" }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 3.5 }}
+                >
+                  <p>
+                    Well you know, our story has been anything but ordinary and I know we have gone through many phases like sometimes we are happy, some other time sad, sometimes we don't even argue on situations anybody else would be, some other times either of us would be angry about the situation not the person and many more who knows them more than us, 😂 right? But I want to tell you this honestly —
+                  </p>
+
+                  <p>
+                    I love you more than these situations we faced till now and 99% more, we will face in future but by any chance if we don't work out no matter the reason, I genuinely want you to end up someone who you know you can share your life with (well you don't know but it can be me too 😂) but jokes aside remember the last part too.
+                  </p>
+                </motion.div>
+
+                <motion.div
+                  className="text-center mt-10 pt-6"
+                  style={{ borderTop: "1px solid hsl(30 35% 65%)" }}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 4.2, type: "spring", bounce: 0.4 }}
+                >
+                  <p className="font-display text-3xl md:text-4xl font-bold" style={{ color: "#d4145a" }}>
+                    HAPPY!!!!!!! BIRTHDAY!!!!!!<br />BOYFRIEND!!!!!!!
+                  </p>
+                  <p className="text-3xl mt-4">
+                    🥳🎂🎉🎂🥳🥳🎂🎉🎉🎉
+                  </p>
+                </motion.div>
               </div>
             </motion.div>
           </div>
