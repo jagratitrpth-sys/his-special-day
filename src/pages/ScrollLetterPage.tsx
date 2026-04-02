@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
 import nightBg from "@/assets/night-bg.jpg";
 import StarField from "@/components/StarField";
 import GlitterTrail from "@/components/GlitterTrail";
