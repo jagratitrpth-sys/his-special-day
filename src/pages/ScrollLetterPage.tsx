@@ -1,9 +1,25 @@
 import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
 import nightBg from "@/assets/night-bg.jpg";
 import StarField from "@/components/StarField";
 import GlitterTrail from "@/components/GlitterTrail";
 
+const nicknames = [
+  { name: "Mr. Angry Bird", emoji: "😤😡", note: "(well I am creative, aren't I? 😂)", color: "#8B0000", delay: 1.2 },
+  { name: "Mr. Kareela", emoji: "", note: "(it was a popular one)", color: "#006400", delay: 1.5 },
+  { name: "Mr. Boss Baby", emoji: "", note: "(well you are too cute 🥺🥺🥺🥺)", color: "#89CFF0", delay: 1.8 },
+  { name: "Mr. Challu Khopdhi", emoji: "", note: "(that's true too 😂)", color: "#4169E1", delay: 2.1 },
+  { name: "Mr. Grumpy", emoji: "", note: "(can't forget that one)", color: "#FF8C00", delay: 2.4 },
+  { name: "Mr. Akdhu 🎀🎀🎀", emoji: "", note: "", color: "#FF69B4", delay: 2.7 },
+];
+
 const ScrollLetterPage = () => {
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+
+  useEffect(() => {
+    // Auto-play music from 0:20
+  }, []);
+
   return (
     <div
       className="relative min-h-screen overflow-hidden"
@@ -21,10 +37,8 @@ const ScrollLetterPage = () => {
           transition={{ duration: 1, type: "spring", bounce: 0.3 }}
           style={{ transformOrigin: "top" }}
         >
-          {/* Top scroll roll */}
           <div className="scroll-roll-top" />
 
-          {/* Letter content */}
           <div className="scroll-body px-8 md:px-14 py-10 md:py-14">
             <motion.div
               initial={{ opacity: 0 }}
@@ -32,7 +46,7 @@ const ScrollLetterPage = () => {
               transition={{ delay: 0.8, duration: 1 }}
             >
               <h2 className="font-display text-4xl md:text-5xl text-center mb-8" style={{ color: "hsl(30 35% 25%)" }}>
-                A Royal Address
+                The Unique Address
               </h2>
 
               <div className="font-serif text-base md:text-lg leading-relaxed space-y-5" style={{ color: "hsl(30 30% 20%)" }}>
@@ -41,65 +55,24 @@ const ScrollLetterPage = () => {
                 </p>
 
                 <ul className="space-y-3 pl-4">
-                  <motion.li
-                    className="flex items-start gap-2"
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 1.2 }}
-                  >
-                    <span className="text-xl">📜</span>
-                    <span><strong className="font-display text-2xl" style={{ color: "hsl(340 50% 40%)" }}>Mr. Angry Bird</strong> 😤😡 <br /><em className="text-sm opacity-75">(well I am creative, aren't I? 😂)</em></span>
-                  </motion.li>
-
-                  <motion.li
-                    className="flex items-start gap-2"
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 1.5 }}
-                  >
-                    <span className="text-xl">📜</span>
-                    <span><strong className="font-display text-2xl" style={{ color: "hsl(340 50% 40%)" }}>Mr. Kareela</strong> <br /><em className="text-sm opacity-75">(it was a popular one)</em></span>
-                  </motion.li>
-
-                  <motion.li
-                    className="flex items-start gap-2"
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 1.8 }}
-                  >
-                    <span className="text-xl">📜</span>
-                    <span><strong className="font-display text-2xl" style={{ color: "hsl(340 50% 40%)" }}>Mr. Boss Baby</strong> <br /><em className="text-sm opacity-75">(well you are too cute 🥺🥺🥺🥺)</em></span>
-                  </motion.li>
-
-                  <motion.li
-                    className="flex items-start gap-2"
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 2.1 }}
-                  >
-                    <span className="text-xl">📜</span>
-                    <span><strong className="font-display text-2xl" style={{ color: "hsl(340 50% 40%)" }}>Mr. Challu Khopdhi</strong> <br /><em className="text-sm opacity-75">(that's true too 😂)</em></span>
-                  </motion.li>
-
-                  <motion.li
-                    className="flex items-start gap-2"
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 2.4 }}
-                  >
-                    <span className="text-xl">📜</span>
-                    <span><strong className="font-display text-2xl" style={{ color: "hsl(340 50% 40%)" }}>Mr. Grumpy</strong> <br /><em className="text-sm opacity-75">(can't forget that one)</em></span>
-                  </motion.li>
-
-                  <motion.li
-                    className="flex items-start gap-2"
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 2.7 }}
-                  >
-                    <span className="text-xl">📜</span>
-                    <span><strong className="font-display text-2xl" style={{ color: "hsl(340 50% 40%)" }}>Mr. Akdhu</strong></span>
-                  </motion.li>
+                  {nicknames.map((n, i) => (
+                    <motion.li
+                      key={i}
+                      className="flex items-start gap-2"
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: n.delay }}
+                    >
+                      <span className="text-xl">📜</span>
+                      <span>
+                        <strong className="font-display text-2xl" style={{ color: n.color }}>
+                          {n.name}
+                        </strong>{" "}
+                        {n.emoji && <>{n.emoji} </>}
+                        {n.note && <><br /><em className="text-sm opacity-75">{n.note}</em></>}
+                      </span>
+                    </motion.li>
+                  ))}
                 </ul>
 
                 <motion.p
@@ -115,10 +88,20 @@ const ScrollLetterPage = () => {
             </motion.div>
           </div>
 
-          {/* Bottom scroll roll */}
           <div className="scroll-roll-bottom" />
         </motion.div>
       </div>
+
+      {/* Hidden YouTube player for background music starting at 0:20 */}
+      <iframe
+        ref={iframeRef}
+        width="0"
+        height="0"
+        src="https://www.youtube.com/embed/rtOvBOTyX00?autoplay=1&start=20&loop=1&playlist=rtOvBOTyX00"
+        title="Background Music"
+        allow="autoplay; encrypted-media"
+        style={{ position: "absolute", width: 0, height: 0, border: "none", opacity: 0, pointerEvents: "none" }}
+      />
     </div>
   );
 };
