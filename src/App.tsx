@@ -8,6 +8,7 @@ import LetterPage from "./pages/LetterPage.tsx";
 import DarkhaastPage from "./pages/DarkhaastPage.tsx";
 import CountdownPage from "./pages/CountdownPage.tsx";
 import ScrollLetterPage from "./pages/ScrollLetterPage.tsx";
+import CakePage from "./pages/CakePage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
