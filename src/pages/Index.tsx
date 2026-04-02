@@ -1,7 +1,7 @@
 import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { Clock, Gift, Star, Heart, Music } from "lucide-react";
+import { Clock, Gift, Star, Heart, Music, Cake } from "lucide-react";
 import nightBg from "@/assets/night-bg.jpg";
 import StarField from "@/components/StarField";
 import Confetti from "@/components/Confetti";
@@ -12,7 +12,7 @@ const giftItems = [
   { id: "music", icon: Music, label: "A Song For You", route: "/darkhaast", color: "hsl(42 80% 55%)" },
   { id: "clock", icon: Clock, label: "Countdown", route: "/countdown", color: "hsl(205 65% 62%)" },
   { id: "scroll", icon: Star, label: "A Letter", route: "/scroll-letter", color: "hsl(280 50% 60%)" },
-  { id: "placeholder3", icon: Heart, label: "Coming Soon", route: null, color: "hsl(340 50% 55%)" },
+  { id: "cake", icon: Cake, label: "Birthday Cake", route: "/cake", color: "hsl(340 50% 55%)" },
   { id: "placeholder4", icon: Gift, label: "Coming Soon", route: null, color: "hsl(42 70% 75%)" },
 ];
 
