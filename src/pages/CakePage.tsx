@@ -16,9 +16,11 @@ const CakePage = () => {
   const [knifeActive, setKnifeActive] = useState(false);
   const [showMessage, setShowMessage] = useState(false);
   const [blowParticles, setBlowParticles] = useState<number[]>([]);
+  const [sliceFeeding, setSliceFeeding] = useState(false);
   const cakeRef = useRef<HTMLDivElement>(null);
 
   const allBlown = candlesLit.every((c) => !c);
+  const anyLit = candlesLit.some((c) => c);
 
   useEffect(() => {
     if (allBlown && !showMessage) {
@@ -32,9 +34,15 @@ const CakePage = () => {
       next[index] = false;
       return next;
     });
-    // Add blow particles
     setBlowParticles((prev) => [...prev, index]);
     setTimeout(() => setBlowParticles((prev) => prev.filter((p) => p !== index)), 1000);
+  }, []);
+
+  const blowAllCandles = useCallback(() => {
+    setCandlesLit(Array(NUM_CANDLES).fill(false));
+    const indices = Array.from({ length: NUM_CANDLES }, (_, i) => i);
+    setBlowParticles(indices);
+    setTimeout(() => setBlowParticles([]), 1200);
   }, []);
 
   const handleCakeClick = useCallback(
@@ -47,6 +55,8 @@ const CakePage = () => {
       setSliceAngle(angle);
       setCakeSliced(true);
       setKnifeActive(false);
+      // After slice separates, feed it toward the screen
+      setTimeout(() => setSliceFeeding(true), 1200);
     },
     [allBlown, knifeActive, cakeSliced]
   );
@@ -78,133 +88,203 @@ const CakePage = () => {
           {allBlown ? "🎉 Make a Wish! 🎉" : "Blow the Candles! 🎂"}
         </motion.h1>
 
-        {/* Instruction text */}
         <motion.p
           className="text-gold-light/80 font-serif text-sm mb-6"
           animate={{ opacity: [0.5, 1, 0.5] }}
           transition={{ duration: 2, repeat: Infinity }}
         >
           {!allBlown
-            ? "Click on each candle flame to blow it out 🌬️"
+            ? "Click on each flame or blow them all at once 🌬️"
             : !cakeSliced
             ? knifeActive
               ? "Click on the cake to slice it! 🔪"
               : "Click the knife to pick it up, then click the cake"
+            : sliceFeeding
+            ? "Say Aaah! 🍰😋"
             : "Enjoy your cake! 🍰"}
         </motion.p>
 
+        {/* Blow All button */}
+        {anyLit && (
+          <motion.button
+            className="mb-6 px-5 py-2 rounded-full bg-orange-500/80 text-white font-serif text-sm hover:bg-orange-500 transition-colors backdrop-blur-sm border border-orange-300/30"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={blowAllCandles}
+          >
+            🌬️ Blow All Candles
+          </motion.button>
+        )}
+
         {/* 3D Cake Scene */}
-        <div className="relative" style={{ perspective: "800px" }}>
+        <div className="relative" style={{ perspective: "1000px" }}>
           <motion.div
             ref={cakeRef}
             className="relative cursor-pointer"
-            style={{ transformStyle: "preserve-3d", transform: "rotateX(12deg)" }}
+            style={{ transformStyle: "preserve-3d", transform: "rotateX(15deg) rotateY(-3deg)" }}
             initial={{ scale: 0, rotateY: -30 }}
-            animate={{ scale: 1, rotateY: 0 }}
+            animate={{ scale: 1, rotateY: -3 }}
             transition={{ duration: 1.2, type: "spring" }}
             onClick={handleCakeClick}
           >
-            {/* Cake layers */}
-            <div className="relative mx-auto" style={{ width: 280, height: 200 }}>
-              {/* Bottom layer */}
+            <div className="relative mx-auto" style={{ width: 300, height: 220 }}>
+              {/* Shadow under cake */}
               <div
-                className="absolute bottom-0 left-1/2 -translate-x-1/2 rounded-2xl"
+                className="absolute -bottom-6 left-1/2 -translate-x-1/2"
                 style={{
-                  width: 260,
-                  height: 90,
-                  background: "linear-gradient(180deg, #f5c6d0 0%, #e8a0b0 30%, #d4788a 100%)",
-                  boxShadow: "0 8px 30px rgba(0,0,0,0.3), inset 0 2px 0 rgba(255,255,255,0.3), inset 0 -4px 8px rgba(0,0,0,0.1)",
-                  borderRadius: "16px / 20px",
+                  width: 280,
+                  height: 30,
+                  background: "radial-gradient(ellipse, rgba(0,0,0,0.5) 0%, transparent 70%)",
+                  borderRadius: "50%",
+                  filter: "blur(6px)",
+                }}
+              />
+
+              {/* Cake plate / stand */}
+              <div
+                className="absolute -bottom-2 left-1/2 -translate-x-1/2"
+                style={{
+                  width: 310,
+                  height: 20,
+                  background: "linear-gradient(180deg, #f0f0f0 0%, #e8e8e8 30%, #d0d0d0 70%, #b8b8b8 100%)",
+                  borderRadius: "50%",
+                  boxShadow: "0 6px 20px rgba(0,0,0,0.35), inset 0 2px 0 rgba(255,255,255,0.8), inset 0 -2px 4px rgba(0,0,0,0.15)",
+                }}
+              />
+
+              {/* Bottom tier */}
+              <div
+                className="absolute bottom-0 left-1/2 -translate-x-1/2"
+                style={{
+                  width: 270,
+                  height: 85,
+                  background: "linear-gradient(135deg, #f7c5d0 0%, #e8a0b0 25%, #d4788a 50%, #c96b7d 75%, #d4788a 100%)",
+                  boxShadow: "0 10px 35px rgba(0,0,0,0.35), inset 0 3px 0 rgba(255,255,255,0.35), inset 0 -6px 12px rgba(0,0,0,0.12), inset 6px 0 10px rgba(255,255,255,0.08), inset -6px 0 10px rgba(0,0,0,0.06)",
+                  borderRadius: "18px / 22px",
                 }}
               >
                 {/* Frosting drips */}
-                {[20, 60, 100, 140, 180, 220].map((left, i) => (
+                {[15, 45, 80, 115, 155, 195, 230].map((left, i) => (
                   <div
                     key={i}
                     className="absolute"
                     style={{
                       left,
-                      top: -2,
-                      width: 18 + (i % 3) * 6,
-                      height: 14 + (i % 2) * 10,
-                      background: "linear-gradient(180deg, #fff0f3, #fcd5df)",
-                      borderRadius: "0 0 50% 50%",
+                      top: -3,
+                      width: 16 + (i % 3) * 5,
+                      height: 16 + (i % 2) * 12 + (i % 3) * 5,
+                      background: "linear-gradient(180deg, #fff2f5 0%, #fcd5df 40%, #f8bbd0 100%)",
+                      borderRadius: "4px 4px 50% 50%",
+                      boxShadow: "0 2px 4px rgba(0,0,0,0.1)",
                     }}
                   />
                 ))}
+                {/* Texture lines */}
+                <div className="absolute inset-0 rounded-[18px] overflow-hidden opacity-10"
+                  style={{
+                    background: "repeating-linear-gradient(0deg, transparent 0px, transparent 8px, rgba(255,255,255,0.3) 8px, rgba(255,255,255,0.3) 9px)",
+                  }}
+                />
               </div>
 
-              {/* Middle layer */}
+              {/* Middle tier */}
               <div
-                className="absolute bottom-[75px] left-1/2 -translate-x-1/2 rounded-2xl"
+                className="absolute bottom-[72px] left-1/2 -translate-x-1/2"
                 style={{
-                  width: 210,
-                  height: 70,
-                  background: "linear-gradient(180deg, #fce4ec 0%, #f8bbd0 30%, #f48fb1 100%)",
-                  boxShadow: "0 4px 20px rgba(0,0,0,0.2), inset 0 2px 0 rgba(255,255,255,0.4)",
-                  borderRadius: "14px / 16px",
+                  width: 215,
+                  height: 72,
+                  background: "linear-gradient(135deg, #fce4ec 0%, #f8bbd0 25%, #f48fb1 50%, #ec6e96 75%, #f48fb1 100%)",
+                  boxShadow: "0 6px 25px rgba(0,0,0,0.25), inset 0 3px 0 rgba(255,255,255,0.45), inset 0 -4px 10px rgba(0,0,0,0.1), inset 5px 0 8px rgba(255,255,255,0.1)",
+                  borderRadius: "15px / 18px",
                 }}
               >
-                {[15, 50, 90, 130, 165].map((left, i) => (
+                {/* Frosting drips */}
+                {[12, 45, 80, 115, 150, 180].map((left, i) => (
                   <div
                     key={i}
                     className="absolute"
                     style={{
                       left,
-                      top: -2,
-                      width: 16 + (i % 2) * 8,
-                      height: 12 + (i % 3) * 8,
-                      background: "linear-gradient(180deg, #fff, #fce4ec)",
-                      borderRadius: "0 0 50% 50%",
+                      top: -3,
+                      width: 14 + (i % 2) * 7,
+                      height: 14 + (i % 3) * 8,
+                      background: "linear-gradient(180deg, #fff 0%, #fce4ec 50%, #f8bbd0 100%)",
+                      borderRadius: "3px 3px 50% 50%",
+                      boxShadow: "0 1px 3px rgba(0,0,0,0.08)",
                     }}
                   />
                 ))}
                 {/* Sprinkles */}
-                {[...Array(12)].map((_, i) => (
+                {[...Array(16)].map((_, i) => (
                   <div
                     key={`sprinkle-${i}`}
-                    className="absolute rounded-full"
+                    className="absolute"
                     style={{
-                      width: 4,
-                      height: 4,
-                      left: 20 + Math.random() * 170,
-                      top: 15 + Math.random() * 35,
-                      background: ["#ff6b6b", "#ffd93d", "#6bcb77", "#4d96ff", "#ff6eb4"][i % 5],
-                      transform: `rotate(${Math.random() * 360}deg)`,
+                      width: i % 3 === 0 ? 3 : 5,
+                      height: i % 3 === 0 ? 5 : 3,
+                      left: 15 + (i * 12.5),
+                      top: 18 + (i % 4) * 12,
+                      background: ["#ff6b6b", "#ffd93d", "#6bcb77", "#4d96ff", "#ff6eb4", "#a855f7"][i % 6],
+                      borderRadius: "2px",
+                      transform: `rotate(${(i * 37) % 360}deg)`,
+                      boxShadow: "0 1px 2px rgba(0,0,0,0.15)",
                     }}
                   />
                 ))}
+                {/* Pearl border */}
+                <div className="absolute -bottom-1 left-3 right-3 flex justify-between">
+                  {[...Array(11)].map((_, i) => (
+                    <div key={i} className="rounded-full" style={{
+                      width: 6, height: 6,
+                      background: "radial-gradient(circle at 30% 30%, #fff, #f0e0e8)",
+                      boxShadow: "0 1px 2px rgba(0,0,0,0.15)",
+                    }} />
+                  ))}
+                </div>
               </div>
 
-              {/* Top layer */}
+              {/* Top tier */}
               <div
-                className="absolute bottom-[130px] left-1/2 -translate-x-1/2 rounded-xl"
+                className="absolute bottom-[130px] left-1/2 -translate-x-1/2"
                 style={{
-                  width: 170,
-                  height: 55,
-                  background: "linear-gradient(180deg, #fce4ec 0%, #f8bbd0 50%, #f48fb1 100%)",
-                  boxShadow: "0 4px 15px rgba(0,0,0,0.15), inset 0 2px 0 rgba(255,255,255,0.5)",
-                  borderRadius: "12px / 14px",
+                  width: 175,
+                  height: 58,
+                  background: "linear-gradient(135deg, #fce4ec 0%, #f8bbd0 30%, #f48fb1 60%, #f8bbd0 100%)",
+                  boxShadow: "0 5px 18px rgba(0,0,0,0.2), inset 0 3px 0 rgba(255,255,255,0.55), inset 0 -4px 8px rgba(0,0,0,0.08), inset 4px 0 6px rgba(255,255,255,0.12)",
+                  borderRadius: "13px / 15px",
                 }}
               >
-                {[10, 40, 75, 110, 140].map((left, i) => (
+                {/* Frosting drips */}
+                {[8, 35, 65, 95, 125, 150].map((left, i) => (
                   <div
                     key={i}
                     className="absolute"
                     style={{
                       left,
-                      top: -2,
-                      width: 14 + (i % 2) * 6,
-                      height: 10 + (i % 3) * 6,
-                      background: "linear-gradient(180deg, #fff, #fce4ec)",
-                      borderRadius: "0 0 50% 50%",
+                      top: -3,
+                      width: 12 + (i % 2) * 6,
+                      height: 10 + (i % 3) * 7,
+                      background: "linear-gradient(180deg, #fff, #fce4ec 60%, #f8bbd0 100%)",
+                      borderRadius: "3px 3px 50% 50%",
                     }}
                   />
+                ))}
+                {/* Rosettes */}
+                {[30, 85, 140].map((left, i) => (
+                  <div key={`rose-${i}`} className="absolute" style={{
+                    left, top: 15,
+                    width: 14, height: 14,
+                    background: "radial-gradient(circle, #ff6eb4 0%, #e91e63 60%, #c2185b 100%)",
+                    borderRadius: "50%",
+                    boxShadow: "0 0 6px rgba(233,30,99,0.4), 0 2px 3px rgba(0,0,0,0.15)",
+                  }} />
                 ))}
               </div>
 
               {/* Candles */}
-              <div className="absolute bottom-[175px] left-1/2 -translate-x-1/2 flex gap-6">
+              <div className="absolute bottom-[178px] left-1/2 -translate-x-1/2 flex gap-6">
                 {Array.from({ length: NUM_CANDLES }).map((_, i) => (
                   <div key={i} className="relative flex flex-col items-center">
                     {/* Flame */}
@@ -213,46 +293,40 @@ const CakePage = () => {
                         <motion.div
                           className="cursor-pointer z-10 relative"
                           style={{ marginBottom: -4 }}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            blowCandle(i);
-                          }}
+                          onClick={(e) => { e.stopPropagation(); blowCandle(i); }}
                           exit={{ scale: 0, opacity: 0 }}
                           transition={{ duration: 0.3 }}
                           whileHover={{ scale: 1.3 }}
                         >
-                          {/* Glow */}
                           <div
-                            className="absolute -inset-3 rounded-full"
+                            className="absolute -inset-4 rounded-full"
                             style={{
-                              background: "radial-gradient(circle, rgba(255,200,50,0.5) 0%, transparent 70%)",
-                              filter: "blur(4px)",
+                              background: "radial-gradient(circle, rgba(255,200,50,0.6) 0%, rgba(255,150,30,0.2) 40%, transparent 70%)",
+                              filter: "blur(5px)",
                             }}
                           />
-                          {/* Flame shape */}
                           <motion.div
                             className="relative"
                             style={{
-                              width: 12,
-                              height: 22,
-                              background: "linear-gradient(180deg, #ff6b35 0%, #ffb347 40%, #ffe066 100%)",
+                              width: 13,
+                              height: 24,
+                              background: "linear-gradient(180deg, #ff4500 0%, #ff6b35 20%, #ffb347 50%, #ffe066 80%, #fff8b0 100%)",
                               borderRadius: "50% 50% 50% 50% / 60% 60% 40% 40%",
-                              boxShadow: "0 0 8px #ffb347, 0 0 16px rgba(255,179,71,0.5)",
+                              boxShadow: "0 0 12px #ffb347, 0 0 24px rgba(255,179,71,0.5), 0 0 40px rgba(255,100,0,0.2)",
                             }}
                             animate={{
-                              scaleX: [1, 0.85, 1.1, 0.9, 1],
-                              scaleY: [1, 1.1, 0.9, 1.05, 1],
-                              rotate: [0, -3, 3, -2, 0],
+                              scaleX: [1, 0.8, 1.15, 0.85, 1],
+                              scaleY: [1, 1.15, 0.85, 1.08, 1],
+                              rotate: [0, -4, 4, -2, 0],
                             }}
-                            transition={{ duration: 0.6, repeat: Infinity, ease: "easeInOut" }}
+                            transition={{ duration: 0.5, repeat: Infinity, ease: "easeInOut" }}
                           >
-                            {/* Inner flame */}
                             <div
                               className="absolute bottom-1 left-1/2 -translate-x-1/2"
                               style={{
                                 width: 5,
-                                height: 10,
-                                background: "linear-gradient(180deg, #fff 0%, #ffe066 100%)",
+                                height: 11,
+                                background: "linear-gradient(180deg, #ffffff 0%, #fff8dc 40%, #ffe066 100%)",
                                 borderRadius: "50% 50% 50% 50% / 60% 60% 40% 40%",
                               }}
                             />
@@ -261,28 +335,23 @@ const CakePage = () => {
                       )}
                     </AnimatePresence>
 
-                    {/* Smoke when blown */}
+                    {/* Smoke */}
                     <AnimatePresence>
                       {!candlesLit[i] && blowParticles.includes(i) && (
                         <>
-                          {[...Array(5)].map((_, j) => (
+                          {[...Array(6)].map((_, j) => (
                             <motion.div
                               key={j}
                               className="absolute rounded-full"
-                              style={{
-                                width: 6,
-                                height: 6,
-                                background: "rgba(200,200,200,0.6)",
-                                top: -10,
-                              }}
-                              initial={{ y: 0, x: 0, opacity: 0.8 }}
+                              style={{ width: 7, height: 7, background: "rgba(180,180,180,0.5)", top: -12 }}
+                              initial={{ y: 0, x: 0, opacity: 0.7 }}
                               animate={{
-                                y: -30 - Math.random() * 30,
-                                x: (Math.random() - 0.5) * 30,
+                                y: -35 - Math.random() * 35,
+                                x: (Math.random() - 0.5) * 35,
                                 opacity: 0,
-                                scale: [1, 2],
+                                scale: [1, 2.5],
                               }}
-                              transition={{ duration: 0.8, delay: j * 0.08 }}
+                              transition={{ duration: 0.9, delay: j * 0.07 }}
                             />
                           ))}
                         </>
@@ -292,47 +361,37 @@ const CakePage = () => {
                     {/* Candle stick */}
                     <div
                       style={{
-                        width: 8,
-                        height: 35,
+                        width: 9,
+                        height: 38,
                         background: `linear-gradient(90deg, ${
                           ["#ff6b6b", "#ffd93d", "#6bcb77", "#4d96ff", "#ff6eb4"][i % 5]
                         } 0%, ${
-                          ["#ff8787", "#ffe066", "#85e085", "#74b3ff", "#ff8ec7"][i % 5]
-                        } 50%, ${
+                          ["#ff9999", "#ffe88a", "#9edd9e", "#99c8ff", "#ffadd4"][i % 5]
+                        } 40%, ${
                           ["#ff6b6b", "#ffd93d", "#6bcb77", "#4d96ff", "#ff6eb4"][i % 5]
                         } 100%)`,
                         borderRadius: "3px 3px 2px 2px",
-                        boxShadow: "0 2px 4px rgba(0,0,0,0.2)",
+                        boxShadow: "0 3px 6px rgba(0,0,0,0.25), inset 1px 0 2px rgba(255,255,255,0.3)",
                       }}
                     >
-                      {/* Stripe */}
-                      {[8, 18, 28].map((top) => (
-                        <div
-                          key={top}
-                          className="absolute w-full"
-                          style={{
-                            top,
-                            height: 2,
-                            background: "rgba(255,255,255,0.3)",
-                          }}
+                      {[6, 14, 22, 30].map((top) => (
+                        <div key={top} className="absolute w-full"
+                          style={{ top, height: 1.5, background: "rgba(255,255,255,0.25)" }}
                         />
                       ))}
                     </div>
+                    {/* Wick */}
+                    <div style={{
+                      position: "absolute",
+                      top: candlesLit[i] ? -28 : -6,
+                      width: 2,
+                      height: 6,
+                      background: "#333",
+                      borderRadius: "1px",
+                    }} />
                   </div>
                 ))}
               </div>
-
-              {/* Cake plate */}
-              <div
-                className="absolute -bottom-3 left-1/2 -translate-x-1/2"
-                style={{
-                  width: 300,
-                  height: 16,
-                  background: "linear-gradient(180deg, #e0e0e0 0%, #f5f5f5 50%, #bdbdbd 100%)",
-                  borderRadius: "50%",
-                  boxShadow: "0 4px 15px rgba(0,0,0,0.3)",
-                }}
-              />
 
               {/* Cake slice animation */}
               <AnimatePresence>
@@ -357,19 +416,41 @@ const CakePage = () => {
                     />
                     {/* Separated slice */}
                     <motion.div
-                      className="absolute bottom-0 rounded-2xl overflow-hidden"
+                      className="absolute bottom-0 overflow-hidden"
                       style={{
-                        width: 70,
-                        height: 180,
-                        left: sliceAngle > 0 ? "58%" : "32%",
-                        background: "linear-gradient(180deg, #fce4ec, #f48fb1, #d4788a)",
+                        width: 80,
+                        height: 190,
+                        left: sliceAngle > 0 ? "56%" : "30%",
+                        background: "linear-gradient(180deg, #fce4ec 0%, #f8bbd0 30%, #f48fb1 55%, #d4788a 100%)",
                         clipPath: "polygon(50% 0%, 100% 100%, 0% 100%)",
                         transformOrigin: "bottom center",
                       }}
                       initial={{ x: 0, rotate: 0 }}
-                      animate={{ x: sliceAngle > 0 ? 40 : -40, rotate: sliceAngle > 0 ? 15 : -15, y: 10 }}
-                      transition={{ delay: 0.5, duration: 0.8, type: "spring" }}
-                    />
+                      animate={
+                        sliceFeeding
+                          ? {
+                              x: sliceAngle > 0 ? 20 : -20,
+                              y: 200,
+                              scale: 3,
+                              rotate: sliceAngle > 0 ? 5 : -5,
+                              opacity: 0.9,
+                            }
+                          : {
+                              x: sliceAngle > 0 ? 45 : -45,
+                              rotate: sliceAngle > 0 ? 18 : -18,
+                              y: 12,
+                            }
+                      }
+                      transition={
+                        sliceFeeding
+                          ? { duration: 1.5, ease: "easeInOut" }
+                          : { delay: 0.5, duration: 0.8, type: "spring" }
+                      }
+                    >
+                      {/* Inner cake layers visible on slice */}
+                      <div className="absolute bottom-[30%] left-[20%] right-[20%] h-[8%] bg-white/40 rounded" />
+                      <div className="absolute bottom-[55%] left-[30%] right-[30%] h-[6%] bg-white/30 rounded" />
+                    </motion.div>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -396,7 +477,7 @@ const CakePage = () => {
           </motion.button>
         )}
 
-        {/* Birthday message after slice */}
+        {/* Birthday message after blowing */}
         <AnimatePresence>
           {showMessage && (
             <motion.div
@@ -418,7 +499,9 @@ const CakePage = () => {
             animate={{ opacity: 1 }}
             transition={{ delay: 1 }}
           >
-            <p className="font-display text-2xl text-primary">🍰 Enjoy your cake! 🍰</p>
+            <p className="font-display text-2xl text-primary">
+              {sliceFeeding ? "🍰 Say Aaah! 😋🍰" : "🍰 Enjoy your cake! 🍰"}
+            </p>
           </motion.div>
         )}
       </div>
