@@ -103,12 +103,6 @@ const CakePage = () => {
     setTimeout(() => setBlowParticles((prev) => prev.filter((p) => p !== index)), 1000);
   }, []);
 
-  const blowAllCandles = useCallback(() => {
-    setCandlesLit(Array(NUM_CANDLES).fill(false));
-    const indices = Array.from({ length: NUM_CANDLES }, (_, i) => i);
-    setBlowParticles(indices);
-    setTimeout(() => setBlowParticles([]), 1200);
-  }, []);
 
   const handleCakeClick = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
