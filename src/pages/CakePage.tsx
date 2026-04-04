@@ -10,18 +10,19 @@ import Confetti from "@/components/Confetti";
 const NUM_CANDLES = 5;
 const TOTAL_BITES = 6;
 
-/* Scattered golden stars across upper part of page, gently drifting */
-const GoldenStars = () => {
+/* Scattered golden & silver stars across upper part of page, gently drifting */
+const ScatteredStars = () => {
   const stars = useMemo(
     () =>
-      Array.from({ length: 60 }, (_, i) => ({
+      Array.from({ length: 80 }, (_, i) => ({
         id: i,
         left: Math.random() * 100,
-        top: Math.random() * 50, // upper half only
+        top: Math.random() * 50,
         size: 6 + Math.random() * 8,
         delay: Math.random() * 4,
         duration: 3 + Math.random() * 3,
         direction: Math.random() > 0.5 ? 1 : -1,
+        isGold: Math.random() > 0.4, // 60% gold, 40% silver
       })),
     []
   );
@@ -36,8 +37,10 @@ const GoldenStars = () => {
             left: `${s.left}%`,
             top: `${s.top}%`,
             fontSize: s.size,
-            color: "hsl(42 80% 55%)",
-            textShadow: "0 0 6px hsl(42 80% 55% / 0.6)",
+            color: s.isGold ? "hsl(42 80% 55%)" : "hsl(0 0% 82%)",
+            textShadow: s.isGold
+              ? "0 0 6px hsl(42 80% 55% / 0.6)"
+              : "0 0 6px hsl(0 0% 90% / 0.7)",
           }}
           animate={{
             x: [0, s.direction * 3, 0, -s.direction * 3, 0],
@@ -49,7 +52,7 @@ const GoldenStars = () => {
             ease: "easeInOut",
           }}
         >
-          ⭐
+          {s.isGold ? "⭐" : "✦"}
         </motion.div>
       ))}
     </div>
@@ -69,29 +72,12 @@ const CakePage = () => {
   const [showConfetti, setShowConfetti] = useState(false);
 
   const allBlown = candlesLit.every((c) => !c);
-  const anyLit = candlesLit.some((c) => c);
+  
   const sliceFullyEaten = bitesEaten >= TOTAL_BITES;
 
-  // Autoplay music on mount
-  useEffect(() => {
-    // Create a small hidden YouTube iframe for autoplay
-    const container = document.createElement("div");
-    container.style.position = "fixed";
-    container.style.top = "-9999px";
-    container.style.left = "-9999px";
-    container.style.width = "1px";
-    container.style.height = "1px";
-    container.style.overflow = "hidden";
-    const iframe = document.createElement("iframe");
-    iframe.src = "https://www.youtube.com/embed/Yww4BLjReEo?autoplay=1&loop=1&playlist=Yww4BLjReEo&mute=0";
-    iframe.allow = "autoplay; encrypted-media";
-    iframe.style.width = "1px";
-    iframe.style.height = "1px";
-    iframe.style.border = "none";
-    container.appendChild(iframe);
-    document.body.appendChild(container);
-    return () => { document.body.removeChild(container); };
-  }, []);
+  // Autoplay music - visible small iframe for browser autoplay policy
+  const [showMusicPlayer] = useState(true);
+
 
   useEffect(() => {
     if (allBlown && !showMessage) {
@@ -117,12 +103,6 @@ const CakePage = () => {
     setTimeout(() => setBlowParticles((prev) => prev.filter((p) => p !== index)), 1000);
   }, []);
 
-  const blowAllCandles = useCallback(() => {
-    setCandlesLit(Array(NUM_CANDLES).fill(false));
-    const indices = Array.from({ length: NUM_CANDLES }, (_, i) => i);
-    setBlowParticles(indices);
-    setTimeout(() => setBlowParticles([]), 1200);
-  }, []);
 
   const handleCakeClick = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
@@ -160,8 +140,22 @@ const CakePage = () => {
       <StarField />
       <GlitterTrail />
 
-      {/* Golden stars scattered across upper half */}
-      {allBlown && <GoldenStars />}
+      {/* Golden & silver stars scattered across upper half */}
+      {allBlown && <ScatteredStars />}
+
+      {/* Music player - tiny visible iframe for autoplay */}
+      {showMusicPlayer && (
+        <div className="fixed bottom-2 right-2 z-50 rounded-lg overflow-hidden opacity-80" style={{ width: 200 }}>
+          <iframe
+            width="200"
+            height="40"
+            src="https://www.youtube.com/embed/Yww4BLjReEo?autoplay=1&loop=1&playlist=Yww4BLjReEo"
+            title="Ordinary Song"
+            allow="autoplay; encrypted-media"
+            style={{ border: "none" }}
+          />
+        </div>
+      )}
 
       {/* Confetti on last bite */}
       <Confetti active={showConfetti} originX={50} originY={60} />
@@ -204,7 +198,7 @@ const CakePage = () => {
           transition={{ duration: 2, repeat: Infinity }}
         >
           {!allBlown
-            ? "Click on each flame or blow them all at once 🌬️"
+            ? "Click on each flame to blow it out 🌬️"
             : !cakeSliced
             ? knifeActive
               ? "Click on the cake to slice it! 🔪"
@@ -215,20 +209,6 @@ const CakePage = () => {
               : "Click the slice to take a bite! 🍰😋"
             : "Enjoy your cake! 🍰"}
         </motion.p>
-
-        {/* Blow All button */}
-        {anyLit && (
-          <motion.button
-            className="mb-6 px-5 py-2 rounded-full bg-orange-500/80 text-white font-serif text-sm hover:bg-orange-500 transition-colors backdrop-blur-sm border border-orange-300/30"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={blowAllCandles}
-          >
-            🌬️ Blow All Candles
-          </motion.button>
-        )}
 
         {/* Cake */}
         <div className="relative" style={{ perspective: "1000px" }}>
