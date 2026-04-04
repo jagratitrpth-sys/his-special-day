@@ -72,7 +72,7 @@ const CakePage = () => {
   const [showConfetti, setShowConfetti] = useState(false);
 
   const allBlown = candlesLit.every((c) => !c);
-  const anyLit = candlesLit.some((c) => c);
+  
   const sliceFullyEaten = bitesEaten >= TOTAL_BITES;
 
   // Autoplay music - visible small iframe for browser autoplay policy
