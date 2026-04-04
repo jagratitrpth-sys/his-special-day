@@ -10,18 +10,19 @@ import Confetti from "@/components/Confetti";
 const NUM_CANDLES = 5;
 const TOTAL_BITES = 6;
 
-/* Scattered golden stars across upper part of page, gently drifting */
-const GoldenStars = () => {
+/* Scattered golden & silver stars across upper part of page, gently drifting */
+const ScatteredStars = () => {
   const stars = useMemo(
     () =>
-      Array.from({ length: 60 }, (_, i) => ({
+      Array.from({ length: 80 }, (_, i) => ({
         id: i,
         left: Math.random() * 100,
-        top: Math.random() * 50, // upper half only
+        top: Math.random() * 50,
         size: 6 + Math.random() * 8,
         delay: Math.random() * 4,
         duration: 3 + Math.random() * 3,
         direction: Math.random() > 0.5 ? 1 : -1,
+        isGold: Math.random() > 0.4, // 60% gold, 40% silver
       })),
     []
   );
@@ -36,8 +37,10 @@ const GoldenStars = () => {
             left: `${s.left}%`,
             top: `${s.top}%`,
             fontSize: s.size,
-            color: "hsl(42 80% 55%)",
-            textShadow: "0 0 6px hsl(42 80% 55% / 0.6)",
+            color: s.isGold ? "hsl(42 80% 55%)" : "hsl(0 0% 82%)",
+            textShadow: s.isGold
+              ? "0 0 6px hsl(42 80% 55% / 0.6)"
+              : "0 0 6px hsl(0 0% 90% / 0.7)",
           }}
           animate={{
             x: [0, s.direction * 3, 0, -s.direction * 3, 0],
@@ -49,7 +52,7 @@ const GoldenStars = () => {
             ease: "easeInOut",
           }}
         >
-          ⭐
+          {s.isGold ? "⭐" : "✦"}
         </motion.div>
       ))}
     </div>
