@@ -75,26 +75,9 @@ const CakePage = () => {
   const anyLit = candlesLit.some((c) => c);
   const sliceFullyEaten = bitesEaten >= TOTAL_BITES;
 
-  // Autoplay music on mount
-  useEffect(() => {
-    // Create a small hidden YouTube iframe for autoplay
-    const container = document.createElement("div");
-    container.style.position = "fixed";
-    container.style.top = "-9999px";
-    container.style.left = "-9999px";
-    container.style.width = "1px";
-    container.style.height = "1px";
-    container.style.overflow = "hidden";
-    const iframe = document.createElement("iframe");
-    iframe.src = "https://www.youtube.com/embed/Yww4BLjReEo?autoplay=1&loop=1&playlist=Yww4BLjReEo&mute=0";
-    iframe.allow = "autoplay; encrypted-media";
-    iframe.style.width = "1px";
-    iframe.style.height = "1px";
-    iframe.style.border = "none";
-    container.appendChild(iframe);
-    document.body.appendChild(container);
-    return () => { document.body.removeChild(container); };
-  }, []);
+  // Autoplay music - visible small iframe for browser autoplay policy
+  const [showMusicPlayer] = useState(true);
+
 
   useEffect(() => {
     if (allBlown && !showMessage) {
