@@ -204,7 +204,7 @@ const CakePage = () => {
           transition={{ duration: 2, repeat: Infinity }}
         >
           {!allBlown
-            ? "Click on each flame or blow them all at once 🌬️"
+            ? "Click on each flame to blow it out 🌬️"
             : !cakeSliced
             ? knifeActive
               ? "Click on the cake to slice it! 🔪"
@@ -215,20 +215,6 @@ const CakePage = () => {
               : "Click the slice to take a bite! 🍰😋"
             : "Enjoy your cake! 🍰"}
         </motion.p>
-
-        {/* Blow All button */}
-        {anyLit && (
-          <motion.button
-            className="mb-6 px-5 py-2 rounded-full bg-orange-500/80 text-white font-serif text-sm hover:bg-orange-500 transition-colors backdrop-blur-sm border border-orange-300/30"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={blowAllCandles}
-          >
-            🌬️ Blow All Candles
-          </motion.button>
-        )}
 
         {/* Cake */}
         <div className="relative" style={{ perspective: "1000px" }}>
