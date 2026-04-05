@@ -13,17 +13,28 @@ const TOTAL_BITES = 6;
 /* Scattered golden & silver stars across upper part of page, gently drifting */
 const ScatteredStars = () => {
   const stars = useMemo(
-    () =>
-      Array.from({ length: 80 }, (_, i) => ({
-        id: i,
+    () => [
+      ...Array.from({ length: 80 }, (_, i) => ({
+        id: `gold-${i}`,
         left: Math.random() * 100,
         top: Math.random() * 50,
         size: 6 + Math.random() * 8,
         delay: Math.random() * 4,
         duration: 3 + Math.random() * 3,
         direction: Math.random() > 0.5 ? 1 : -1,
-        isGold: Math.random() > 0.4, // 60% gold, 40% silver
+        isGold: true,
       })),
+      ...Array.from({ length: 80 }, (_, i) => ({
+        id: `silver-${i}`,
+        left: Math.random() * 100,
+        top: Math.random() * 50,
+        size: 6 + Math.random() * 8,
+        delay: Math.random() * 4,
+        duration: 3 + Math.random() * 3,
+        direction: Math.random() > 0.5 ? 1 : -1,
+        isGold: false,
+      })),
+    ],
     []
   );
 
@@ -52,7 +63,7 @@ const ScatteredStars = () => {
             ease: "easeInOut",
           }}
         >
-          {s.isGold ? "⭐" : "✦"}
+          ⭐
         </motion.div>
       ))}
     </div>
@@ -145,11 +156,11 @@ const CakePage = () => {
 
       {/* Music player - tiny visible iframe for autoplay */}
       {showMusicPlayer && (
-        <div className="fixed bottom-2 right-2 z-50 rounded-lg overflow-hidden opacity-80" style={{ width: 200 }}>
+        <div className="fixed -bottom-[200px] -right-[200px] z-50 overflow-hidden" style={{ width: 1, height: 1, opacity: 0, pointerEvents: "none" }}>
           <iframe
-            width="200"
-            height="40"
-            src="https://www.youtube.com/embed/Yww4BLjReEo?autoplay=1&loop=1&playlist=Yww4BLjReEo"
+            width="1"
+            height="1"
+            src="https://www.youtube.com/embed/u2ah9tWTkmk?autoplay=1&loop=1&playlist=u2ah9tWTkmk&start=20"
             title="Ordinary Song"
             allow="autoplay; encrypted-media"
             style={{ border: "none" }}
@@ -169,8 +180,8 @@ const CakePage = () => {
       </button>
 
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4">
-        {/* Message before blowing */}
-        {!allBlown && (
+        {/* Message after cake cutting */}
+        {cakeSliced && (
           <motion.p
             className="font-serif text-lg md:text-xl italic mb-4 text-center max-w-lg"
             style={{ color: "hsl(42 70% 75% / 0.9)" }}
