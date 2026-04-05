@@ -55,6 +55,8 @@ const ScatteredStars = () => {
           }}
           animate={{
             x: [0, s.direction * 3, 0, -s.direction * 3, 0],
+            opacity: [0.5, 1, 0.6, 1, 0.5],
+            scale: [1, 1.15, 1, 1.1, 1],
           }}
           transition={{
             duration: s.duration,
@@ -195,7 +197,7 @@ const CakePage = () => {
         {allBlown && (
           <motion.p
             className="font-serif text-lg md:text-xl font-bold italic mb-4 text-center max-w-lg"
-            style={{ color: "hsl(0 60% 30%)" }}
+            style={{ color: "hsl(42 80% 55%)" }}
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.5 }}
