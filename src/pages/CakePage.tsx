@@ -156,11 +156,11 @@ const CakePage = () => {
 
       {/* Music player - tiny visible iframe for autoplay */}
       {showMusicPlayer && (
-        <div className="fixed bottom-2 right-2 z-50 rounded-lg overflow-hidden opacity-80" style={{ width: 200 }}>
+        <div className="fixed -bottom-[200px] -right-[200px] z-50 overflow-hidden" style={{ width: 1, height: 1, opacity: 0, pointerEvents: "none" }}>
           <iframe
-            width="200"
-            height="40"
-            src="https://www.youtube.com/embed/Yww4BLjReEo?autoplay=1&loop=1&playlist=Yww4BLjReEo"
+            width="1"
+            height="1"
+            src="https://www.youtube.com/embed/u2ah9tWTkmk?autoplay=1&loop=1&playlist=u2ah9tWTkmk&start=20"
             title="Ordinary Song"
             allow="autoplay; encrypted-media"
             style={{ border: "none" }}
