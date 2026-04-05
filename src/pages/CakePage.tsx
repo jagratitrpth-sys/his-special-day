@@ -63,7 +63,7 @@ const ScatteredStars = () => {
             ease: "easeInOut",
           }}
         >
-          ⭐
+          {s.isGold ? "⭐" : "✦"}
         </motion.div>
       ))}
     </div>
@@ -181,26 +181,30 @@ const CakePage = () => {
 
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4">
         {/* Message after cake cutting */}
-        {cakeSliced && (
-          <motion.p
-            className="font-serif text-lg md:text-xl italic mb-4 text-center max-w-lg"
-            style={{ color: "hsl(42 70% 75% / 0.9)" }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.5 }}
-          >
-            well you have never been ordinary for me but since you love it so much so.....
-          </motion.p>
-        )}
-
         <motion.h1
           className="font-display text-4xl md:text-5xl text-primary mb-8"
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
         >
-          {allBlown ? "🎉 Make a Wish! 🎉" : "Blow the Candles! 🎂"}
+          {!allBlown
+            ? "Blow the Candles! 🎂"
+            : cakeSliced
+            ? ""
+            : "🎉 Make a Wish! 🎉"}
         </motion.h1>
+
+        {cakeSliced && (
+          <motion.p
+            className="font-serif text-lg md:text-xl italic mb-4 text-center max-w-lg"
+            style={{ color: "hsl(0 75% 40%)" }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.5 }}
+          >
+            well you have never been ordinary for me but since you love it so much so..... for you......
+          </motion.p>
+        )}
 
         <motion.p
           className="font-serif text-sm mb-6"
