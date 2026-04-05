@@ -184,7 +184,7 @@ const CakePage = () => {
         {cakeSliced && (
           <motion.p
             className="font-serif text-lg md:text-xl italic mb-4 text-center max-w-lg"
-            style={{ color: "hsl(42 70% 75% / 0.9)" }}
+            style={{ color: "hsl(0 75% 40%)" }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1.5 }}
