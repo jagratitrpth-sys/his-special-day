@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeft, Volume2, VolumeX, Gift } from "lucide-react";
 import MagicalBackground from "@/components/MagicalBackground";
 import GlitterTrail from "@/components/GlitterTrail";
 import StarField from "@/components/StarField";

@@ -71,7 +71,7 @@ const VirtualHugsPage = () => {
     <div className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-background">
       <MagicalBackground />
       <GlitterTrail />
-      {showConfetti && <Confetti />}
+      {showConfetti && <Confetti active={showConfetti} />}
 
       {/* Back button */}
       <motion.button
