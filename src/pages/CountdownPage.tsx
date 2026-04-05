@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeft, Volume2, VolumeX, Gift } from "lucide-react";
 import MagicalBackground from "@/components/MagicalBackground";
 import GlitterTrail from "@/components/GlitterTrail";
 import StarField from "@/components/StarField";
@@ -29,6 +29,7 @@ const getTimeLeft = (): TimeLeft => {
 const CountdownPage = () => {
   const navigate = useNavigate();
   const [timeLeft, setTimeLeft] = useState<TimeLeft>(getTimeLeft());
+  const timerDone = timeLeft.days === 0 && timeLeft.hours === 0 && timeLeft.minutes === 0 && timeLeft.seconds === 0;
 
   const [isPlaying, setIsPlaying] = useState(true);
 
@@ -188,6 +189,29 @@ const CountdownPage = () => {
               </motion.div>
             ))}
           </div>
+
+          {/* Surprise gift - appears when timer runs out */}
+          <AnimatePresence>
+            {timerDone && (
+              <motion.button
+                onClick={() => navigate("/virtual-hugs")}
+                className="flex items-center gap-2 px-6 py-3 rounded-full font-serif text-base font-bold mt-8"
+                style={{
+                  background: "linear-gradient(135deg, hsl(340 60% 50%), hsl(280 50% 45%))",
+                  color: "hsl(0 0% 100%)",
+                  boxShadow: "0 4px 25px hsl(340 60% 50% / 0.5)",
+                }}
+                initial={{ opacity: 0, scale: 0, y: 20 }}
+                animate={{ opacity: 1, scale: [0, 1.2, 1], y: 0 }}
+                transition={{ duration: 0.8, type: "spring" }}
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Gift size={20} />
+                🎁 A Surprise For You! 💕
+              </motion.button>
+            )}
+          </AnimatePresence>
 
           {/* Mobile GIFs below timer */}
           <div className="flex md:hidden gap-4 mt-8">
