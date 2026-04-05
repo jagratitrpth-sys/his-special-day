@@ -190,6 +190,29 @@ const CountdownPage = () => {
             ))}
           </div>
 
+          {/* Surprise gift - appears when timer runs out */}
+          <AnimatePresence>
+            {timerDone && (
+              <motion.button
+                onClick={() => navigate("/virtual-hugs")}
+                className="flex items-center gap-2 px-6 py-3 rounded-full font-serif text-base font-bold mt-8"
+                style={{
+                  background: "linear-gradient(135deg, hsl(340 60% 50%), hsl(280 50% 45%))",
+                  color: "hsl(0 0% 100%)",
+                  boxShadow: "0 4px 25px hsl(340 60% 50% / 0.5)",
+                }}
+                initial={{ opacity: 0, scale: 0, y: 20 }}
+                animate={{ opacity: 1, scale: [0, 1.2, 1], y: 0 }}
+                transition={{ duration: 0.8, type: "spring" }}
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Gift size={20} />
+                🎁 A Surprise For You! 💕
+              </motion.button>
+            )}
+          </AnimatePresence>
+
           {/* Mobile GIFs below timer */}
           <div className="flex md:hidden gap-4 mt-8">
             <img
