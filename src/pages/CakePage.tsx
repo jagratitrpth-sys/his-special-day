@@ -14,21 +14,21 @@ const TOTAL_BITES = 6;
 const ScatteredStars = () => {
   const stars = useMemo(
     () => [
-      ...Array.from({ length: 80 }, (_, i) => ({
+      ...Array.from({ length: 56 }, (_, i) => ({
         id: `gold-${i}`,
-        left: Math.random() * 100,
-        top: Math.random() * 50,
-        size: 6 + Math.random() * 8,
+        left: (i % 8) * 12.5 + (Math.random() * 6 - 3),
+        top: Math.floor(i / 8) * 7 + (Math.random() * 4),
+        size: 6 + Math.random() * 7,
         delay: Math.random() * 4,
         duration: 3 + Math.random() * 3,
         direction: Math.random() > 0.5 ? 1 : -1,
         isGold: true,
       })),
-      ...Array.from({ length: 80 }, (_, i) => ({
+      ...Array.from({ length: 56 }, (_, i) => ({
         id: `silver-${i}`,
-        left: Math.random() * 100,
-        top: Math.random() * 50,
-        size: 6 + Math.random() * 8,
+        left: (i % 8) * 12.5 + 6 + (Math.random() * 6 - 3),
+        top: Math.floor(i / 8) * 7 + 3.5 + (Math.random() * 4),
+        size: 6 + Math.random() * 7,
         delay: Math.random() * 4,
         duration: 3 + Math.random() * 3,
         direction: Math.random() > 0.5 ? 1 : -1,
