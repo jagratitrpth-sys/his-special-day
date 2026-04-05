@@ -14,21 +14,21 @@ const TOTAL_BITES = 6;
 const ScatteredStars = () => {
   const stars = useMemo(
     () => [
-      ...Array.from({ length: 80 }, (_, i) => ({
+      ...Array.from({ length: 56 }, (_, i) => ({
         id: `gold-${i}`,
-        left: Math.random() * 100,
-        top: Math.random() * 50,
-        size: 6 + Math.random() * 8,
+        left: (i % 8) * 12.5 + (Math.random() * 6 - 3),
+        top: Math.floor(i / 8) * 7 + (Math.random() * 4),
+        size: 6 + Math.random() * 7,
         delay: Math.random() * 4,
         duration: 3 + Math.random() * 3,
         direction: Math.random() > 0.5 ? 1 : -1,
         isGold: true,
       })),
-      ...Array.from({ length: 80 }, (_, i) => ({
+      ...Array.from({ length: 56 }, (_, i) => ({
         id: `silver-${i}`,
-        left: Math.random() * 100,
-        top: Math.random() * 50,
-        size: 6 + Math.random() * 8,
+        left: (i % 8) * 12.5 + 6 + (Math.random() * 6 - 3),
+        top: Math.floor(i / 8) * 7 + 3.5 + (Math.random() * 4),
+        size: 6 + Math.random() * 7,
         delay: Math.random() * 4,
         duration: 3 + Math.random() * 3,
         direction: Math.random() > 0.5 ? 1 : -1,
@@ -181,25 +181,23 @@ const CakePage = () => {
 
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4">
         {/* Message after cake cutting */}
-        <motion.h1
-          className="font-display text-4xl md:text-5xl text-primary mb-8"
-          initial={{ opacity: 0, y: -30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
-        >
-          {!allBlown
-            ? "Blow the Candles! 🎂"
-            : cakeSliced
-            ? ""
-            : "🎉 Make a Wish! 🎉"}
-        </motion.h1>
+        {!allBlown && (
+          <motion.h1
+            className="font-display text-4xl md:text-5xl text-primary mb-8"
+            initial={{ opacity: 0, y: -30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1 }}
+          >
+            Blow the Candles! 🎂
+          </motion.h1>
+        )}
 
-        {cakeSliced && (
+        {allBlown && (
           <motion.p
-            className="font-serif text-lg md:text-xl italic mb-4 text-center max-w-lg"
-            style={{ color: "hsl(0 75% 40%)" }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            className="font-serif text-lg md:text-xl font-bold italic mb-4 text-center max-w-lg"
+            style={{ color: "hsl(0 60% 30%)" }}
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.5 }}
           >
             well you have never been ordinary for me but since you love it so much so..... for you......
