@@ -63,7 +63,7 @@ const ScatteredStars = () => {
             ease: "easeInOut",
           }}
         >
-          ⭐
+          {s.isGold ? "⭐" : "✦"}
         </motion.div>
       ))}
     </div>
