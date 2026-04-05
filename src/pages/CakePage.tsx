@@ -55,6 +55,8 @@ const ScatteredStars = () => {
           }}
           animate={{
             x: [0, s.direction * 3, 0, -s.direction * 3, 0],
+            opacity: [0.5, 1, 0.6, 1, 0.5],
+            scale: [1, 1.15, 1, 1.1, 1],
           }}
           transition={{
             duration: s.duration,
