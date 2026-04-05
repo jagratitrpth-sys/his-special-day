@@ -29,6 +29,7 @@ const getTimeLeft = (): TimeLeft => {
 const CountdownPage = () => {
   const navigate = useNavigate();
   const [timeLeft, setTimeLeft] = useState<TimeLeft>(getTimeLeft());
+  const timerDone = timeLeft.days === 0 && timeLeft.hours === 0 && timeLeft.minutes === 0 && timeLeft.seconds === 0;
 
   const [isPlaying, setIsPlaying] = useState(true);
 

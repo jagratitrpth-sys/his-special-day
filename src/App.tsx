@@ -9,6 +9,7 @@ import DarkhaastPage from "./pages/DarkhaastPage.tsx";
 import CountdownPage from "./pages/CountdownPage.tsx";
 import ScrollLetterPage from "./pages/ScrollLetterPage.tsx";
 import CakePage from "./pages/CakePage.tsx";
+import VirtualHugsPage from "./pages/VirtualHugsPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
