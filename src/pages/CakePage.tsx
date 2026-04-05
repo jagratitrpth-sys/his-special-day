@@ -180,8 +180,8 @@ const CakePage = () => {
       </button>
 
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4">
-        {/* Message before blowing */}
-        {!allBlown && (
+        {/* Message after cake cutting */}
+        {cakeSliced && (
           <motion.p
             className="font-serif text-lg md:text-xl italic mb-4 text-center max-w-lg"
             style={{ color: "hsl(42 70% 75% / 0.9)" }}
