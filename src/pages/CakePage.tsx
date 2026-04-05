@@ -13,17 +13,28 @@ const TOTAL_BITES = 6;
 /* Scattered golden & silver stars across upper part of page, gently drifting */
 const ScatteredStars = () => {
   const stars = useMemo(
-    () =>
-      Array.from({ length: 80 }, (_, i) => ({
-        id: i,
+    () => [
+      ...Array.from({ length: 80 }, (_, i) => ({
+        id: `gold-${i}`,
         left: Math.random() * 100,
         top: Math.random() * 50,
         size: 6 + Math.random() * 8,
         delay: Math.random() * 4,
         duration: 3 + Math.random() * 3,
         direction: Math.random() > 0.5 ? 1 : -1,
-        isGold: Math.random() > 0.4, // 60% gold, 40% silver
+        isGold: true,
       })),
+      ...Array.from({ length: 80 }, (_, i) => ({
+        id: `silver-${i}`,
+        left: Math.random() * 100,
+        top: Math.random() * 50,
+        size: 6 + Math.random() * 8,
+        delay: Math.random() * 4,
+        duration: 3 + Math.random() * 3,
+        direction: Math.random() > 0.5 ? 1 : -1,
+        isGold: false,
+      })),
+    ],
     []
   );
 
@@ -52,7 +63,7 @@ const ScatteredStars = () => {
             ease: "easeInOut",
           }}
         >
-          {s.isGold ? "⭐" : "✦"}
+          ⭐
         </motion.div>
       ))}
     </div>
