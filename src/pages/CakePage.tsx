@@ -199,7 +199,7 @@ const CakePage = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
         >
-          {allBlown ? "🎉 Make a Wish! 🎉" : "Blow the Candles! 🎂"}
+          {allBlown ? (cakeSliced ? "🎉 Make a Wish! 🎉" : "🎉 Make a Wish! 🎉") : "Blow the Candles! 🎂"}
         </motion.h1>
 
         <motion.p
