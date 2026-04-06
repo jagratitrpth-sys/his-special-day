@@ -109,9 +109,9 @@ const VirtualHugsPage = () => {
         ))}
       </AnimatePresence>
 
-      {/* Photo on the left side */}
+      {/* Hug photo on the left */}
       <AnimatePresence>
-        {activePhoto && (
+        {activePhoto === "hug" && (
           <motion.div
             className="fixed left-4 md:left-12 top-1/2 -translate-y-1/2 z-30 rounded-2xl overflow-hidden shadow-2xl"
             style={{ border: "3px solid hsl(42 80% 55% / 0.6)" }}
@@ -120,11 +120,23 @@ const VirtualHugsPage = () => {
             exit={{ opacity: 0, x: -100, scale: 0.7 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
           >
-            <img
-              src={activePhoto === "hug" ? usHugging : usKiss}
-              alt={activePhoto === "hug" ? "Us hugging" : "Us together"}
-              className="w-48 md:w-64 h-auto object-cover rounded-2xl"
-            />
+            <img src={usHugging} alt="Us hugging" className="w-48 md:w-64 h-auto object-cover rounded-2xl" />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Kiss photo on the right */}
+      <AnimatePresence>
+        {activePhoto === "kiss" && (
+          <motion.div
+            className="fixed right-4 md:right-12 top-1/2 -translate-y-1/2 z-30 rounded-2xl overflow-hidden shadow-2xl"
+            style={{ border: "3px solid hsl(42 80% 55% / 0.6)" }}
+            initial={{ opacity: 0, x: 100, scale: 0.7 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            exit={{ opacity: 0, x: 100, scale: 0.7 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+          >
+            <img src={usKiss} alt="Us together" className="w-48 md:w-64 h-auto object-cover rounded-2xl" />
           </motion.div>
         )}
       </AnimatePresence>
