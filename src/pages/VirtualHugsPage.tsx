@@ -27,8 +27,31 @@ const VirtualHugsPage = () => {
   const [girlState, setGirlState] = useState<"idle" | "hugging" | "kissing">("idle");
   const [showConfetti, setShowConfetti] = useState(false);
   const [activePhoto, setActivePhoto] = useState<"hug" | "kiss" | null>(null);
+  const playerRef = useRef<YT.Player | null>(null);
+  const [musicReady, setMusicReady] = useState(false);
 
   const totalLove = hugCount + kissCount;
+
+  // Load YouTube IFrame API and play song from 0:20
+  useEffect(() => {
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+
+    (window as any).onYouTubeIframeAPIReady = () => {
+      playerRef.current = new (window as any).YT.Player("yt-player-hugs", {
+        height: "0",
+        width: "0",
+        videoId: "Sv_kEdNwYtQ",
+        playerVars: { autoplay: 1, start: 20, loop: 1, playlist: "Sv_kEdNwYtQ" },
+        events: {
+          onReady: (e: any) => { e.target.playVideo(); setMusicReady(true); },
+        },
+      });
+    };
+
+    return () => { playerRef.current?.destroy(); };
+  }, []);
 
   useEffect(() => {
     if (totalLove > 0 && totalLove % 10 === 0) {
