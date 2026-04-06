@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
@@ -27,8 +27,31 @@ const VirtualHugsPage = () => {
   const [girlState, setGirlState] = useState<"idle" | "hugging" | "kissing">("idle");
   const [showConfetti, setShowConfetti] = useState(false);
   const [activePhoto, setActivePhoto] = useState<"hug" | "kiss" | null>(null);
+  const playerRef = useRef<any>(null);
+  const [musicReady, setMusicReady] = useState(false);
 
   const totalLove = hugCount + kissCount;
+
+  // Load YouTube IFrame API and play song from 0:20
+  useEffect(() => {
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+
+    (window as any).onYouTubeIframeAPIReady = () => {
+      playerRef.current = new (window as any).YT.Player("yt-player-hugs", {
+        height: "0",
+        width: "0",
+        videoId: "Sv_kEdNwYtQ",
+        playerVars: { autoplay: 1, start: 20, loop: 1, playlist: "Sv_kEdNwYtQ" },
+        events: {
+          onReady: (e: any) => { e.target.playVideo(); setMusicReady(true); },
+        },
+      });
+    };
+
+    return () => { playerRef.current?.destroy(); };
+  }, []);
 
   useEffect(() => {
     if (totalLove > 0 && totalLove % 10 === 0) {
@@ -76,6 +99,8 @@ const VirtualHugsPage = () => {
 
   return (
     <div className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
+      {/* Hidden YouTube player */}
+      <div id="yt-player-hugs" className="hidden" />
       <MagicalBackground />
       <GlitterTrail />
       {showConfetti && <Confetti active={showConfetti} />}
@@ -142,9 +167,9 @@ const VirtualHugsPage = () => {
       </AnimatePresence>
 
       {/* Main content */}
-      <div className="relative z-10 flex flex-col items-center gap-6 px-4 max-w-lg mx-auto">
+      <div className="relative z-10 flex flex-col items-center gap-6 px-4 max-w-lg mx-auto pt-16">
         <motion.h1
-          className="font-display text-3xl md:text-5xl text-primary text-center animate-glow-pulse"
+          className="font-display text-3xl md:text-5xl text-primary text-center animate-glow-pulse mt-4"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
@@ -179,24 +204,24 @@ const VirtualHugsPage = () => {
           }
         >
           <div className="relative">
-            {/* Curly hair - medium length */}
-            <motion.div
+            {/* Curly hair - long length */}
+            <div
               className="absolute -top-8 left-1/2 -translate-x-1/2 w-32 h-24 rounded-t-full"
               style={{ background: "linear-gradient(180deg, hsl(25 30% 18%), hsl(20 35% 14%))" }}
-              animate={girlState === "kissing" ? { rotateZ: [0, 3, -3, 0] } : {}}
-              transition={{ duration: 0.5 }}
             />
-            {/* Curly hair sides */}
-            <div className="absolute -top-2 -left-4 w-8 h-20 rounded-full" style={{ background: "hsl(25 30% 16%)" }} />
-            <div className="absolute -top-2 -right-4 w-8 h-20 rounded-full" style={{ background: "hsl(25 30% 16%)" }} />
+            {/* Long hair sides */}
+            <div className="absolute -top-2 -left-5 w-9 h-32 rounded-full" style={{ background: "hsl(25 30% 16%)" }} />
+            <div className="absolute -top-2 -right-5 w-9 h-32 rounded-full" style={{ background: "hsl(25 30% 16%)" }} />
+            {/* Long hair back */}
+            <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-28 h-36 rounded-b-full -z-10" style={{ background: "hsl(20 28% 14%)" }} />
             {/* Curly tendrils */}
-            {[...Array(5)].map((_, i) => (
+            {[...Array(7)].map((_, i) => (
               <div key={i} className="absolute rounded-full" style={{
                 width: 6, height: 10,
                 background: "hsl(25 30% 18%)",
-                left: i < 3 ? -6 : undefined,
-                right: i >= 3 ? -6 : undefined,
-                top: 8 + (i % 3) * 14,
+                left: i < 4 ? -8 : undefined,
+                right: i >= 4 ? -8 : undefined,
+                top: 8 + (i % 4) * 16,
                 borderRadius: "50%",
               }} />
             ))}
