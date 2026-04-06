@@ -167,9 +167,9 @@ const VirtualHugsPage = () => {
       </AnimatePresence>
 
       {/* Main content */}
-      <div className="relative z-10 flex flex-col items-center gap-6 px-4 max-w-lg mx-auto">
+      <div className="relative z-10 flex flex-col items-center gap-6 px-4 max-w-lg mx-auto pt-16">
         <motion.h1
-          className="font-display text-3xl md:text-5xl text-primary text-center animate-glow-pulse"
+          className="font-display text-3xl md:text-5xl text-primary text-center animate-glow-pulse mt-4"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
