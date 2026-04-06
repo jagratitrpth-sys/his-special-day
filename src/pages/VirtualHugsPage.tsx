@@ -27,7 +27,7 @@ const VirtualHugsPage = () => {
   const [girlState, setGirlState] = useState<"idle" | "hugging" | "kissing">("idle");
   const [showConfetti, setShowConfetti] = useState(false);
   const [activePhoto, setActivePhoto] = useState<"hug" | "kiss" | null>(null);
-  const playerRef = useRef<YT.Player | null>(null);
+  const playerRef = useRef<any>(null);
   const [musicReady, setMusicReady] = useState(false);
 
   const totalLove = hugCount + kissCount;
