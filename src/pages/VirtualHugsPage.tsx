@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Heart, Sparkles } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import MagicalBackground from "@/components/MagicalBackground";
 import GlitterTrail from "@/components/GlitterTrail";
 import Confetti from "@/components/Confetti";
+import usHugging from "@/assets/us-hugging.jpg";
+import usKiss from "@/assets/us-kiss.jpg";
 
 const heartEmojis = ["💕", "💗", "💖", "💘", "💝", "❤️", "🥰", "😘"];
 const hugEmojis = ["🤗", "🫂", "💕", "✨", "🥰", "💞"];
@@ -24,6 +26,7 @@ const VirtualHugsPage = () => {
   const [showMessage, setShowMessage] = useState(false);
   const [girlState, setGirlState] = useState<"idle" | "hugging" | "kissing">("idle");
   const [showConfetti, setShowConfetti] = useState(false);
+  const [activePhoto, setActivePhoto] = useState<"hug" | "kiss" | null>(null);
 
   const totalLove = hugCount + kissCount;
 
@@ -46,19 +49,23 @@ const VirtualHugsPage = () => {
   const handleHug = () => {
     setHugCount((p) => p + 1);
     setGirlState("hugging");
+    setActivePhoto("hug");
     const emoji = hugEmojis[Math.floor(Math.random() * hugEmojis.length)];
     spawnEmoji(emoji, window.innerWidth / 2, window.innerHeight / 2);
     setTimeout(() => setGirlState("idle"), 1500);
+    setTimeout(() => setActivePhoto(null), 7000);
   };
 
   const handleKiss = () => {
     setKissCount((p) => p + 1);
     setGirlState("kissing");
+    setActivePhoto("kiss");
     const emoji = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
     for (let i = 0; i < 3; i++) {
       setTimeout(() => spawnEmoji(emoji, window.innerWidth / 2 + (Math.random() - 0.5) * 200, window.innerHeight / 2), i * 150);
     }
     setTimeout(() => setGirlState("idle"), 1500);
+    setTimeout(() => setActivePhoto(null), 7000);
   };
 
   const girlMessages: Record<string, string> = {
@@ -68,7 +75,7 @@ const VirtualHugsPage = () => {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-background">
+    <div className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
       <MagicalBackground />
       <GlitterTrail />
       {showConfetti && <Confetti active={showConfetti} />}
@@ -102,6 +109,26 @@ const VirtualHugsPage = () => {
         ))}
       </AnimatePresence>
 
+      {/* Photo on the left side */}
+      <AnimatePresence>
+        {activePhoto && (
+          <motion.div
+            className="fixed left-4 md:left-12 top-1/2 -translate-y-1/2 z-30 rounded-2xl overflow-hidden shadow-2xl"
+            style={{ border: "3px solid hsl(42 80% 55% / 0.6)" }}
+            initial={{ opacity: 0, x: -100, scale: 0.7 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            exit={{ opacity: 0, x: -100, scale: 0.7 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+          >
+            <img
+              src={activePhoto === "hug" ? usHugging : usKiss}
+              alt={activePhoto === "hug" ? "Us hugging" : "Us together"}
+              className="w-48 md:w-64 h-auto object-cover rounded-2xl"
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Main content */}
       <div className="relative z-10 flex flex-col items-center gap-6 px-4 max-w-lg mx-auto">
         <motion.h1
@@ -123,9 +150,9 @@ const VirtualHugsPage = () => {
           Since she can't be there right now... here's the next best thing!
         </motion.p>
 
-        {/* Animated Girl Character */}
+        {/* Animated Girl Character - Fair skin, curly hair, pink barbie dress */}
         <motion.div
-          className="relative w-48 h-48 md:w-64 md:h-64 flex items-center justify-center"
+          className="relative w-48 h-56 md:w-64 md:h-72 flex items-center justify-center"
           animate={
             girlState === "hugging"
               ? { scale: [1, 1.15, 1.1], rotate: [0, -5, 5, 0] }
@@ -139,52 +166,74 @@ const VirtualHugsPage = () => {
               : { duration: 0.8 }
           }
         >
-          {/* Girl body */}
           <div className="relative">
-            {/* Hair */}
+            {/* Curly hair - medium length */}
             <motion.div
-              className="absolute -top-6 left-1/2 -translate-x-1/2 w-28 h-20 rounded-t-full"
-              style={{ background: "linear-gradient(180deg, hsl(30 60% 15%), hsl(30 50% 20%))" }}
+              className="absolute -top-8 left-1/2 -translate-x-1/2 w-32 h-24 rounded-t-full"
+              style={{ background: "linear-gradient(180deg, hsl(25 30% 18%), hsl(20 35% 14%))" }}
               animate={girlState === "kissing" ? { rotateZ: [0, 3, -3, 0] } : {}}
               transition={{ duration: 0.5 }}
             />
-            {/* Face */}
+            {/* Curly hair sides */}
+            <div className="absolute -top-2 -left-4 w-8 h-20 rounded-full" style={{ background: "hsl(25 30% 16%)" }} />
+            <div className="absolute -top-2 -right-4 w-8 h-20 rounded-full" style={{ background: "hsl(25 30% 16%)" }} />
+            {/* Curly tendrils */}
+            {[...Array(5)].map((_, i) => (
+              <div key={i} className="absolute rounded-full" style={{
+                width: 6, height: 10,
+                background: "hsl(25 30% 18%)",
+                left: i < 3 ? -6 : undefined,
+                right: i >= 3 ? -6 : undefined,
+                top: 8 + (i % 3) * 14,
+                borderRadius: "50%",
+              }} />
+            ))}
+
+            {/* Face - fair skin */}
             <div
-              className="relative w-24 h-24 rounded-full border-2 flex items-center justify-center"
+              className="relative w-26 h-26 rounded-full border-2 flex items-center justify-center"
               style={{
-                background: "linear-gradient(135deg, hsl(30 50% 75%), hsl(25 45% 70%))",
-                borderColor: "hsl(30 40% 60%)",
+                width: 100, height: 100,
+                background: "linear-gradient(135deg, hsl(25 60% 88%), hsl(20 50% 85%))",
+                borderColor: "hsl(25 40% 78%)",
               }}
             >
               {/* Eyes */}
-              <div className="absolute top-7 flex gap-4">
+              <div className="absolute top-8 flex gap-5">
                 <motion.div
-                  className="w-3 h-3 rounded-full"
+                  className="w-3.5 h-3.5 rounded-full relative"
                   style={{ background: "hsl(220 40% 25%)" }}
                   animate={girlState === "kissing" ? { scaleY: 0.1 } : { scaleY: [1, 0.1, 1] }}
                   transition={girlState === "kissing" ? { duration: 0.3 } : { duration: 3, repeat: Infinity, repeatDelay: 2 }}
-                />
+                >
+                  <div className="absolute top-0.5 left-0.5 w-1.5 h-1.5 rounded-full bg-white/60" />
+                </motion.div>
                 <motion.div
-                  className="w-3 h-3 rounded-full"
+                  className="w-3.5 h-3.5 rounded-full relative"
                   style={{ background: "hsl(220 40% 25%)" }}
                   animate={girlState === "kissing" ? { scaleY: 0.1 } : { scaleY: [1, 0.1, 1] }}
                   transition={girlState === "kissing" ? { duration: 0.3 } : { duration: 3, repeat: Infinity, repeatDelay: 2 }}
-                />
+                >
+                  <div className="absolute top-0.5 left-0.5 w-1.5 h-1.5 rounded-full bg-white/60" />
+                </motion.div>
               </div>
+              {/* Eyelashes */}
+              <div className="absolute top-[26px] left-[22px] w-5 h-[2px] rounded" style={{ background: "hsl(25 30% 18%)" }} />
+              <div className="absolute top-[26px] right-[22px] w-5 h-[2px] rounded" style={{ background: "hsl(25 30% 18%)" }} />
               {/* Blush */}
               <AnimatePresence>
                 {girlState !== "idle" && (
                   <>
                     <motion.div
-                      className="absolute top-10 left-1 w-4 h-2.5 rounded-full"
-                      style={{ background: "hsl(350 70% 70% / 0.6)" }}
+                      className="absolute top-11 left-2 w-5 h-3 rounded-full"
+                      style={{ background: "hsl(350 70% 75% / 0.5)" }}
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                     />
                     <motion.div
-                      className="absolute top-10 right-1 w-4 h-2.5 rounded-full"
-                      style={{ background: "hsl(350 70% 70% / 0.6)" }}
+                      className="absolute top-11 right-2 w-5 h-3 rounded-full"
+                      style={{ background: "hsl(350 70% 75% / 0.5)" }}
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
@@ -192,28 +241,68 @@ const VirtualHugsPage = () => {
                   </>
                 )}
               </AnimatePresence>
+              {/* Nose */}
+              <div className="absolute top-12 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full" style={{ background: "hsl(25 40% 80%)" }} />
               {/* Mouth */}
               <motion.div
-                className="absolute top-14 w-4 h-2 rounded-b-full"
+                className="absolute top-[60px]"
                 style={{
                   background: girlState === "kissing" ? "hsl(350 60% 55%)" : "hsl(350 50% 60%)",
                   borderRadius: girlState === "kissing" ? "50%" : "0 0 9999px 9999px",
-                  width: girlState === "kissing" ? "10px" : "16px",
-                  height: girlState === "kissing" ? "10px" : "8px",
+                  width: girlState === "kissing" ? 10 : 16,
+                  height: girlState === "kissing" ? 10 : 8,
                 }}
               />
             </div>
-            {/* Body / Dress */}
-            <div
-              className="mx-auto w-20 h-16 rounded-b-3xl mt-1"
-              style={{
-                background: "linear-gradient(180deg, hsl(340 60% 55%), hsl(340 50% 45%))",
-              }}
-            />
-            {/* Arms */}
+
+            {/* Neck */}
+            <div className="mx-auto w-6 h-3" style={{ background: "hsl(25 55% 86%)" }} />
+
+            {/* Pink corset dress top (barbie style) */}
+            <div className="relative mx-auto" style={{ width: 80 }}>
+              {/* Thin straps */}
+              <div className="absolute -top-1 left-3 w-[3px] h-5 rounded" style={{ background: "hsl(340 65% 75%)", transform: "rotate(-15deg)" }} />
+              <div className="absolute -top-1 right-3 w-[3px] h-5 rounded" style={{ background: "hsl(340 65% 75%)", transform: "rotate(15deg)" }} />
+              {/* Corset bodice */}
+              <div
+                className="w-full rounded-t-lg overflow-hidden"
+                style={{
+                  height: 40,
+                  background: "linear-gradient(180deg, hsl(340 65% 75%), hsl(340 55% 65%))",
+                  borderTop: "2px solid hsl(340 70% 80%)",
+                }}
+              >
+                {/* Center line detail */}
+                <div className="mx-auto w-[2px] h-full" style={{ background: "hsl(340 60% 60%)" }} />
+              </div>
+              {/* Waist pinch - hourglass */}
+              <div
+                className="mx-auto"
+                style={{
+                  width: 60,
+                  height: 8,
+                  background: "linear-gradient(180deg, hsl(340 55% 65%), hsl(340 50% 70%))",
+                }}
+              />
+              {/* Tulle skirt - flared out */}
+              <div
+                className="mx-auto rounded-b-[50%]"
+                style={{
+                  width: 100,
+                  height: 50,
+                  background: "linear-gradient(180deg, hsl(340 50% 72%), hsl(340 45% 78%), hsl(340 40% 82%))",
+                  marginLeft: -10,
+                  boxShadow: "inset 0 -4px 10px hsl(340 40% 85% / 0.5)",
+                }}
+              />
+              {/* Tulle layers */}
+              <div className="absolute bottom-1 left-[-14px] right-[-14px] h-6 rounded-b-[50%]" style={{ background: "hsl(340 35% 85% / 0.4)" }} />
+            </div>
+
+            {/* Arms - fair skin */}
             <motion.div
-              className="absolute top-24 -left-6 w-6 h-16 rounded-full origin-top"
-              style={{ background: "linear-gradient(180deg, hsl(30 50% 75%), hsl(30 45% 70%))" }}
+              className="absolute top-[108px] -left-7 w-5 h-16 rounded-full origin-top"
+              style={{ background: "linear-gradient(180deg, hsl(25 55% 87%), hsl(25 50% 84%))" }}
               animate={
                 girlState === "hugging"
                   ? { rotate: [0, -60, -50] }
@@ -224,8 +313,8 @@ const VirtualHugsPage = () => {
               transition={{ duration: girlState === "idle" ? 3 : 0.6, repeat: girlState === "idle" ? Infinity : 0, ease: "easeInOut" }}
             />
             <motion.div
-              className="absolute top-24 -right-6 w-6 h-16 rounded-full origin-top"
-              style={{ background: "linear-gradient(180deg, hsl(30 50% 75%), hsl(30 45% 70%))" }}
+              className="absolute top-[108px] -right-7 w-5 h-16 rounded-full origin-top"
+              style={{ background: "linear-gradient(180deg, hsl(25 55% 87%), hsl(25 50% 84%))" }}
               animate={
                 girlState === "hugging"
                   ? { rotate: [0, 60, 50] }
@@ -235,6 +324,13 @@ const VirtualHugsPage = () => {
               }
               transition={{ duration: girlState === "idle" ? 3 : 0.6, repeat: girlState === "idle" ? Infinity : 0, ease: "easeInOut" }}
             />
+
+            {/* Pink bow on hair */}
+            <div className="absolute -top-4 left-1/2 -translate-x-1/2 flex items-center">
+              <div className="w-4 h-3 rounded-full" style={{ background: "hsl(340 70% 70%)", transform: "rotate(-20deg)" }} />
+              <div className="w-2 h-2 rounded-full" style={{ background: "hsl(340 65% 60%)" }} />
+              <div className="w-4 h-3 rounded-full" style={{ background: "hsl(340 70% 70%)", transform: "rotate(20deg)" }} />
+            </div>
           </div>
 
           {/* Hug/Kiss effects */}
@@ -256,12 +352,7 @@ const VirtualHugsPage = () => {
                     key={i}
                     className="absolute text-3xl"
                     initial={{ opacity: 1, x: 0, y: 0 }}
-                    animate={{
-                      opacity: 0,
-                      x: (i - 1) * 60,
-                      y: -80 - i * 20,
-                      scale: 1.5,
-                    }}
+                    animate={{ opacity: 0, x: (i - 1) * 60, y: -80 - i * 20, scale: 1.5 }}
                     transition={{ duration: 1, delay: i * 0.15 }}
                   >
                     💋
@@ -344,7 +435,7 @@ const VirtualHugsPage = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              She may not be here physically, but every hug and kiss you give here, she feels it in her heart 💕 
+              She may not be here physically, but every hug and kiss you give here, she feels it in her heart 💕
               <br />
               <span className="font-bold" style={{ color: "hsl(340 60% 55%)" }}>
                 Until she can hold you for real... this will have to do! 🥰
