@@ -99,6 +99,8 @@ const VirtualHugsPage = () => {
 
   return (
     <div className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
+      {/* Hidden YouTube player */}
+      <div id="yt-player-hugs" className="hidden" />
       <MagicalBackground />
       <GlitterTrail />
       {showConfetti && <Confetti active={showConfetti} />}
