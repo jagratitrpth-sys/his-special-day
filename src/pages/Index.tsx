@@ -13,7 +13,7 @@ const giftItems = [
   { id: "clock", icon: Clock, label: "Countdown", route: "/countdown", color: "hsl(205 65% 62%)" },
   { id: "scroll", icon: Star, label: "A Letter", route: "/scroll-letter", color: "hsl(280 50% 60%)" },
   { id: "cake", icon: Cake, label: "Birthday Cake", route: "/cake", color: "hsl(340 50% 55%)" },
-  { id: "placeholder4", icon: Gift, label: "Coming Soon", route: null, color: "hsl(42 70% 75%)" },
+  { id: "digital-gifts", icon: Gift, label: "Digital Gifts", route: "/digital-gifts", color: "hsl(42 70% 75%)" },
 ];
 
 const Index = () => {
