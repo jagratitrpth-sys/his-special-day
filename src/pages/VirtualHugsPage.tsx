@@ -204,24 +204,24 @@ const VirtualHugsPage = () => {
           }
         >
           <div className="relative">
-            {/* Curly hair - medium length */}
-            <motion.div
+            {/* Curly hair - long length */}
+            <div
               className="absolute -top-8 left-1/2 -translate-x-1/2 w-32 h-24 rounded-t-full"
               style={{ background: "linear-gradient(180deg, hsl(25 30% 18%), hsl(20 35% 14%))" }}
-              animate={girlState === "kissing" ? { rotateZ: [0, 3, -3, 0] } : {}}
-              transition={{ duration: 0.5 }}
             />
-            {/* Curly hair sides */}
-            <div className="absolute -top-2 -left-4 w-8 h-20 rounded-full" style={{ background: "hsl(25 30% 16%)" }} />
-            <div className="absolute -top-2 -right-4 w-8 h-20 rounded-full" style={{ background: "hsl(25 30% 16%)" }} />
+            {/* Long hair sides */}
+            <div className="absolute -top-2 -left-5 w-9 h-32 rounded-full" style={{ background: "hsl(25 30% 16%)" }} />
+            <div className="absolute -top-2 -right-5 w-9 h-32 rounded-full" style={{ background: "hsl(25 30% 16%)" }} />
+            {/* Long hair back */}
+            <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-28 h-36 rounded-b-full -z-10" style={{ background: "hsl(20 28% 14%)" }} />
             {/* Curly tendrils */}
-            {[...Array(5)].map((_, i) => (
+            {[...Array(7)].map((_, i) => (
               <div key={i} className="absolute rounded-full" style={{
                 width: 6, height: 10,
                 background: "hsl(25 30% 18%)",
-                left: i < 3 ? -6 : undefined,
-                right: i >= 3 ? -6 : undefined,
-                top: 8 + (i % 3) * 14,
+                left: i < 4 ? -8 : undefined,
+                right: i >= 4 ? -8 : undefined,
+                top: 8 + (i % 4) * 16,
                 borderRadius: "50%",
               }} />
             ))}
