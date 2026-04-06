@@ -231,8 +231,8 @@ const CakePage = () => {
             className="relative cursor-pointer"
             style={{ transformStyle: "preserve-3d", transform: "rotateX(15deg) rotateY(-3deg)" }}
             initial={{ scale: 0, rotateY: -30 }}
-            animate={{ scale: 1, rotateY: -3 }}
-            transition={{ duration: 1.2, type: "spring" }}
+            animate={{ scale: 1, rotateY: -3, y: [0, -8, 0] }}
+            transition={{ duration: 1.2, type: "spring", y: { duration: 3, repeat: Infinity, ease: "easeInOut" } }}
             onClick={handleCakeClick}
           >
             <div className="relative mx-auto" style={{ width: 260, height: 180 }}>
