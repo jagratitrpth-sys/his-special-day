@@ -77,8 +77,8 @@ const MusicToggle = () => {
             <iframe
               width="220"
               height="50"
-              src="https://www.youtube.com/embed/LMnJp_dSdnw?autoplay=1&loop=1&playlist=LMnJp_dSdnw&start=52"
-              title="Darkhaast"
+              src="https://www.youtube.com/embed/7LRMVzjylpA?autoplay=1&loop=1&playlist=7LRMVzjylpA&start=120"
+              title="Background Music"
               allow="autoplay; encrypted-media"
               allowFullScreen
               style={{ border: "none" }}
