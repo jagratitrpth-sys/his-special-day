@@ -43,6 +43,14 @@ const Index = () => {
       <StarField />
       <MusicToggle />
 
+      {/* Hidden auto-playing background music */}
+      <iframe
+        src="https://www.youtube.com/embed/7LRMVzjylpA?autoplay=1&loop=1&playlist=7LRMVzjylpA&start=120&controls=0&mute=0"
+        title="bg-music"
+        allow="autoplay; encrypted-media"
+        style={{ position: "absolute", width: 0, height: 0, border: 0, opacity: 0, pointerEvents: "none" }}
+      />
+
       <motion.div
         className="relative z-10 text-center px-4 mb-8"
         initial={{ opacity: 0, y: 30 }}
