@@ -42,8 +42,8 @@ const VirtualHugsPage = () => {
       playerRef.current = new (window as any).YT.Player("yt-player-hugs", {
         height: "0",
         width: "0",
-        videoId: "Sv_kEdNwYtQ",
-        playerVars: { autoplay: 1, start: 20, loop: 1, playlist: "Sv_kEdNwYtQ" },
+        videoId: "8A7-54UguKg",
+        playerVars: { autoplay: 1, start: 0, loop: 1, playlist: "8A7-54UguKg" },
         events: {
           onReady: (e: any) => { e.target.playVideo(); setMusicReady(true); },
         },
