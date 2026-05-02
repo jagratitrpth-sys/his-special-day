@@ -197,24 +197,53 @@ const Present = ({ info, index }: { info: PresentInfo; index: number }) => {
 const CelebrationPage = () => {
   const navigate = useNavigate();
 
-  // Balloon pattern: 2 - 1 - 2 - 1 per side
+  // Balloon pattern per side: 3-2-3-2-3-2-3-2 = 20 balloons per side, 40 total
+  // Artistic color pattern: never repeat same color adjacent (horiz or vert)
   const buildBalloons = (side: "left" | "right"): BalloonInfo[] => {
-    const pattern = [2, 1, 2, 1];
+    const pattern = [3, 2, 3, 2, 3, 2, 3, 2];
+    // Pre-designed artistic color sequences per row to avoid same-color clusters
+    // 0=blue, 1=silver, 2=gold
+    const colorRowsLeft = [
+      [2, 0, 1],    // gold, blue, silver
+      [0, 2],       // blue, gold
+      [1, 2, 0],    // silver, gold, blue
+      [2, 1],       // gold, silver
+      [0, 1, 2],    // blue, silver, gold
+      [1, 0],       // silver, blue
+      [2, 0, 1],    // gold, blue, silver
+      [0, 2],       // blue, gold
+    ];
+    const colorRowsRight = [
+      [1, 2, 0],
+      [2, 1],
+      [0, 1, 2],
+      [1, 0],
+      [2, 0, 1],
+      [0, 2],
+      [1, 2, 0],
+      [2, 1],
+    ];
+    const colorRows = side === "left" ? colorRowsLeft : colorRowsRight;
+    const scales = [1.0, 0.85, 1.1, 0.9, 1.0, 0.8, 1.05, 0.9];
+    const stringLens = [55, 70, 50, 65, 60, 75, 55, 68];
+
     const arr: BalloonInfo[] = [];
-    let row = 0;
-    pattern.forEach((count) => {
+    pattern.forEach((count, rowIdx) => {
+      const topPct = 4 + rowIdx * 11.5;
       for (let col = 0; col < count; col++) {
-        const baseOffset = 3;
-        const offsetX = count === 2 ? baseOffset + col * 7 : baseOffset + 3;
+        // Stagger horizontally: row of 3 spreads more, row of 2 closer to edge
+        const baseOffsets3 = [2, 9, 16];
+        const baseOffsets2 = [5, 13];
+        const sidePct = count === 3 ? baseOffsets3[col] : baseOffsets2[col];
         arr.push({
           side,
-          row,
-          col,
-          colorIndex: (row + col + (side === "right" ? 1 : 0)) % 3,
-          offsetX,
+          topPct,
+          sidePct,
+          colorIndex: colorRows[rowIdx][col],
+          scale: scales[rowIdx],
+          stringLen: stringLens[rowIdx] + col * 4,
         });
       }
-      row++;
     });
     return arr;
   };
