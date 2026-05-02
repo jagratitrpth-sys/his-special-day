@@ -34,27 +34,33 @@ const balloonColors = [
   },
 ];
 
-type BalloonInfo = { side: "left" | "right"; row: number; col: number; colorIndex: number; offsetX: number };
+type BalloonInfo = {
+  side: "left" | "right";
+  topPct: number;
+  sidePct: number;
+  colorIndex: number;
+  scale: number;
+  stringLen: number;
+};
 
 const Balloon = ({ info, index }: { info: BalloonInfo; index: number }) => {
   const c = balloonColors[info.colorIndex];
-  const sideValue = `${info.offsetX}%`;
-  const vert = `${6 + info.row * 15}%`;
   return (
     <motion.div
       className="absolute pointer-events-none"
-      style={{ [info.side]: sideValue, top: vert } as any}
+      style={{ [info.side]: `${info.sidePct}%`, top: `${info.topPct}%` } as any}
       animate={{ y: [0, -10, 0], rotate: [-2, 2, -2] }}
-      transition={{ duration: 4 + index * 0.3, repeat: Infinity, ease: "easeInOut" }}
+      transition={{ duration: 4 + (index % 5) * 0.3, repeat: Infinity, ease: "easeInOut", delay: (index % 7) * 0.2 }}
     >
       <div
-        className="w-10 h-12 md:w-12 md:h-14 rounded-full relative"
+        className="rounded-full relative"
         style={{
+          width: 36 * info.scale,
+          height: 44 * info.scale,
           background: `radial-gradient(circle at 32% 28%, ${c.highlight} 0%, ${c.mid} 35%, ${c.deep} 75%, ${c.shadow} 100%)`,
-          boxShadow: `0 0 16px ${c.glow}, 0 4px 12px ${c.shadow} / 0.5, inset -3px -4px 8px ${c.shadow}`,
+          boxShadow: `0 0 14px ${c.glow}, 0 4px 10px rgba(0,0,0,0.4), inset -3px -4px 7px ${c.shadow}`,
         }}
       >
-        {/* shine highlight */}
         <div
           className="absolute rounded-full"
           style={{
@@ -66,14 +72,13 @@ const Balloon = ({ info, index }: { info: BalloonInfo; index: number }) => {
             filter: "blur(1px)",
           }}
         />
-        {/* knot */}
         <div
           className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5"
           style={{ background: c.deep, clipPath: "polygon(0 0, 100% 0, 50% 100%)" }}
         />
       </div>
-      <svg className="block mx-auto" width="2" height="60">
-        <line x1="1" y1="0" x2="1" y2="60" stroke="hsl(0 0% 75% / 0.5)" strokeWidth="1" />
+      <svg className="block mx-auto" width="2" height={info.stringLen}>
+        <line x1="1" y1="0" x2="1" y2={info.stringLen} stroke="hsl(0 0% 75% / 0.5)" strokeWidth="1" />
       </svg>
     </motion.div>
   );
@@ -192,24 +197,53 @@ const Present = ({ info, index }: { info: PresentInfo; index: number }) => {
 const CelebrationPage = () => {
   const navigate = useNavigate();
 
-  // Balloon pattern: 2 - 1 - 2 - 1 per side
+  // Balloon pattern per side: 3-2-3-2-3-2-3-2 = 20 balloons per side, 40 total
+  // Artistic color pattern: never repeat same color adjacent (horiz or vert)
   const buildBalloons = (side: "left" | "right"): BalloonInfo[] => {
-    const pattern = [2, 1, 2, 1];
+    const pattern = [3, 2, 3, 2, 3, 2, 3, 2];
+    // Pre-designed artistic color sequences per row to avoid same-color clusters
+    // 0=blue, 1=silver, 2=gold
+    const colorRowsLeft = [
+      [2, 0, 1],    // gold, blue, silver
+      [0, 2],       // blue, gold
+      [1, 2, 0],    // silver, gold, blue
+      [2, 1],       // gold, silver
+      [0, 1, 2],    // blue, silver, gold
+      [1, 0],       // silver, blue
+      [2, 0, 1],    // gold, blue, silver
+      [0, 2],       // blue, gold
+    ];
+    const colorRowsRight = [
+      [1, 2, 0],
+      [2, 1],
+      [0, 1, 2],
+      [1, 0],
+      [2, 0, 1],
+      [0, 2],
+      [1, 2, 0],
+      [2, 1],
+    ];
+    const colorRows = side === "left" ? colorRowsLeft : colorRowsRight;
+    const scales = [1.0, 0.85, 1.1, 0.9, 1.0, 0.8, 1.05, 0.9];
+    const stringLens = [55, 70, 50, 65, 60, 75, 55, 68];
+
     const arr: BalloonInfo[] = [];
-    let row = 0;
-    pattern.forEach((count) => {
+    pattern.forEach((count, rowIdx) => {
+      const topPct = 4 + rowIdx * 11.5;
       for (let col = 0; col < count; col++) {
-        const baseOffset = 3;
-        const offsetX = count === 2 ? baseOffset + col * 7 : baseOffset + 3;
+        // Stagger horizontally: row of 3 spreads more, row of 2 closer to edge
+        const baseOffsets3 = [2, 9, 16];
+        const baseOffsets2 = [5, 13];
+        const sidePct = count === 3 ? baseOffsets3[col] : baseOffsets2[col];
         arr.push({
           side,
-          row,
-          col,
-          colorIndex: (row + col + (side === "right" ? 1 : 0)) % 3,
-          offsetX,
+          topPct,
+          sidePct,
+          colorIndex: colorRows[rowIdx][col],
+          scale: scales[rowIdx],
+          stringLen: stringLens[rowIdx] + col * 4,
         });
       }
-      row++;
     });
     return arr;
   };
