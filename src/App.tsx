@@ -11,6 +11,7 @@ import ScrollLetterPage from "./pages/ScrollLetterPage.tsx";
 import CakePage from "./pages/CakePage.tsx";
 import VirtualHugsPage from "./pages/VirtualHugsPage.tsx";
 import DigitalGiftsPage from "./pages/DigitalGiftsPage.tsx";
+import CelebrationPage from "./pages/CelebrationPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -30,6 +31,7 @@ const App = () => (
           <Route path="/cake" element={<CakePage />} />
           <Route path="/virtual-hugs" element={<VirtualHugsPage />} />
           <Route path="/digital-gifts" element={<DigitalGiftsPage />} />
+          <Route path="/celebration" element={<CelebrationPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
