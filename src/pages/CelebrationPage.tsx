@@ -9,7 +9,6 @@ import GlitterTrail from "@/components/GlitterTrail";
 // Shiny radiant balloon palette: dark blue, silver, gold
 const balloonColors = [
   {
-    // dark blue - radiant
     highlight: "hsl(215 100% 88%)",
     mid: "hsl(220 90% 55%)",
     deep: "hsl(225 85% 25%)",
@@ -17,7 +16,6 @@ const balloonColors = [
     glow: "hsl(220 100% 60% / 0.55)",
   },
   {
-    // silver - mirror shine
     highlight: "hsl(0 0% 100%)",
     mid: "hsl(210 15% 88%)",
     deep: "hsl(215 12% 60%)",
@@ -25,7 +23,6 @@ const balloonColors = [
     glow: "hsl(0 0% 95% / 0.6)",
   },
   {
-    // gold - radiant
     highlight: "hsl(55 100% 92%)",
     mid: "hsl(48 100% 65%)",
     deep: "hsl(40 95% 42%)",
@@ -84,7 +81,6 @@ const Balloon = ({ info, index }: { info: BalloonInfo; index: number }) => {
   );
 };
 
-// Pretty bow component
 const Bow = ({ colorIndex, size = 28 }: { colorIndex: number; size?: number }) => {
   const c = balloonColors[colorIndex];
   return (
@@ -105,23 +101,9 @@ const Bow = ({ colorIndex, size = 28 }: { colorIndex: number; size?: number }) =
           <stop offset="100%" stopColor={c.deep} />
         </radialGradient>
       </defs>
-      {/* Left loop */}
-      <path
-        d="M20 14 C 8 4, 2 8, 4 14 C 2 20, 8 24, 20 14 Z"
-        fill={`url(#bowL-${colorIndex})`}
-        stroke={c.shadow}
-        strokeWidth="0.5"
-      />
-      {/* Right loop */}
-      <path
-        d="M20 14 C 32 4, 38 8, 36 14 C 38 20, 32 24, 20 14 Z"
-        fill={`url(#bowR-${colorIndex})`}
-        stroke={c.shadow}
-        strokeWidth="0.5"
-      />
-      {/* Center knot */}
+      <path d="M20 14 C 8 4, 2 8, 4 14 C 2 20, 8 24, 20 14 Z" fill={`url(#bowL-${colorIndex})`} stroke={c.shadow} strokeWidth="0.5" />
+      <path d="M20 14 C 32 4, 38 8, 36 14 C 38 20, 32 24, 20 14 Z" fill={`url(#bowR-${colorIndex})`} stroke={c.shadow} strokeWidth="0.5" />
       <rect x="17" y="10" width="6" height="8" rx="1.5" fill={`url(#bowK-${colorIndex})`} stroke={c.shadow} strokeWidth="0.4" />
-      {/* Tails */}
       <path d="M19 18 L 15 27 L 18 26 L 20 18 Z" fill={c.mid} stroke={c.shadow} strokeWidth="0.3" />
       <path d="M21 18 L 25 27 L 22 26 L 20 18 Z" fill={c.mid} stroke={c.shadow} strokeWidth="0.3" />
     </svg>
@@ -169,7 +151,6 @@ const Present = ({ info, index }: { info: PresentInfo; index: number }) => {
           boxShadow: "0 4px 8px rgba(0,0,0,0.5), inset 0 -2px 4px rgba(0,0,0,0.2)",
         }}
       >
-        {/* Vertical ribbon */}
         <div
           className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2"
           style={{
@@ -177,7 +158,6 @@ const Present = ({ info, index }: { info: PresentInfo; index: number }) => {
             background: `linear-gradient(90deg, ${c.ribbonDeep}, ${c.ribbon}, ${c.ribbonDeep})`,
           }}
         />
-        {/* Horizontal ribbon */}
         <div
           className="absolute left-0 right-0 top-1/2 -translate-y-1/2"
           style={{
@@ -185,7 +165,6 @@ const Present = ({ info, index }: { info: PresentInfo; index: number }) => {
             background: `linear-gradient(180deg, ${c.ribbonDeep}, ${c.ribbon}, ${c.ribbonDeep})`,
           }}
         />
-        {/* Bow on top */}
         <div className="absolute -top-2 left-1/2 -translate-x-1/2">
           <Bow colorIndex={info.colorIndex % 3} size={Math.max(14, info.size * 0.5)} />
         </div>
@@ -194,54 +173,71 @@ const Present = ({ info, index }: { info: PresentInfo; index: number }) => {
   );
 };
 
+// Simple cute person silhouette
+const Person = ({ skin, shirt, hair, x, scale = 1, flip = false }: { skin: string; shirt: string; hair: string; x: string; scale?: number; flip?: boolean }) => (
+  <div
+    className="absolute bottom-0"
+    style={{ left: x, transform: `translateX(-50%) scale(${scale}) ${flip ? "scaleX(-1)" : ""}`, transformOrigin: "bottom center" }}
+  >
+    <svg width="60" height="120" viewBox="0 0 60 120">
+      {/* Hair back */}
+      <ellipse cx="30" cy="22" rx="14" ry="14" fill={hair} />
+      {/* Head */}
+      <circle cx="30" cy="24" r="11" fill={skin} />
+      {/* Hair front */}
+      <path d="M19 20 Q 30 8, 41 20 Q 38 16, 30 16 Q 22 16, 19 20 Z" fill={hair} />
+      {/* Neck */}
+      <rect x="27" y="33" width="6" height="5" fill={skin} />
+      {/* Body / shirt */}
+      <path d="M14 40 Q 30 36, 46 40 L 44 78 L 16 78 Z" fill={shirt} />
+      {/* Arms */}
+      <rect x="10" y="40" width="6" height="32" rx="3" fill={shirt} />
+      <rect x="44" y="40" width="6" height="32" rx="3" fill={shirt} />
+      {/* Hands */}
+      <circle cx="13" cy="74" r="3.5" fill={skin} />
+      <circle cx="47" cy="74" r="3.5" fill={skin} />
+      {/* Legs / pants */}
+      <rect x="18" y="78" width="10" height="38" fill="hsl(225 35% 20%)" />
+      <rect x="32" y="78" width="10" height="38" fill="hsl(225 35% 20%)" />
+      {/* Eyes */}
+      <circle cx="26" cy="25" r="1.2" fill="#222" />
+      <circle cx="34" cy="25" r="1.2" fill="#222" />
+      {/* Smile */}
+      <path d="M26 29 Q 30 32, 34 29" stroke="#5a2230" strokeWidth="1.2" fill="none" strokeLinecap="round" />
+    </svg>
+  </div>
+);
+
 const CelebrationPage = () => {
   const navigate = useNavigate();
 
-  // Balloon pattern per side: 3-2-3-2-3-2-3-2 = 20 balloons per side, 40 total
-  // Artistic color pattern: never repeat same color adjacent (horiz or vert)
   const buildBalloons = (side: "left" | "right"): BalloonInfo[] => {
     const pattern = [3, 2, 3, 2, 3, 2, 3, 2];
-    // Pre-designed artistic color sequences per row to avoid same-color clusters
-    // 0=blue, 1=silver, 2=gold
     const colorRowsLeft = [
-      [2, 0, 1],    // gold, blue, silver
-      [0, 2],       // blue, gold
-      [1, 2, 0],    // silver, gold, blue
-      [2, 1],       // gold, silver
-      [0, 1, 2],    // blue, silver, gold
-      [1, 0],       // silver, blue
-      [2, 0, 1],    // gold, blue, silver
-      [0, 2],       // blue, gold
+      [2, 0, 1], [0, 2], [1, 2, 0], [2, 1],
+      [0, 1, 2], [1, 0], [2, 0, 1], [0, 2],
     ];
     const colorRowsRight = [
-      [1, 2, 0],
-      [2, 1],
-      [0, 1, 2],
-      [1, 0],
-      [2, 0, 1],
-      [0, 2],
-      [1, 2, 0],
-      [2, 1],
+      [1, 2, 0], [2, 1], [0, 1, 2], [1, 0],
+      [2, 0, 1], [0, 2], [1, 2, 0], [2, 1],
     ];
     const colorRows = side === "left" ? colorRowsLeft : colorRowsRight;
     const scales = [1.0, 0.85, 1.1, 0.9, 1.0, 0.8, 1.05, 0.9];
-    const stringLens = [55, 70, 50, 65, 60, 75, 55, 68];
+    // Strings ~1/3 of previous length
+    const stringLens = [18, 24, 16, 22, 20, 25, 18, 22];
 
     const arr: BalloonInfo[] = [];
     pattern.forEach((count, rowIdx) => {
-      const topPct = 4 + rowIdx * 11.5;
+      const topPct = 4 + rowIdx * 9;
       for (let col = 0; col < count; col++) {
-        // Stagger horizontally: row of 3 spreads more, row of 2 closer to edge
         const baseOffsets3 = [2, 9, 16];
         const baseOffsets2 = [5, 13];
         const sidePct = count === 3 ? baseOffsets3[col] : baseOffsets2[col];
         arr.push({
-          side,
-          topPct,
-          sidePct,
+          side, topPct, sidePct,
           colorIndex: colorRows[rowIdx][col],
           scale: scales[rowIdx],
-          stringLen: stringLens[rowIdx] + col * 4,
+          stringLen: stringLens[rowIdx] + col * 2,
         });
       }
     });
@@ -251,37 +247,39 @@ const CelebrationPage = () => {
   const leftBalloons = buildBalloons("left");
   const rightBalloons = buildBalloons("right");
 
-  // Varied gift sizes - mix of XL, L, M, S, XS
-  const giftSizes = [54, 44, 38, 32, 26, 22, 48, 36, 28, 24, 40, 30, 22, 50, 34, 26, 20, 42, 30, 24, 36, 28];
+  // Doubled gift sizes
+  const giftSizes = [108, 88, 76, 64, 52, 44, 96, 72, 56, 48, 80, 60, 44, 100, 68, 52, 40, 84, 60, 48, 72, 56];
 
-  // Distribute: ~8 on table around cake, rest on ground
+  // All presents on the table (no floating in air); spread across two rows on table top
   const presents: PresentInfo[] = giftSizes.map((size, i) => {
-    const onTable = i < 8;
-    if (onTable) {
-      // Around cake on the table top — avoid center where cake sits (center ~50%)
-      const tableSlots = [10, 22, 34, 66, 78, 90, 16, 84];
-      return {
-        size,
-        colorIndex: i,
-        location: "table",
-        posPct: tableSlots[i],
-        bottomPx: 70 + (i % 2) * 8,
-        rotate: (i % 2 === 0 ? -1 : 1) * (3 + (i % 4)),
-      };
+    const row = i % 2; // 0 = front row, 1 = back row
+    const idxInRow = Math.floor(i / 2);
+    const totalInRow = Math.ceil(giftSizes.length / 2);
+    // Spread across table width, avoid dead-center where cake sits (skip 42-58%)
+    const span = (idxInRow / Math.max(totalInRow - 1, 1)) * 96 + 2;
+    let posPct = span;
+    if (posPct > 38 && posPct < 62) {
+      posPct = posPct < 50 ? 36 - (50 - posPct) * 0.3 : 64 + (posPct - 50) * 0.3;
     }
-    // Ground: spread along bottom
-    const groundIdx = i - 8;
-    const groundCount = giftSizes.length - 8;
-    const posPct = (groundIdx / Math.max(groundCount - 1, 1)) * 96 + 2;
     return {
       size,
       colorIndex: i,
-      location: "ground",
+      location: "table",
+      // Sit ON the table; back row slightly higher to look layered
+      bottomPx: row === 0 ? 14 : 22,
       posPct,
-      bottomPx: 4 + (groundIdx % 3) * 6,
-      rotate: (groundIdx % 2 === 0 ? -1 : 1) * (2 + (groundIdx % 5)),
+      rotate: (i % 2 === 0 ? -1 : 1) * (2 + (i % 4)),
     };
   });
+
+  // 5 people around the table
+  const people = [
+    { skin: "hsl(28 50% 78%)", shirt: "hsl(220 70% 40%)", hair: "hsl(25 40% 18%)", x: "10%", scale: 0.9, flip: false },
+    { skin: "hsl(30 55% 72%)", shirt: "hsl(48 90% 55%)", hair: "hsl(15 35% 12%)", x: "26%", scale: 1.0, flip: false },
+    { skin: "hsl(28 50% 80%)", shirt: "hsl(330 55% 55%)", hair: "hsl(35 60% 50%)", x: "50%", scale: 0.85, flip: false },
+    { skin: "hsl(28 55% 75%)", shirt: "hsl(0 0% 92%)", hair: "hsl(20 30% 15%)", x: "74%", scale: 1.0, flip: true },
+    { skin: "hsl(28 50% 78%)", shirt: "hsl(280 50% 50%)", hair: "hsl(25 40% 22%)", x: "90%", scale: 0.9, flip: true },
+  ];
 
   return (
     <div
@@ -292,7 +290,6 @@ const CelebrationPage = () => {
       <GlitterTrail />
       <StarField />
 
-      {/* Hidden background music */}
       <iframe
         src="https://www.youtube.com/embed/BcqxLCWn-CE?autoplay=1&loop=1&playlist=BcqxLCWn-CE&controls=0"
         title="Background Music"
@@ -300,7 +297,6 @@ const CelebrationPage = () => {
         style={{ position: "absolute", width: 1, height: 1, opacity: 0, pointerEvents: "none", border: "none" }}
       />
 
-      {/* Back button */}
       <motion.button
         onClick={() => navigate("/")}
         className="fixed top-6 left-6 z-50 flex items-center gap-2 px-4 py-2 rounded-full backdrop-blur-md border border-border/50 font-serif text-sm text-gold-light"
@@ -312,7 +308,6 @@ const CelebrationPage = () => {
         Back
       </motion.button>
 
-      {/* Balloons */}
       {leftBalloons.map((b, i) => (
         <Balloon key={`l-${i}`} info={b} index={i} />
       ))}
@@ -320,108 +315,120 @@ const CelebrationPage = () => {
         <Balloon key={`r-${i}`} info={b} index={i} />
       ))}
 
-      {/* Banner at top */}
-      <motion.div
-        className="relative z-10 mt-10 mb-6 px-4 w-full flex justify-center"
-        initial={{ opacity: 0, y: -30 }}
+      {/* Title at top middle, above banner */}
+      <motion.h1
+        className="relative z-10 font-display text-2xl md:text-4xl text-center max-w-3xl px-6 mt-8 mb-4 text-primary animate-glow-pulse"
+        initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
       >
-        <img
-          src={banner}
-          alt="Happy Birthday"
-          className="max-w-xs md:max-w-md w-full drop-shadow-2xl"
-        />
-      </motion.div>
-
-      {/* Title */}
-      <motion.h1
-        className="relative z-10 font-display text-3xl md:text-5xl text-center max-w-2xl px-6 mb-8 text-primary animate-glow-pulse"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.4, duration: 1 }}
-      >
-        How I Actually Want To Celebrate Your Birthday Late
+        How I Actually Want To Celebrate Your Birthday
       </motion.h1>
 
-      {/* Cake on table - lower middle */}
+      {/* Banner under the title */}
+      <motion.div
+        className="relative z-10 mb-6 px-4 w-full flex justify-center"
+        initial={{ opacity: 0, y: -30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.2 }}
+      >
+        <img src={banner} alt="Happy Birthday" className="max-w-xs md:max-w-md w-full drop-shadow-2xl" />
+      </motion.div>
+
+      {/* Cake on table */}
       <div className="relative z-10 flex-1 flex items-end justify-center w-full pb-4">
-        <div className="relative" style={{ width: "min(620px, 94vw)" }}>
-          {/* Cake */}
+        <div className="relative" style={{ width: "min(720px, 96vw)" }}>
+          {/* Cake — pretty, matching banner theme (blue/gold/pink) */}
           <div className="relative flex justify-center" style={{ marginBottom: "-8px" }}>
             <motion.div
               className="relative"
-              animate={{ y: [0, -6, 0] }}
+              animate={{ y: [0, -5, 0] }}
               transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
             >
-              {/* Tier 3 (top) with bows */}
+              {/* Tier 3 (top) - gold */}
               <div
-                className="mx-auto w-20 h-12 rounded-md relative"
+                className="mx-auto w-24 h-14 rounded-md relative"
                 style={{
-                  background: "linear-gradient(180deg, hsl(330 60% 80%) 0%, hsl(330 50% 65%) 100%)",
-                  boxShadow: "0 4px 8px rgba(0,0,0,0.3)",
+                  background: "linear-gradient(180deg, hsl(48 100% 78%) 0%, hsl(45 95% 55%) 100%)",
+                  boxShadow: "0 0 14px hsl(48 100% 60% / 0.6), 0 4px 8px rgba(0,0,0,0.3)",
+                  border: "1px solid hsl(45 80% 45%)",
                 }}
               >
+                {/* Sparkle dots */}
+                {[20, 50, 80].map((p) => (
+                  <div key={p} className="absolute top-2 w-1 h-1 rounded-full bg-cream" style={{ left: `${p}%`, boxShadow: "0 0 4px hsl(48 100% 80%)" }} />
+                ))}
                 {/* Candle */}
-                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-1.5 h-6 bg-cream rounded-sm" />
+                <div className="absolute -top-7 left-1/2 -translate-x-1/2 w-1.5 h-7 rounded-sm" style={{ background: "linear-gradient(180deg, hsl(0 0% 98%), hsl(45 60% 80%))" }} />
                 <motion.div
-                  className="absolute -top-9 left-1/2 -translate-x-1/2 w-2 h-3 rounded-full"
+                  className="absolute -top-10 left-1/2 -translate-x-1/2 w-2.5 h-3.5 rounded-full"
                   style={{
-                    background: "radial-gradient(circle, hsl(45 100% 70%), hsl(20 90% 55%))",
-                    boxShadow: "0 0 12px hsl(45 100% 60%)",
+                    background: "radial-gradient(circle, hsl(45 100% 75%), hsl(20 90% 55%))",
+                    boxShadow: "0 0 16px hsl(45 100% 60%)",
                   }}
-                  animate={{ scale: [1, 1.15, 1], opacity: [0.9, 1, 0.9] }}
+                  animate={{ scale: [1, 1.18, 1], opacity: [0.9, 1, 0.9] }}
                   transition={{ duration: 0.6, repeat: Infinity }}
                 />
-                {/* Tier 3 bows - blue & silver on sides */}
-                <div className="absolute -top-1 left-1"><Bow colorIndex={0} size={18} /></div>
-                <div className="absolute -top-1 right-1"><Bow colorIndex={1} size={18} /></div>
+                <div className="absolute -top-1 left-1"><Bow colorIndex={0} size={20} /></div>
+                <div className="absolute -top-1 right-1"><Bow colorIndex={1} size={20} /></div>
               </div>
-              {/* Tier 2 (middle) with gold bow center */}
+              {/* Tier 2 - silver/cream with gold trim */}
               <div
-                className="mx-auto w-32 h-14 rounded-md -mt-1 relative"
+                className="mx-auto w-40 h-16 rounded-md -mt-1 relative overflow-hidden"
                 style={{
-                  background: "linear-gradient(180deg, hsl(45 80% 75%) 0%, hsl(45 70% 55%) 100%)",
-                  boxShadow: "0 4px 10px rgba(0,0,0,0.4)",
+                  background: "linear-gradient(180deg, hsl(0 0% 98%) 0%, hsl(210 15% 85%) 100%)",
+                  boxShadow: "0 0 16px hsl(0 0% 95% / 0.4), 0 4px 10px rgba(0,0,0,0.4)",
+                  border: "1px solid hsl(45 70% 55%)",
                 }}
               >
-                <div className="absolute top-0 left-0 right-0 h-2 bg-cream/80 rounded-t-md" />
-                <div className="absolute -top-2 left-3"><Bow colorIndex={2} size={20} /></div>
-                <div className="absolute -top-2 right-3"><Bow colorIndex={0} size={20} /></div>
-                <div className="absolute -top-2 left-1/2 -translate-x-1/2"><Bow colorIndex={1} size={20} /></div>
+                <div className="absolute top-0 left-0 right-0 h-2.5" style={{ background: "linear-gradient(90deg, hsl(48 100% 65%), hsl(45 95% 55%), hsl(48 100% 65%))" }} />
+                <div className="absolute bottom-0 left-0 right-0 h-1.5" style={{ background: "linear-gradient(90deg, hsl(48 100% 65%), hsl(45 95% 55%))" }} />
+                {/* Pearl row */}
+                {[10, 25, 40, 55, 70, 85].map((p) => (
+                  <div key={p} className="absolute top-4 w-2 h-2 rounded-full" style={{ left: `${p}%`, background: "radial-gradient(circle at 30% 30%, white, hsl(210 15% 75%))", boxShadow: "0 0 3px white" }} />
+                ))}
+                <div className="absolute -top-2 left-3"><Bow colorIndex={2} size={22} /></div>
+                <div className="absolute -top-2 right-3"><Bow colorIndex={0} size={22} /></div>
+                <div className="absolute -top-2 left-1/2 -translate-x-1/2"><Bow colorIndex={2} size={22} /></div>
               </div>
-              {/* Tier 1 (bottom) with bows */}
+              {/* Tier 1 (bottom) - deep blue with gold drips */}
               <div
-                className="mx-auto w-48 h-16 rounded-md -mt-1 relative"
+                className="mx-auto w-56 h-20 rounded-md -mt-1 relative overflow-hidden"
                 style={{
-                  background: "linear-gradient(180deg, hsl(220 60% 35%) 0%, hsl(220 65% 22%) 100%)",
-                  boxShadow: "0 6px 14px rgba(0,0,0,0.5)",
+                  background: "linear-gradient(180deg, hsl(225 70% 38%) 0%, hsl(225 75% 22%) 100%)",
+                  boxShadow: "0 0 18px hsl(220 100% 50% / 0.45), 0 6px 14px rgba(0,0,0,0.5)",
+                  border: "1px solid hsl(45 80% 50%)",
                 }}
               >
-                <div className="absolute top-0 left-0 right-0 h-2 bg-cream/80 rounded-t-md" />
-                {/* Drip details */}
-                {[15, 35, 55, 75].map((p) => (
+                <div className="absolute top-0 left-0 right-0 h-2.5" style={{ background: "linear-gradient(90deg, hsl(48 100% 65%), hsl(45 95% 55%), hsl(48 100% 65%))" }} />
+                {/* Gold drips */}
+                {[8, 22, 38, 52, 68, 84].map((p, idx) => (
                   <div
                     key={p}
-                    className="absolute top-2 w-2 h-3 bg-cream/80 rounded-b-full"
-                    style={{ left: `${p}%` }}
+                    className="absolute top-2 rounded-b-full"
+                    style={{
+                      left: `${p}%`,
+                      width: 6,
+                      height: 8 + (idx % 3) * 4,
+                      background: "linear-gradient(180deg, hsl(48 100% 70%), hsl(45 90% 45%))",
+                      boxShadow: "0 0 4px hsl(48 100% 60%)",
+                    }}
                   />
                 ))}
-                <div className="absolute -top-2 left-2"><Bow colorIndex={2} size={22} /></div>
-                <div className="absolute -top-2 right-2"><Bow colorIndex={2} size={22} /></div>
-                <div className="absolute -top-2 left-1/2 -translate-x-1/2"><Bow colorIndex={1} size={22} /></div>
+                {/* Stars on cake */}
+                {[15, 50, 85].map((p) => (
+                  <div key={p} className="absolute bottom-3 text-gold-light text-xs" style={{ left: `${p}%`, textShadow: "0 0 6px hsl(48 100% 60%)" }}>★</div>
+                ))}
+                <div className="absolute -top-2 left-2"><Bow colorIndex={2} size={24} /></div>
+                <div className="absolute -top-2 right-2"><Bow colorIndex={2} size={24} /></div>
+                <div className="absolute -top-2 left-1/2 -translate-x-1/2"><Bow colorIndex={1} size={24} /></div>
               </div>
             </motion.div>
           </div>
 
           {/* Table */}
           <div className="relative">
-            {/* Presents on the table top — sit ON the table around the cake */}
-            <div className="relative h-0">
-              {presents.filter((p) => p.location === "table").map((p, i) => (
-                <Present key={`t-${i}`} info={p} index={i} />
-              ))}
-            </div>
+            {/* Table top */}
             <div
               className="mx-auto h-3 rounded-full relative"
               style={{
@@ -430,6 +437,12 @@ const CelebrationPage = () => {
                 boxShadow: "0 6px 16px rgba(0,0,0,0.6)",
               }}
             />
+            {/* Presents sitting ON the table */}
+            <div className="relative" style={{ height: 0 }}>
+              {presents.map((p, i) => (
+                <Present key={`t-${i}`} info={p} index={i} />
+              ))}
+            </div>
             <div
               className="mx-auto h-8"
               style={{
@@ -437,18 +450,17 @@ const CelebrationPage = () => {
                 background: "linear-gradient(180deg, hsl(25 45% 25%) 0%, hsl(25 50% 15%) 100%)",
               }}
             />
-            {/* Table legs */}
             <div className="flex justify-between px-6">
-              <div className="w-3 h-12" style={{ background: "hsl(25 50% 18%)" }} />
-              <div className="w-3 h-12" style={{ background: "hsl(25 50% 18%)" }} />
+              <div className="w-3 h-16" style={{ background: "hsl(25 50% 18%)" }} />
+              <div className="w-3 h-16" style={{ background: "hsl(25 50% 18%)" }} />
             </div>
+          </div>
 
-            {/* Presents on the ground around the table base */}
-            <div className="relative h-20">
-              {presents.filter((p) => p.location === "ground").map((p, i) => (
-                <Present key={`g-${i}`} info={p} index={i} />
-              ))}
-            </div>
+          {/* People around the table */}
+          <div className="relative" style={{ height: 130, marginTop: -16 }}>
+            {people.map((p, i) => (
+              <Person key={`p-${i}`} {...p} />
+            ))}
           </div>
         </div>
       </div>
