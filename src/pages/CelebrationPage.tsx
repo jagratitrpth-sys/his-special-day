@@ -794,15 +794,27 @@ const CelebrationPage = () => {
                 {[20, 50, 80].map((p) => (
                   <div key={p} className="absolute top-2 w-1 h-1 rounded-full bg-cream" style={{ left: `${p}%`, boxShadow: "0 0 4px hsl(48 100% 80%)" }} />
                 ))}
-                <div className="absolute -top-7 left-1/2 -translate-x-1/2 w-1.5 h-7 rounded-sm" style={{ background: "linear-gradient(180deg, hsl(0 0% 98%), hsl(45 60% 80%))" }} />
+                {/* Gold candle (left) */}
+                <div className="absolute -top-7 left-[35%] -translate-x-1/2 w-1.5 h-7 rounded-sm" style={{ background: "linear-gradient(180deg, hsl(0 0% 98%), hsl(45 60% 80%))" }} />
                 <motion.div
-                  className="absolute -top-10 left-1/2 -translate-x-1/2 w-2.5 h-3.5 rounded-full"
+                  className="absolute -top-10 left-[35%] -translate-x-1/2 w-2.5 h-3.5 rounded-full"
                   style={{
                     background: "radial-gradient(circle, hsl(45 100% 75%), hsl(20 90% 55%))",
                     boxShadow: "0 0 16px hsl(45 100% 60%)",
                   }}
                   animate={{ scale: [1, 1.18, 1], opacity: [0.9, 1, 0.9] }}
                   transition={{ duration: 0.6, repeat: Infinity }}
+                />
+                {/* Blue candle (right) */}
+                <div className="absolute -top-7 left-[65%] -translate-x-1/2 w-1.5 h-7 rounded-sm" style={{ background: "linear-gradient(180deg, hsl(215 90% 75%), hsl(225 85% 35%))", boxShadow: "0 0 4px hsl(220 100% 55% / 0.6)" }} />
+                <motion.div
+                  className="absolute -top-10 left-[65%] -translate-x-1/2 w-2.5 h-3.5 rounded-full"
+                  style={{
+                    background: "radial-gradient(circle, hsl(200 100% 85%), hsl(220 100% 55%))",
+                    boxShadow: "0 0 16px hsl(220 100% 60%)",
+                  }}
+                  animate={{ scale: [1, 1.18, 1], opacity: [0.9, 1, 0.9] }}
+                  transition={{ duration: 0.7, repeat: Infinity, delay: 0.15 }}
                 />
                 <div className="absolute -top-1 left-1"><Bow colorIndex={0} size={20} /></div>
                 <div className="absolute -top-1 right-1"><Bow colorIndex={1} size={20} /></div>
