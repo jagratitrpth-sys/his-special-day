@@ -415,6 +415,9 @@ const CelebrationPage = () => {
   const navigate = useNavigate();
   const [openGift, setOpenGift] = useState<number | null>(null);
   const [confettiKey, setConfettiKey] = useState(0);
+  const [bigBurst, setBigBurst] = useState(0);
+  const [glassesStep, setGlassesStep] = useState(0);
+  const GLASSES_GIFT_INDEX = 0;
 
   const buildBalloons = (side: "left" | "right"): BalloonInfo[] => {
     const pattern = [3, 2, 3, 2, 3, 2, 3, 2];
