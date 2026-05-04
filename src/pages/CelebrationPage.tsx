@@ -42,7 +42,7 @@ type BalloonInfo = {
   stringLen: number;
 };
 
-const Balloon = ({ info, index }: { info: BalloonInfo; index: number }) => {
+const Balloon = ({ info, index, forcePop = false }: { info: BalloonInfo; index: number; forcePop?: boolean }) => {
   const c = balloonColors[info.colorIndex];
   const [popped, setPopped] = useState(false);
   const [sparks] = useState(() =>
@@ -53,6 +53,10 @@ const Balloon = ({ info, index }: { info: BalloonInfo; index: number }) => {
       delay: Math.random() * 0.05,
     }))
   );
+
+  useEffect(() => {
+    if (forcePop && !popped) setPopped(true);
+  }, [forcePop, popped]);
 
   return (
     <motion.div
