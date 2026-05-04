@@ -598,9 +598,10 @@ const CelebrationPage = () => {
     {
       type: "girl-gown",
       skin: "hsl(30 55% 78%)",
-      hair: "hsl(15 40% 14%)", // long dark hair
+      hair: "hsl(15 40% 14%)", // long dark curly hair
       outfit: { primary: "hsl(330 55% 45%)", secondary: "hsl(330 65% 60%)", accent: "hsl(48 100% 65%)" },
       x: "26%", scale: 1.0, flip: false,
+      curlyHair: true,
     },
     {
       type: "boy-tux",
