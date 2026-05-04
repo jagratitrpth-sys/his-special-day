@@ -44,41 +44,101 @@ type BalloonInfo = {
 
 const Balloon = ({ info, index }: { info: BalloonInfo; index: number }) => {
   const c = balloonColors[info.colorIndex];
+  const [popped, setPopped] = useState(false);
+  const [sparks] = useState(() =>
+    Array.from({ length: 14 }, (_, i) => ({
+      id: i,
+      angle: (Math.PI * 2 * i) / 14 + Math.random() * 0.4,
+      dist: 30 + Math.random() * 50,
+      delay: Math.random() * 0.05,
+    }))
+  );
+
   return (
     <motion.div
-      className="absolute pointer-events-none"
-      style={{ [info.side]: `${info.sidePct}%`, top: `${info.topPct}%` } as any}
-      animate={{ y: [0, -10, 0], rotate: [-2, 2, -2] }}
+      className="absolute"
+      style={{ [info.side]: `${info.sidePct}%`, top: `${info.topPct}%`, pointerEvents: popped ? "none" : "auto" } as any}
+      animate={popped ? {} : { y: [0, -10, 0], rotate: [-2, 2, -2] }}
       transition={{ duration: 4 + (index % 5) * 0.3, repeat: Infinity, ease: "easeInOut", delay: (index % 7) * 0.2 }}
     >
-      <div
-        className="rounded-full relative"
-        style={{
-          width: 36 * info.scale,
-          height: 44 * info.scale,
-          background: `radial-gradient(circle at 32% 28%, ${c.highlight} 0%, ${c.mid} 35%, ${c.deep} 75%, ${c.shadow} 100%)`,
-          boxShadow: `0 0 14px ${c.glow}, 0 4px 10px rgba(0,0,0,0.4), inset -3px -4px 7px ${c.shadow}`,
-        }}
-      >
-        <div
-          className="absolute rounded-full"
-          style={{
-            top: "12%",
-            left: "20%",
-            width: "30%",
-            height: "20%",
-            background: `radial-gradient(ellipse, ${c.highlight} 0%, transparent 70%)`,
-            filter: "blur(1px)",
-          }}
-        />
-        <div
-          className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5"
-          style={{ background: c.deep, clipPath: "polygon(0 0, 100% 0, 50% 100%)" }}
-        />
-      </div>
-      <svg className="block mx-auto" width="2" height={info.stringLen}>
-        <line x1="1" y1="0" x2="1" y2={info.stringLen} stroke="hsl(0 0% 75% / 0.5)" strokeWidth="1" />
-      </svg>
+      <AnimatePresence>
+        {!popped && (
+          <motion.button
+            type="button"
+            onClick={() => setPopped(true)}
+            className="rounded-full relative cursor-pointer focus:outline-none border-0 p-0"
+            exit={{ scale: [1, 1.4, 0], opacity: [1, 1, 0] }}
+            transition={{ duration: 0.3 }}
+            whileHover={{ scale: 1.08 }}
+            style={{
+              width: 36 * info.scale,
+              height: 44 * info.scale,
+              background: `radial-gradient(circle at 32% 28%, ${c.highlight} 0%, ${c.mid} 35%, ${c.deep} 75%, ${c.shadow} 100%)`,
+              boxShadow: `0 0 14px ${c.glow}, 0 4px 10px rgba(0,0,0,0.4), inset -3px -4px 7px ${c.shadow}`,
+            }}
+          >
+            <div
+              className="absolute rounded-full pointer-events-none"
+              style={{
+                top: "12%",
+                left: "20%",
+                width: "30%",
+                height: "20%",
+                background: `radial-gradient(ellipse, ${c.highlight} 0%, transparent 70%)`,
+                filter: "blur(1px)",
+              }}
+            />
+            <div
+              className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 pointer-events-none"
+              style={{ background: c.deep, clipPath: "polygon(0 0, 100% 0, 50% 100%)" }}
+            />
+          </motion.button>
+        )}
+      </AnimatePresence>
+      {!popped && (
+        <svg className="block mx-auto pointer-events-none" width="2" height={info.stringLen}>
+          <line x1="1" y1="0" x2="1" y2={info.stringLen} stroke="hsl(0 0% 75% / 0.5)" strokeWidth="1" />
+        </svg>
+      )}
+      {popped && (
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 pointer-events-none" style={{ width: 0, height: 0 }}>
+          {sparks.map((s) => (
+            <motion.div
+              key={s.id}
+              className="absolute rounded-full"
+              style={{
+                width: 4,
+                height: 4,
+                background: c.highlight,
+                boxShadow: `0 0 8px ${c.mid}, 0 0 14px ${c.glow}`,
+                left: 0,
+                top: 0,
+              }}
+              initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
+              animate={{
+                x: Math.cos(s.angle) * s.dist,
+                y: Math.sin(s.angle) * s.dist,
+                opacity: 0,
+                scale: 0.2,
+              }}
+              transition={{ duration: 0.7, delay: s.delay, ease: "easeOut" }}
+            />
+          ))}
+          <motion.div
+            className="absolute rounded-full"
+            style={{
+              left: -20,
+              top: -20,
+              width: 40,
+              height: 40,
+              background: `radial-gradient(circle, ${c.highlight}, transparent 70%)`,
+            }}
+            initial={{ scale: 0.3, opacity: 0.9 }}
+            animate={{ scale: 2, opacity: 0 }}
+            transition={{ duration: 0.5 }}
+          />
+        </div>
+      )}
     </motion.div>
   );
 };
