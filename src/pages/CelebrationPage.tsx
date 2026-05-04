@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, X } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import nightBg from "@/assets/night-bg.jpg";
 import banner from "@/assets/happy-birthday-banner.png";
 import StarField from "@/components/StarField";
@@ -42,7 +42,7 @@ type BalloonInfo = {
   stringLen: number;
 };
 
-const Balloon = ({ info, index }: { info: BalloonInfo; index: number }) => {
+const Balloon = ({ info, index, forcePop = false }: { info: BalloonInfo; index: number; forcePop?: boolean }) => {
   const c = balloonColors[info.colorIndex];
   const [popped, setPopped] = useState(false);
   const [sparks] = useState(() =>
@@ -54,9 +54,13 @@ const Balloon = ({ info, index }: { info: BalloonInfo; index: number }) => {
     }))
   );
 
+  useEffect(() => {
+    if (forcePop && !popped) setPopped(true);
+  }, [forcePop, popped]);
+
   return (
     <motion.div
-      className="absolute"
+      className="absolute z-30"
       style={{ [info.side]: `${info.sidePct}%`, top: `${info.topPct}%`, pointerEvents: popped ? "none" : "auto" } as any}
       animate={popped ? {} : { y: [0, -10, 0], rotate: [-2, 2, -2] }}
       transition={{ duration: 4 + (index % 5) * 0.3, repeat: Infinity, ease: "easeInOut", delay: (index % 7) * 0.2 }}
@@ -291,9 +295,11 @@ type PersonProps = {
   x: string;
   scale?: number;
   flip?: boolean;
+  curlyHair?: boolean;
+  showMessage?: boolean;
 };
 
-const Person = ({ skin, hair, outfit, type, x, scale = 1, flip = false }: PersonProps) => {
+const Person = ({ skin, hair, outfit, type, x, scale = 1, flip = false, curlyHair = false, showMessage = false }: PersonProps) => {
   const isGirl = type.startsWith("girl");
   return (
     <motion.div
@@ -302,13 +308,65 @@ const Person = ({ skin, hair, outfit, type, x, scale = 1, flip = false }: Person
       animate={{ y: [0, -2, 0] }}
       transition={{ duration: 3 + Math.random() * 1.5, repeat: Infinity, ease: "easeInOut" }}
     >
+      {/* "Happy Birthday!!!!!" speech bubble */}
+      <AnimatePresence>
+        {showMessage && (
+          <motion.div
+            className="absolute left-1/2 -translate-x-1/2 whitespace-nowrap"
+            style={{
+              top: -42,
+              transform: `translateX(-50%) ${flip ? "scaleX(-1)" : ""}`,
+            }}
+            initial={{ opacity: 0, y: 10, scale: 0.6 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.6 }}
+            transition={{ type: "spring", damping: 14 }}
+          >
+            <div
+              className="px-3 py-1 rounded-full font-display text-xs text-primary"
+              style={{
+                background: "linear-gradient(90deg, hsl(225 60% 18%), hsl(225 70% 12%))",
+                border: "1px solid hsl(48 95% 60%)",
+                boxShadow: "0 0 12px hsl(48 100% 55% / 0.6)",
+                color: "hsl(48 100% 75%)",
+              }}
+            >
+              Happy Birthday!!!!!
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
       <svg width="68" height="140" viewBox="0 0 68 140">
         {/* Long hair back (girls) */}
-        {isGirl && (
+        {isGirl && !curlyHair && (
           <path
             d="M18 22 Q 14 50, 16 80 Q 20 90, 26 88 L 26 40 Z M 50 22 Q 54 50, 52 80 Q 48 90, 42 88 L 42 40 Z M 18 22 Q 34 8, 50 22 L 50 36 L 18 36 Z"
             fill={hair}
           />
+        )}
+        {/* Curly long hair back */}
+        {isGirl && curlyHair && (
+          <g fill={hair}>
+            <path d="M18 22 Q 34 6, 50 22 L 50 36 L 18 36 Z" />
+            {/* Left curls */}
+            <circle cx="14" cy="36" r="7" />
+            <circle cx="11" cy="48" r="7" />
+            <circle cx="14" cy="60" r="7" />
+            <circle cx="11" cy="72" r="7" />
+            <circle cx="15" cy="84" r="7" />
+            <circle cx="20" cy="92" r="6" />
+            {/* Right curls */}
+            <circle cx="54" cy="36" r="7" />
+            <circle cx="57" cy="48" r="7" />
+            <circle cx="54" cy="60" r="7" />
+            <circle cx="57" cy="72" r="7" />
+            <circle cx="53" cy="84" r="7" />
+            <circle cx="48" cy="92" r="6" />
+            {/* Volume on top */}
+            <circle cx="22" cy="18" r="6" />
+            <circle cx="34" cy="14" r="7" />
+            <circle cx="46" cy="18" r="6" />
+          </g>
         )}
         {/* Hair cap back */}
         {!isGirl && <ellipse cx="34" cy="22" rx="13" ry="13" fill={hair} />}
@@ -316,10 +374,20 @@ const Person = ({ skin, hair, outfit, type, x, scale = 1, flip = false }: Person
         <circle cx="34" cy="24" r="11" fill={skin} />
         {/* Hair front */}
         {isGirl ? (
-          <path d="M22 22 Q 34 8, 46 22 Q 42 18, 34 18 Q 26 18, 22 22 Z M 22 22 Q 24 28, 28 30 L 26 22 Z" fill={hair} />
+          curlyHair ? (
+            <g fill={hair}>
+              <circle cx="24" cy="20" r="5" />
+              <circle cx="30" cy="16" r="5" />
+              <circle cx="38" cy="16" r="5" />
+              <circle cx="44" cy="20" r="5" />
+            </g>
+          ) : (
+            <path d="M22 22 Q 34 8, 46 22 Q 42 18, 34 18 Q 26 18, 22 22 Z M 22 22 Q 24 28, 28 30 L 26 22 Z" fill={hair} />
+          )
         ) : (
           <path d="M23 20 Q 34 8, 45 20 Q 42 16, 34 16 Q 26 16, 23 20 Z" fill={hair} />
         )}
+
         {/* Neck */}
         <rect x="31" y="33" width="6" height="5" fill={skin} />
 
@@ -417,7 +485,36 @@ const CelebrationPage = () => {
   const [confettiKey, setConfettiKey] = useState(0);
   const [bigBurst, setBigBurst] = useState(0);
   const [glassesStep, setGlassesStep] = useState(0);
+  const [autoPopLeft, setAutoPopLeft] = useState<Set<number>>(new Set());
+  const [autoPopRight, setAutoPopRight] = useState<Set<number>>(new Set());
+  const [showGreeting, setShowGreeting] = useState(false);
   const GLASSES_GIFT_INDEX = 0;
+
+  const handleEnter = () => {
+    // Pop 6 random balloons (3 left, 3 right) sequentially
+    const totalLeft = 20;
+    const totalRight = 20;
+    const pickRandom = (n: number, max: number) => {
+      const set = new Set<number>();
+      while (set.size < n) set.add(Math.floor(Math.random() * max));
+      return Array.from(set);
+    };
+    const leftIdxs = pickRandom(3, totalLeft);
+    const rightIdxs = pickRandom(3, totalRight);
+    leftIdxs.forEach((idx, i) => {
+      window.setTimeout(() => {
+        setAutoPopLeft((s) => new Set(s).add(idx));
+      }, 200 + i * 350);
+    });
+    rightIdxs.forEach((idx, i) => {
+      window.setTimeout(() => {
+        setAutoPopRight((s) => new Set(s).add(idx));
+      }, 350 + i * 350);
+    });
+    // Show greeting message above people
+    window.setTimeout(() => setShowGreeting(true), 400);
+    setBigBurst((b) => b + 1);
+  };
 
   const buildBalloons = (side: "left" | "right"): BalloonInfo[] => {
     const pattern = [3, 2, 3, 2, 3, 2, 3, 2];
@@ -501,9 +598,10 @@ const CelebrationPage = () => {
     {
       type: "girl-gown",
       skin: "hsl(30 55% 78%)",
-      hair: "hsl(15 40% 14%)", // long dark hair
+      hair: "hsl(15 40% 14%)", // long dark curly hair
       outfit: { primary: "hsl(330 55% 45%)", secondary: "hsl(330 65% 60%)", accent: "hsl(48 100% 65%)" },
       x: "26%", scale: 1.0, flip: false,
+      curlyHair: true,
     },
     {
       type: "boy-tux",
@@ -644,10 +742,10 @@ const CelebrationPage = () => {
       </motion.button>
 
       {leftBalloons.map((b, i) => (
-        <Balloon key={`l-${i}`} info={b} index={i} />
+        <Balloon key={`l-${i}`} info={b} index={i} forcePop={autoPopLeft.has(i)} />
       ))}
       {rightBalloons.map((b, i) => (
-        <Balloon key={`r-${i}`} info={b} index={i} />
+        <Balloon key={`r-${i}`} info={b} index={i} forcePop={autoPopRight.has(i)} />
       ))}
 
       <motion.h1
@@ -661,13 +759,32 @@ const CelebrationPage = () => {
 
       <motion.div
         className="relative z-10 px-4 w-full flex justify-center"
-        style={{ marginBottom: "calc(1.5rem + 1.5cm)" }}
         initial={{ opacity: 0, y: -30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.2 }}
       >
         <img src={banner} alt="Happy Birthday" className="max-w-xs md:max-w-md w-full drop-shadow-2xl" />
       </motion.div>
+
+      <motion.button
+        type="button"
+        onClick={handleEnter}
+        className="relative z-20 mt-4 px-7 py-3 rounded-full font-display text-base tracking-wide"
+        style={{
+          marginBottom: "calc(1rem + 1.5cm)",
+          background: "linear-gradient(90deg, hsl(48 100% 60%), hsl(40 95% 45%))",
+          color: "hsl(225 70% 12%)",
+          boxShadow: "0 0 22px hsl(48 100% 55% / 0.6), 0 0 40px hsl(220 100% 55% / 0.35)",
+          border: "1px solid hsl(48 95% 70%)",
+        }}
+        initial={{ opacity: 0, scale: 0.85 }}
+        animate={{ opacity: 1, scale: 1, y: [0, -3, 0] }}
+        transition={{ opacity: { delay: 0.6, duration: 0.6 }, y: { duration: 2.4, repeat: Infinity, ease: "easeInOut" } }}
+        whileHover={{ scale: 1.06 }}
+        whileTap={{ scale: 0.95 }}
+      >
+        ✨ Click to Enter ✨
+      </motion.button>
 
       <div className="relative z-10 flex-1 flex items-end justify-center w-full pb-4">
         <div className="relative" style={{ width: "min(720px, 96vw)" }}>
@@ -696,15 +813,27 @@ const CelebrationPage = () => {
                 {[20, 50, 80].map((p) => (
                   <div key={p} className="absolute top-2 w-1 h-1 rounded-full bg-cream" style={{ left: `${p}%`, boxShadow: "0 0 4px hsl(48 100% 80%)" }} />
                 ))}
-                <div className="absolute -top-7 left-1/2 -translate-x-1/2 w-1.5 h-7 rounded-sm" style={{ background: "linear-gradient(180deg, hsl(0 0% 98%), hsl(45 60% 80%))" }} />
+                {/* Gold candle (left) */}
+                <div className="absolute -top-7 left-[35%] -translate-x-1/2 w-1.5 h-7 rounded-sm" style={{ background: "linear-gradient(180deg, hsl(0 0% 98%), hsl(45 60% 80%))" }} />
                 <motion.div
-                  className="absolute -top-10 left-1/2 -translate-x-1/2 w-2.5 h-3.5 rounded-full"
+                  className="absolute -top-10 left-[35%] -translate-x-1/2 w-2.5 h-3.5 rounded-full"
                   style={{
                     background: "radial-gradient(circle, hsl(45 100% 75%), hsl(20 90% 55%))",
                     boxShadow: "0 0 16px hsl(45 100% 60%)",
                   }}
                   animate={{ scale: [1, 1.18, 1], opacity: [0.9, 1, 0.9] }}
                   transition={{ duration: 0.6, repeat: Infinity }}
+                />
+                {/* Blue candle (right) */}
+                <div className="absolute -top-7 left-[65%] -translate-x-1/2 w-1.5 h-7 rounded-sm" style={{ background: "linear-gradient(180deg, hsl(215 90% 75%), hsl(225 85% 35%))", boxShadow: "0 0 4px hsl(220 100% 55% / 0.6)" }} />
+                <motion.div
+                  className="absolute -top-10 left-[65%] -translate-x-1/2 w-2.5 h-3.5 rounded-full"
+                  style={{
+                    background: "radial-gradient(circle, hsl(200 100% 85%), hsl(220 100% 55%))",
+                    boxShadow: "0 0 16px hsl(220 100% 60%)",
+                  }}
+                  animate={{ scale: [1, 1.18, 1], opacity: [0.9, 1, 0.9] }}
+                  transition={{ duration: 0.7, repeat: Infinity, delay: 0.15 }}
                 />
                 <div className="absolute -top-1 left-1"><Bow colorIndex={0} size={20} /></div>
                 <div className="absolute -top-1 right-1"><Bow colorIndex={1} size={20} /></div>
@@ -822,7 +951,7 @@ const CelebrationPage = () => {
               />
             ))}
             {people.map((p, i) => (
-              <Person key={`p-${i}`} {...p} />
+              <Person key={`p-${i}`} {...p} showMessage={showGreeting} />
             ))}
           </div>
         </div>
