@@ -932,7 +932,7 @@ const CelebrationPage = () => {
               />
             ))}
             {people.map((p, i) => (
-              <Person key={`p-${i}`} {...p} />
+              <Person key={`p-${i}`} {...p} showMessage={showGreeting} />
             ))}
           </div>
         </div>
