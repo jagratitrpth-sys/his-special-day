@@ -485,7 +485,36 @@ const CelebrationPage = () => {
   const [confettiKey, setConfettiKey] = useState(0);
   const [bigBurst, setBigBurst] = useState(0);
   const [glassesStep, setGlassesStep] = useState(0);
+  const [autoPopLeft, setAutoPopLeft] = useState<Set<number>>(new Set());
+  const [autoPopRight, setAutoPopRight] = useState<Set<number>>(new Set());
+  const [showGreeting, setShowGreeting] = useState(false);
   const GLASSES_GIFT_INDEX = 0;
+
+  const handleEnter = () => {
+    // Pop 6 random balloons (3 left, 3 right) sequentially
+    const totalLeft = 20;
+    const totalRight = 20;
+    const pickRandom = (n: number, max: number) => {
+      const set = new Set<number>();
+      while (set.size < n) set.add(Math.floor(Math.random() * max));
+      return Array.from(set);
+    };
+    const leftIdxs = pickRandom(3, totalLeft);
+    const rightIdxs = pickRandom(3, totalRight);
+    leftIdxs.forEach((idx, i) => {
+      window.setTimeout(() => {
+        setAutoPopLeft((s) => new Set(s).add(idx));
+      }, 200 + i * 350);
+    });
+    rightIdxs.forEach((idx, i) => {
+      window.setTimeout(() => {
+        setAutoPopRight((s) => new Set(s).add(idx));
+      }, 350 + i * 350);
+    });
+    // Show greeting message above people
+    window.setTimeout(() => setShowGreeting(true), 400);
+    setBigBurst((b) => b + 1);
+  };
 
   const buildBalloons = (side: "left" | "right"): BalloonInfo[] => {
     const pattern = [3, 2, 3, 2, 3, 2, 3, 2];
