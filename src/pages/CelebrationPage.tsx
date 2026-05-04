@@ -56,7 +56,7 @@ const Balloon = ({ info, index }: { info: BalloonInfo; index: number }) => {
 
   return (
     <motion.div
-      className="absolute"
+      className="absolute z-30"
       style={{ [info.side]: `${info.sidePct}%`, top: `${info.topPct}%`, pointerEvents: popped ? "none" : "auto" } as any}
       animate={popped ? {} : { y: [0, -10, 0], rotate: [-2, 2, -2] }}
       transition={{ duration: 4 + (index % 5) * 0.3, repeat: Infinity, ease: "easeInOut", delay: (index % 7) * 0.2 }}
