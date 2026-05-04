@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, X } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import nightBg from "@/assets/night-bg.jpg";
 import banner from "@/assets/happy-birthday-banner.png";
 import StarField from "@/components/StarField";
