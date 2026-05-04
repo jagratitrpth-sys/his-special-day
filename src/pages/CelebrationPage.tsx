@@ -44,41 +44,101 @@ type BalloonInfo = {
 
 const Balloon = ({ info, index }: { info: BalloonInfo; index: number }) => {
   const c = balloonColors[info.colorIndex];
+  const [popped, setPopped] = useState(false);
+  const [sparks] = useState(() =>
+    Array.from({ length: 14 }, (_, i) => ({
+      id: i,
+      angle: (Math.PI * 2 * i) / 14 + Math.random() * 0.4,
+      dist: 30 + Math.random() * 50,
+      delay: Math.random() * 0.05,
+    }))
+  );
+
   return (
     <motion.div
-      className="absolute pointer-events-none"
-      style={{ [info.side]: `${info.sidePct}%`, top: `${info.topPct}%` } as any}
-      animate={{ y: [0, -10, 0], rotate: [-2, 2, -2] }}
+      className="absolute"
+      style={{ [info.side]: `${info.sidePct}%`, top: `${info.topPct}%`, pointerEvents: popped ? "none" : "auto" } as any}
+      animate={popped ? {} : { y: [0, -10, 0], rotate: [-2, 2, -2] }}
       transition={{ duration: 4 + (index % 5) * 0.3, repeat: Infinity, ease: "easeInOut", delay: (index % 7) * 0.2 }}
     >
-      <div
-        className="rounded-full relative"
-        style={{
-          width: 36 * info.scale,
-          height: 44 * info.scale,
-          background: `radial-gradient(circle at 32% 28%, ${c.highlight} 0%, ${c.mid} 35%, ${c.deep} 75%, ${c.shadow} 100%)`,
-          boxShadow: `0 0 14px ${c.glow}, 0 4px 10px rgba(0,0,0,0.4), inset -3px -4px 7px ${c.shadow}`,
-        }}
-      >
-        <div
-          className="absolute rounded-full"
-          style={{
-            top: "12%",
-            left: "20%",
-            width: "30%",
-            height: "20%",
-            background: `radial-gradient(ellipse, ${c.highlight} 0%, transparent 70%)`,
-            filter: "blur(1px)",
-          }}
-        />
-        <div
-          className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5"
-          style={{ background: c.deep, clipPath: "polygon(0 0, 100% 0, 50% 100%)" }}
-        />
-      </div>
-      <svg className="block mx-auto" width="2" height={info.stringLen}>
-        <line x1="1" y1="0" x2="1" y2={info.stringLen} stroke="hsl(0 0% 75% / 0.5)" strokeWidth="1" />
-      </svg>
+      <AnimatePresence>
+        {!popped && (
+          <motion.button
+            type="button"
+            onClick={() => setPopped(true)}
+            className="rounded-full relative cursor-pointer focus:outline-none border-0 p-0"
+            exit={{ scale: [1, 1.4, 0], opacity: [1, 1, 0] }}
+            transition={{ duration: 0.3 }}
+            whileHover={{ scale: 1.08 }}
+            style={{
+              width: 36 * info.scale,
+              height: 44 * info.scale,
+              background: `radial-gradient(circle at 32% 28%, ${c.highlight} 0%, ${c.mid} 35%, ${c.deep} 75%, ${c.shadow} 100%)`,
+              boxShadow: `0 0 14px ${c.glow}, 0 4px 10px rgba(0,0,0,0.4), inset -3px -4px 7px ${c.shadow}`,
+            }}
+          >
+            <div
+              className="absolute rounded-full pointer-events-none"
+              style={{
+                top: "12%",
+                left: "20%",
+                width: "30%",
+                height: "20%",
+                background: `radial-gradient(ellipse, ${c.highlight} 0%, transparent 70%)`,
+                filter: "blur(1px)",
+              }}
+            />
+            <div
+              className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 pointer-events-none"
+              style={{ background: c.deep, clipPath: "polygon(0 0, 100% 0, 50% 100%)" }}
+            />
+          </motion.button>
+        )}
+      </AnimatePresence>
+      {!popped && (
+        <svg className="block mx-auto pointer-events-none" width="2" height={info.stringLen}>
+          <line x1="1" y1="0" x2="1" y2={info.stringLen} stroke="hsl(0 0% 75% / 0.5)" strokeWidth="1" />
+        </svg>
+      )}
+      {popped && (
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 pointer-events-none" style={{ width: 0, height: 0 }}>
+          {sparks.map((s) => (
+            <motion.div
+              key={s.id}
+              className="absolute rounded-full"
+              style={{
+                width: 4,
+                height: 4,
+                background: c.highlight,
+                boxShadow: `0 0 8px ${c.mid}, 0 0 14px ${c.glow}`,
+                left: 0,
+                top: 0,
+              }}
+              initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
+              animate={{
+                x: Math.cos(s.angle) * s.dist,
+                y: Math.sin(s.angle) * s.dist,
+                opacity: 0,
+                scale: 0.2,
+              }}
+              transition={{ duration: 0.7, delay: s.delay, ease: "easeOut" }}
+            />
+          ))}
+          <motion.div
+            className="absolute rounded-full"
+            style={{
+              left: -20,
+              top: -20,
+              width: 40,
+              height: 40,
+              background: `radial-gradient(circle, ${c.highlight}, transparent 70%)`,
+            }}
+            initial={{ scale: 0.3, opacity: 0.9 }}
+            animate={{ scale: 2, opacity: 0 }}
+            transition={{ duration: 0.5 }}
+          />
+        </div>
+      )}
     </motion.div>
   );
 };
@@ -122,16 +182,16 @@ type PresentInfo = {
 };
 
 const presentMessages = [
-  "🎂 Wish #1: A whole day where the world pauses just for you.",
-  "💛 Wish #2: Every morning you wake up smiling — like you do beside me.",
-  "🌙 Wish #3: All your dreams, even the silly tiny ones.",
-  "✨ Wish #4: A tight hug from me whenever you need one.",
-  "🎁 Wish #5: That you always know how loved you are.",
-  "🌹 Wish #6: A hand to hold through every storm.",
-  "🍰 Wish #7: Cake. Lots of cake. Every birthday. Forever.",
-  "💌 Wish #8: A thousand little love notes hidden in your day.",
-  "🌟 Wish #9: Stars that always know your name.",
-  "🎶 Wish #10: A song that plays only when I'm thinking of you.",
+  "💞 Wish #1: I will choose you on days we don't understand each other.",
+  "🤝 Wish #2: I will hold onto you with my maximum caliper.",
+  "☀️ Wish #3: I will brighten up those days which have always been dull for you.",
+  "✨ Wish #4: I will not let you dim your shine ever due to me.",
+  "💍 Wish #5: A happy forever with a person you are destined to be with.",
+  "❤️‍🩹 Wish #6: I won't ever break your heart in a way that it cannot be fixed.",
+  "🫶 Wish #7: I will always have a soft spot for you when I am yours.",
+  "😊 Wish #8: I will try to make you smile on days when you are sad (even despite knowing the reason).",
+  "🍫 Wish #9: Filling your life with lots of sweets, chocolates, cookies and what not.",
+  "👑 Wish #10: Obviously extra special treatment because you are most special for me.",
   "💐 Wish #11: Flowers that never wilt — like my love for you.",
   "🪐 Wish #12: A universe that keeps spinning around you.",
   "☕ Wish #13: Slow mornings together, no rush, no end.",
@@ -355,6 +415,9 @@ const CelebrationPage = () => {
   const navigate = useNavigate();
   const [openGift, setOpenGift] = useState<number | null>(null);
   const [confettiKey, setConfettiKey] = useState(0);
+  const [bigBurst, setBigBurst] = useState(0);
+  const [glassesStep, setGlassesStep] = useState(0);
+  const GLASSES_GIFT_INDEX = 0;
 
   const buildBalloons = (side: "left" | "right"): BalloonInfo[] => {
     const pattern = [3, 2, 3, 2, 3, 2, 3, 2];
@@ -465,9 +528,92 @@ const CelebrationPage = () => {
     },
   ];
 
+  const glassesDesigns = [
+    {
+      name: "Round Wire Frames",
+      msg: "Through these you'd see the world the way I see you — soft, glowing, and impossibly lovely.",
+      render: () => (
+        <svg viewBox="0 0 200 80" className="w-48 h-20 mx-auto">
+          <circle cx="60" cy="40" r="26" fill="none" stroke="hsl(48 95% 60%)" strokeWidth="3" />
+          <circle cx="140" cy="40" r="26" fill="none" stroke="hsl(48 95% 60%)" strokeWidth="3" />
+          <line x1="86" y1="40" x2="114" y2="40" stroke="hsl(48 95% 60%)" strokeWidth="3" />
+          <line x1="34" y1="38" x2="14" y2="30" stroke="hsl(48 95% 60%)" strokeWidth="3" />
+          <line x1="166" y1="38" x2="186" y2="30" stroke="hsl(48 95% 60%)" strokeWidth="3" />
+          <circle cx="60" cy="40" r="22" fill="hsl(220 70% 55% / 0.25)" />
+          <circle cx="140" cy="40" r="22" fill="hsl(220 70% 55% / 0.25)" />
+        </svg>
+      ),
+    },
+    {
+      name: "Cat-Eye",
+      msg: "Sharp, beautiful, and a little dangerous — exactly like the way you tilt your head when you smile.",
+      render: () => (
+        <svg viewBox="0 0 200 80" className="w-48 h-20 mx-auto">
+          <path d="M30 35 Q 50 18, 90 35 L 90 50 Q 60 58, 30 50 Z" fill="hsl(330 60% 45%)" stroke="hsl(330 70% 30%)" strokeWidth="2" />
+          <path d="M110 35 Q 150 18, 170 35 L 170 50 Q 140 58, 110 50 Z" fill="hsl(330 60% 45%)" stroke="hsl(330 70% 30%)" strokeWidth="2" />
+          <line x1="90" y1="42" x2="110" y2="42" stroke="hsl(330 70% 30%)" strokeWidth="2.5" />
+        </svg>
+      ),
+    },
+    {
+      name: "Aviators",
+      msg: "Cool, classic, timeless — the kind of love that doesn't go out of style.",
+      render: () => (
+        <svg viewBox="0 0 200 80" className="w-48 h-20 mx-auto">
+          <path d="M30 30 L 90 30 L 85 60 Q 60 70, 35 60 Z" fill="hsl(210 30% 25% / 0.7)" stroke="hsl(210 15% 75%)" strokeWidth="2.5" />
+          <path d="M110 30 L 170 30 L 165 60 Q 140 70, 115 60 Z" fill="hsl(210 30% 25% / 0.7)" stroke="hsl(210 15% 75%)" strokeWidth="2.5" />
+          <line x1="90" y1="35" x2="110" y2="35" stroke="hsl(210 15% 75%)" strokeWidth="2.5" />
+        </svg>
+      ),
+    },
+    {
+      name: "Square Geek Frames",
+      msg: "Smart, dorky, adorable — a reminder that I love every nerdy little thing about you.",
+      render: () => (
+        <svg viewBox="0 0 200 80" className="w-48 h-20 mx-auto">
+          <rect x="25" y="22" width="60" height="40" rx="6" fill="none" stroke="hsl(0 0% 15%)" strokeWidth="4" />
+          <rect x="115" y="22" width="60" height="40" rx="6" fill="none" stroke="hsl(0 0% 15%)" strokeWidth="4" />
+          <line x1="85" y1="40" x2="115" y2="40" stroke="hsl(0 0% 15%)" strokeWidth="4" />
+        </svg>
+      ),
+    },
+    {
+      name: "Heart-Shaped",
+      msg: "Because everything you look at deserves to be filtered through a little extra love.",
+      render: () => (
+        <svg viewBox="0 0 200 80" className="w-48 h-20 mx-auto">
+          <path d="M60 22 C 45 14, 28 26, 30 40 C 32 54, 60 64, 60 64 C 60 64, 88 54, 90 40 C 92 26, 75 14, 60 22 Z" fill="hsl(345 75% 55% / 0.55)" stroke="hsl(345 80% 45%)" strokeWidth="2.5" />
+          <path d="M140 22 C 125 14, 108 26, 110 40 C 112 54, 140 64, 140 64 C 140 64, 168 54, 170 40 C 172 26, 155 14, 140 22 Z" fill="hsl(345 75% 55% / 0.55)" stroke="hsl(345 80% 45%)" strokeWidth="2.5" />
+          <line x1="90" y1="38" x2="110" y2="38" stroke="hsl(345 80% 45%)" strokeWidth="2.5" />
+        </svg>
+      ),
+    },
+    {
+      name: "Starlit Party Shades",
+      msg: "The last pair — for the night I get to dance with you under every single star. Happy birthday, my love.",
+      render: () => (
+        <svg viewBox="0 0 200 80" className="w-48 h-20 mx-auto">
+          <path d="M28 28 L 90 28 L 86 60 L 32 60 Z" fill="hsl(225 70% 18%)" stroke="hsl(48 95% 60%)" strokeWidth="2.5" />
+          <path d="M110 28 L 172 28 L 168 60 L 114 60 Z" fill="hsl(225 70% 18%)" stroke="hsl(48 95% 60%)" strokeWidth="2.5" />
+          <line x1="90" y1="34" x2="110" y2="34" stroke="hsl(48 95% 60%)" strokeWidth="2.5" />
+          <text x="55" y="50" fill="hsl(48 100% 70%)" fontSize="14">✦</text>
+          <text x="135" y="50" fill="hsl(48 100% 70%)" fontSize="14">✦</text>
+        </svg>
+      ),
+    },
+  ];
+
   const handleGiftClick = (idx: number) => {
     setOpenGift(idx);
     setConfettiKey((k) => k + 1);
+    if (idx === GLASSES_GIFT_INDEX) setGlassesStep(0);
+    // Trigger a larger burst at the end of the open animation
+    window.setTimeout(() => setBigBurst((b) => b + 1), 650);
+  };
+
+  const closeModal = () => {
+    setOpenGift(null);
+    setGlassesStep(0);
   };
 
   return (
@@ -514,7 +660,8 @@ const CelebrationPage = () => {
       </motion.h1>
 
       <motion.div
-        className="relative z-10 mb-6 px-4 w-full flex justify-center"
+        className="relative z-10 px-4 w-full flex justify-center"
+        style={{ marginBottom: "calc(1.5rem + 1.5cm)" }}
         initial={{ opacity: 0, y: -30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.2 }}
@@ -688,6 +835,15 @@ const CelebrationPage = () => {
         </div>
       )}
 
+      {/* Larger confetti burst at end of open animation */}
+      {bigBurst > 0 && (
+        <div key={`big-${bigBurst}`} className="fixed inset-0 pointer-events-none z-[65]">
+          <Confetti active originX={30} originY={40} />
+          <Confetti active originX={70} originY={40} />
+          <Confetti active originX={50} originY={55} />
+        </div>
+      )}
+
       {/* Gift modal */}
       <AnimatePresence>
         {openGift !== null && (
@@ -696,7 +852,7 @@ const CelebrationPage = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setOpenGift(null)}
+            onClick={closeModal}
           >
             <div className="absolute inset-0 bg-background/80 backdrop-blur-sm" />
             <motion.div
@@ -713,16 +869,82 @@ const CelebrationPage = () => {
               onClick={(e) => e.stopPropagation()}
             >
               <button
-                onClick={() => setOpenGift(null)}
+                onClick={closeModal}
                 className="absolute top-3 right-3 text-gold-light/70 hover:text-gold-light"
               >
                 <X size={20} />
               </button>
-              <div className="text-4xl mb-3">🎁</div>
-              <h3 className="font-display text-2xl text-gold-light mb-3">A little surprise for you</h3>
-              <p className="font-serif text-cream text-lg leading-relaxed">
-                {presentMessages[openGift % presentMessages.length]}
-              </p>
+
+              {openGift === GLASSES_GIFT_INDEX ? (
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={glassesStep}
+                    initial={{ opacity: 0, y: 16, scale: 0.92 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -16, scale: 0.92 }}
+                    transition={{ duration: 0.35 }}
+                  >
+                    <div className="text-3xl mb-2">👓</div>
+                    <h3 className="font-display text-2xl text-gold-light mb-2">
+                      {glassesDesigns[glassesStep].name}
+                    </h3>
+                    <div className="my-4">{glassesDesigns[glassesStep].render()}</div>
+                    <p className="font-serif text-cream text-base leading-relaxed mb-5">
+                      {glassesDesigns[glassesStep].msg}
+                    </p>
+                    <div className="flex items-center justify-center gap-2 mb-4">
+                      {glassesDesigns.map((_, i) => (
+                        <span
+                          key={i}
+                          className="rounded-full transition-all"
+                          style={{
+                            width: i === glassesStep ? 18 : 8,
+                            height: 8,
+                            background:
+                              i <= glassesStep ? "hsl(48 95% 60%)" : "hsl(48 95% 60% / 0.25)",
+                          }}
+                        />
+                      ))}
+                    </div>
+                    {glassesStep < glassesDesigns.length - 1 ? (
+                      <button
+                        onClick={() => {
+                          setGlassesStep((s) => s + 1);
+                          setConfettiKey((k) => k + 1);
+                        }}
+                        className="px-5 py-2 rounded-full font-serif text-sm"
+                        style={{
+                          background: "linear-gradient(90deg, hsl(48 95% 55%), hsl(40 95% 45%))",
+                          color: "hsl(225 70% 12%)",
+                          boxShadow: "0 0 16px hsl(48 100% 55% / 0.5)",
+                        }}
+                      >
+                        Try the next pair →
+                      </button>
+                    ) : (
+                      <button
+                        onClick={closeModal}
+                        className="px-5 py-2 rounded-full font-serif text-sm"
+                        style={{
+                          background: "linear-gradient(90deg, hsl(48 95% 55%), hsl(40 95% 45%))",
+                          color: "hsl(225 70% 12%)",
+                          boxShadow: "0 0 16px hsl(48 100% 55% / 0.5)",
+                        }}
+                      >
+                        Close ✨
+                      </button>
+                    )}
+                  </motion.div>
+                </AnimatePresence>
+              ) : (
+                <>
+                  <div className="text-4xl mb-3">🎁</div>
+                  <h3 className="font-display text-2xl text-gold-light mb-3">A little surprise for you</h3>
+                  <p className="font-serif text-cream text-lg leading-relaxed">
+                    {presentMessages[openGift % presentMessages.length]}
+                  </p>
+                </>
+              )}
             </motion.div>
           </motion.div>
         )}
