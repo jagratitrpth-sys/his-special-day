@@ -742,10 +742,10 @@ const CelebrationPage = () => {
       </motion.button>
 
       {leftBalloons.map((b, i) => (
-        <Balloon key={`l-${i}`} info={b} index={i} />
+        <Balloon key={`l-${i}`} info={b} index={i} forcePop={autoPopLeft.has(i)} />
       ))}
       {rightBalloons.map((b, i) => (
-        <Balloon key={`r-${i}`} info={b} index={i} />
+        <Balloon key={`r-${i}`} info={b} index={i} forcePop={autoPopRight.has(i)} />
       ))}
 
       <motion.h1
