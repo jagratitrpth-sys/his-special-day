@@ -574,7 +574,8 @@ const CelebrationPage = () => {
       </motion.h1>
 
       <motion.div
-        className="relative z-10 mb-6 px-4 w-full flex justify-center"
+        className="relative z-10 px-4 w-full flex justify-center"
+        style={{ marginBottom: "calc(1.5rem + 1.5cm)" }}
         initial={{ opacity: 0, y: -30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.2 }}
