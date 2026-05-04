@@ -295,9 +295,11 @@ type PersonProps = {
   x: string;
   scale?: number;
   flip?: boolean;
+  curlyHair?: boolean;
+  showMessage?: boolean;
 };
 
-const Person = ({ skin, hair, outfit, type, x, scale = 1, flip = false }: PersonProps) => {
+const Person = ({ skin, hair, outfit, type, x, scale = 1, flip = false, curlyHair = false, showMessage = false }: PersonProps) => {
   const isGirl = type.startsWith("girl");
   return (
     <motion.div
@@ -306,13 +308,65 @@ const Person = ({ skin, hair, outfit, type, x, scale = 1, flip = false }: Person
       animate={{ y: [0, -2, 0] }}
       transition={{ duration: 3 + Math.random() * 1.5, repeat: Infinity, ease: "easeInOut" }}
     >
+      {/* "Happy Birthday!!!!!" speech bubble */}
+      <AnimatePresence>
+        {showMessage && (
+          <motion.div
+            className="absolute left-1/2 -translate-x-1/2 whitespace-nowrap"
+            style={{
+              top: -42,
+              transform: `translateX(-50%) ${flip ? "scaleX(-1)" : ""}`,
+            }}
+            initial={{ opacity: 0, y: 10, scale: 0.6 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.6 }}
+            transition={{ type: "spring", damping: 14 }}
+          >
+            <div
+              className="px-3 py-1 rounded-full font-display text-xs text-primary"
+              style={{
+                background: "linear-gradient(90deg, hsl(225 60% 18%), hsl(225 70% 12%))",
+                border: "1px solid hsl(48 95% 60%)",
+                boxShadow: "0 0 12px hsl(48 100% 55% / 0.6)",
+                color: "hsl(48 100% 75%)",
+              }}
+            >
+              Happy Birthday!!!!!
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
       <svg width="68" height="140" viewBox="0 0 68 140">
         {/* Long hair back (girls) */}
-        {isGirl && (
+        {isGirl && !curlyHair && (
           <path
             d="M18 22 Q 14 50, 16 80 Q 20 90, 26 88 L 26 40 Z M 50 22 Q 54 50, 52 80 Q 48 90, 42 88 L 42 40 Z M 18 22 Q 34 8, 50 22 L 50 36 L 18 36 Z"
             fill={hair}
           />
+        )}
+        {/* Curly long hair back */}
+        {isGirl && curlyHair && (
+          <g fill={hair}>
+            <path d="M18 22 Q 34 6, 50 22 L 50 36 L 18 36 Z" />
+            {/* Left curls */}
+            <circle cx="14" cy="36" r="7" />
+            <circle cx="11" cy="48" r="7" />
+            <circle cx="14" cy="60" r="7" />
+            <circle cx="11" cy="72" r="7" />
+            <circle cx="15" cy="84" r="7" />
+            <circle cx="20" cy="92" r="6" />
+            {/* Right curls */}
+            <circle cx="54" cy="36" r="7" />
+            <circle cx="57" cy="48" r="7" />
+            <circle cx="54" cy="60" r="7" />
+            <circle cx="57" cy="72" r="7" />
+            <circle cx="53" cy="84" r="7" />
+            <circle cx="48" cy="92" r="6" />
+            {/* Volume on top */}
+            <circle cx="22" cy="18" r="6" />
+            <circle cx="34" cy="14" r="7" />
+            <circle cx="46" cy="18" r="6" />
+          </g>
         )}
         {/* Hair cap back */}
         {!isGirl && <ellipse cx="34" cy="22" rx="13" ry="13" fill={hair} />}
@@ -320,10 +374,20 @@ const Person = ({ skin, hair, outfit, type, x, scale = 1, flip = false }: Person
         <circle cx="34" cy="24" r="11" fill={skin} />
         {/* Hair front */}
         {isGirl ? (
-          <path d="M22 22 Q 34 8, 46 22 Q 42 18, 34 18 Q 26 18, 22 22 Z M 22 22 Q 24 28, 28 30 L 26 22 Z" fill={hair} />
+          curlyHair ? (
+            <g fill={hair}>
+              <circle cx="24" cy="20" r="5" />
+              <circle cx="30" cy="16" r="5" />
+              <circle cx="38" cy="16" r="5" />
+              <circle cx="44" cy="20" r="5" />
+            </g>
+          ) : (
+            <path d="M22 22 Q 34 8, 46 22 Q 42 18, 34 18 Q 26 18, 22 22 Z M 22 22 Q 24 28, 28 30 L 26 22 Z" fill={hair} />
+          )
         ) : (
           <path d="M23 20 Q 34 8, 45 20 Q 42 16, 34 16 Q 26 16, 23 20 Z" fill={hair} />
         )}
+
         {/* Neck */}
         <rect x="31" y="33" width="6" height="5" fill={skin} />
 
