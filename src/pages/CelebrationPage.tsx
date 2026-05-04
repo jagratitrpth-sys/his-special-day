@@ -835,6 +835,15 @@ const CelebrationPage = () => {
         </div>
       )}
 
+      {/* Larger confetti burst at end of open animation */}
+      {bigBurst > 0 && (
+        <div key={`big-${bigBurst}`} className="fixed inset-0 pointer-events-none z-[65]">
+          <Confetti active originX={30} originY={40} />
+          <Confetti active originX={70} originY={40} />
+          <Confetti active originX={50} originY={55} />
+        </div>
+      )}
+
       {/* Gift modal */}
       <AnimatePresence>
         {openGift !== null && (
@@ -843,7 +852,7 @@ const CelebrationPage = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setOpenGift(null)}
+            onClick={closeModal}
           >
             <div className="absolute inset-0 bg-background/80 backdrop-blur-sm" />
             <motion.div
@@ -860,16 +869,82 @@ const CelebrationPage = () => {
               onClick={(e) => e.stopPropagation()}
             >
               <button
-                onClick={() => setOpenGift(null)}
+                onClick={closeModal}
                 className="absolute top-3 right-3 text-gold-light/70 hover:text-gold-light"
               >
                 <X size={20} />
               </button>
-              <div className="text-4xl mb-3">🎁</div>
-              <h3 className="font-display text-2xl text-gold-light mb-3">A little surprise for you</h3>
-              <p className="font-serif text-cream text-lg leading-relaxed">
-                {presentMessages[openGift % presentMessages.length]}
-              </p>
+
+              {openGift === GLASSES_GIFT_INDEX ? (
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={glassesStep}
+                    initial={{ opacity: 0, y: 16, scale: 0.92 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -16, scale: 0.92 }}
+                    transition={{ duration: 0.35 }}
+                  >
+                    <div className="text-3xl mb-2">👓</div>
+                    <h3 className="font-display text-2xl text-gold-light mb-2">
+                      {glassesDesigns[glassesStep].name}
+                    </h3>
+                    <div className="my-4">{glassesDesigns[glassesStep].render()}</div>
+                    <p className="font-serif text-cream text-base leading-relaxed mb-5">
+                      {glassesDesigns[glassesStep].msg}
+                    </p>
+                    <div className="flex items-center justify-center gap-2 mb-4">
+                      {glassesDesigns.map((_, i) => (
+                        <span
+                          key={i}
+                          className="rounded-full transition-all"
+                          style={{
+                            width: i === glassesStep ? 18 : 8,
+                            height: 8,
+                            background:
+                              i <= glassesStep ? "hsl(48 95% 60%)" : "hsl(48 95% 60% / 0.25)",
+                          }}
+                        />
+                      ))}
+                    </div>
+                    {glassesStep < glassesDesigns.length - 1 ? (
+                      <button
+                        onClick={() => {
+                          setGlassesStep((s) => s + 1);
+                          setConfettiKey((k) => k + 1);
+                        }}
+                        className="px-5 py-2 rounded-full font-serif text-sm"
+                        style={{
+                          background: "linear-gradient(90deg, hsl(48 95% 55%), hsl(40 95% 45%))",
+                          color: "hsl(225 70% 12%)",
+                          boxShadow: "0 0 16px hsl(48 100% 55% / 0.5)",
+                        }}
+                      >
+                        Try the next pair →
+                      </button>
+                    ) : (
+                      <button
+                        onClick={closeModal}
+                        className="px-5 py-2 rounded-full font-serif text-sm"
+                        style={{
+                          background: "linear-gradient(90deg, hsl(48 95% 55%), hsl(40 95% 45%))",
+                          color: "hsl(225 70% 12%)",
+                          boxShadow: "0 0 16px hsl(48 100% 55% / 0.5)",
+                        }}
+                      >
+                        Close ✨
+                      </button>
+                    )}
+                  </motion.div>
+                </AnimatePresence>
+              ) : (
+                <>
+                  <div className="text-4xl mb-3">🎁</div>
+                  <h3 className="font-display text-2xl text-gold-light mb-3">A little surprise for you</h3>
+                  <p className="font-serif text-cream text-lg leading-relaxed">
+                    {presentMessages[openGift % presentMessages.length]}
+                  </p>
+                </>
+              )}
             </motion.div>
           </motion.div>
         )}
