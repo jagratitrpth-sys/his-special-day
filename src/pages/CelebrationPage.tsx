@@ -759,13 +759,32 @@ const CelebrationPage = () => {
 
       <motion.div
         className="relative z-10 px-4 w-full flex justify-center"
-        style={{ marginBottom: "calc(1.5rem + 1.5cm)" }}
         initial={{ opacity: 0, y: -30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.2 }}
       >
         <img src={banner} alt="Happy Birthday" className="max-w-xs md:max-w-md w-full drop-shadow-2xl" />
       </motion.div>
+
+      <motion.button
+        type="button"
+        onClick={handleEnter}
+        className="relative z-20 mt-4 px-7 py-3 rounded-full font-display text-base tracking-wide"
+        style={{
+          marginBottom: "calc(1rem + 1.5cm)",
+          background: "linear-gradient(90deg, hsl(48 100% 60%), hsl(40 95% 45%))",
+          color: "hsl(225 70% 12%)",
+          boxShadow: "0 0 22px hsl(48 100% 55% / 0.6), 0 0 40px hsl(220 100% 55% / 0.35)",
+          border: "1px solid hsl(48 95% 70%)",
+        }}
+        initial={{ opacity: 0, scale: 0.85 }}
+        animate={{ opacity: 1, scale: 1, y: [0, -3, 0] }}
+        transition={{ opacity: { delay: 0.6, duration: 0.6 }, y: { duration: 2.4, repeat: Infinity, ease: "easeInOut" } }}
+        whileHover={{ scale: 1.06 }}
+        whileTap={{ scale: 0.95 }}
+      >
+        ✨ Click to Enter ✨
+      </motion.button>
 
       <div className="relative z-10 flex-1 flex items-end justify-center w-full pb-4">
         <div className="relative" style={{ width: "min(720px, 96vw)" }}>
