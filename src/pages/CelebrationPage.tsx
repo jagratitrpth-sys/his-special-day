@@ -528,9 +528,92 @@ const CelebrationPage = () => {
     },
   ];
 
+  const glassesDesigns = [
+    {
+      name: "Round Wire Frames",
+      msg: "Through these you'd see the world the way I see you — soft, glowing, and impossibly lovely.",
+      render: () => (
+        <svg viewBox="0 0 200 80" className="w-48 h-20 mx-auto">
+          <circle cx="60" cy="40" r="26" fill="none" stroke="hsl(48 95% 60%)" strokeWidth="3" />
+          <circle cx="140" cy="40" r="26" fill="none" stroke="hsl(48 95% 60%)" strokeWidth="3" />
+          <line x1="86" y1="40" x2="114" y2="40" stroke="hsl(48 95% 60%)" strokeWidth="3" />
+          <line x1="34" y1="38" x2="14" y2="30" stroke="hsl(48 95% 60%)" strokeWidth="3" />
+          <line x1="166" y1="38" x2="186" y2="30" stroke="hsl(48 95% 60%)" strokeWidth="3" />
+          <circle cx="60" cy="40" r="22" fill="hsl(220 70% 55% / 0.25)" />
+          <circle cx="140" cy="40" r="22" fill="hsl(220 70% 55% / 0.25)" />
+        </svg>
+      ),
+    },
+    {
+      name: "Cat-Eye",
+      msg: "Sharp, beautiful, and a little dangerous — exactly like the way you tilt your head when you smile.",
+      render: () => (
+        <svg viewBox="0 0 200 80" className="w-48 h-20 mx-auto">
+          <path d="M30 35 Q 50 18, 90 35 L 90 50 Q 60 58, 30 50 Z" fill="hsl(330 60% 45%)" stroke="hsl(330 70% 30%)" strokeWidth="2" />
+          <path d="M110 35 Q 150 18, 170 35 L 170 50 Q 140 58, 110 50 Z" fill="hsl(330 60% 45%)" stroke="hsl(330 70% 30%)" strokeWidth="2" />
+          <line x1="90" y1="42" x2="110" y2="42" stroke="hsl(330 70% 30%)" strokeWidth="2.5" />
+        </svg>
+      ),
+    },
+    {
+      name: "Aviators",
+      msg: "Cool, classic, timeless — the kind of love that doesn't go out of style.",
+      render: () => (
+        <svg viewBox="0 0 200 80" className="w-48 h-20 mx-auto">
+          <path d="M30 30 L 90 30 L 85 60 Q 60 70, 35 60 Z" fill="hsl(210 30% 25% / 0.7)" stroke="hsl(210 15% 75%)" strokeWidth="2.5" />
+          <path d="M110 30 L 170 30 L 165 60 Q 140 70, 115 60 Z" fill="hsl(210 30% 25% / 0.7)" stroke="hsl(210 15% 75%)" strokeWidth="2.5" />
+          <line x1="90" y1="35" x2="110" y2="35" stroke="hsl(210 15% 75%)" strokeWidth="2.5" />
+        </svg>
+      ),
+    },
+    {
+      name: "Square Geek Frames",
+      msg: "Smart, dorky, adorable — a reminder that I love every nerdy little thing about you.",
+      render: () => (
+        <svg viewBox="0 0 200 80" className="w-48 h-20 mx-auto">
+          <rect x="25" y="22" width="60" height="40" rx="6" fill="none" stroke="hsl(0 0% 15%)" strokeWidth="4" />
+          <rect x="115" y="22" width="60" height="40" rx="6" fill="none" stroke="hsl(0 0% 15%)" strokeWidth="4" />
+          <line x1="85" y1="40" x2="115" y2="40" stroke="hsl(0 0% 15%)" strokeWidth="4" />
+        </svg>
+      ),
+    },
+    {
+      name: "Heart-Shaped",
+      msg: "Because everything you look at deserves to be filtered through a little extra love.",
+      render: () => (
+        <svg viewBox="0 0 200 80" className="w-48 h-20 mx-auto">
+          <path d="M60 22 C 45 14, 28 26, 30 40 C 32 54, 60 64, 60 64 C 60 64, 88 54, 90 40 C 92 26, 75 14, 60 22 Z" fill="hsl(345 75% 55% / 0.55)" stroke="hsl(345 80% 45%)" strokeWidth="2.5" />
+          <path d="M140 22 C 125 14, 108 26, 110 40 C 112 54, 140 64, 140 64 C 140 64, 168 54, 170 40 C 172 26, 155 14, 140 22 Z" fill="hsl(345 75% 55% / 0.55)" stroke="hsl(345 80% 45%)" strokeWidth="2.5" />
+          <line x1="90" y1="38" x2="110" y2="38" stroke="hsl(345 80% 45%)" strokeWidth="2.5" />
+        </svg>
+      ),
+    },
+    {
+      name: "Starlit Party Shades",
+      msg: "The last pair — for the night I get to dance with you under every single star. Happy birthday, my love.",
+      render: () => (
+        <svg viewBox="0 0 200 80" className="w-48 h-20 mx-auto">
+          <path d="M28 28 L 90 28 L 86 60 L 32 60 Z" fill="hsl(225 70% 18%)" stroke="hsl(48 95% 60%)" strokeWidth="2.5" />
+          <path d="M110 28 L 172 28 L 168 60 L 114 60 Z" fill="hsl(225 70% 18%)" stroke="hsl(48 95% 60%)" strokeWidth="2.5" />
+          <line x1="90" y1="34" x2="110" y2="34" stroke="hsl(48 95% 60%)" strokeWidth="2.5" />
+          <text x="55" y="50" fill="hsl(48 100% 70%)" fontSize="14">✦</text>
+          <text x="135" y="50" fill="hsl(48 100% 70%)" fontSize="14">✦</text>
+        </svg>
+      ),
+    },
+  ];
+
   const handleGiftClick = (idx: number) => {
     setOpenGift(idx);
     setConfettiKey((k) => k + 1);
+    if (idx === GLASSES_GIFT_INDEX) setGlassesStep(0);
+    // Trigger a larger burst at the end of the open animation
+    window.setTimeout(() => setBigBurst((b) => b + 1), 650);
+  };
+
+  const closeModal = () => {
+    setOpenGift(null);
+    setGlassesStep(0);
   };
 
   return (
