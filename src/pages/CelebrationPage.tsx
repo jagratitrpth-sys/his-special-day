@@ -676,7 +676,7 @@ const CelebrationPage = () => {
       hair: "hsl(15 40% 14%)", // long dark curly hair
       outfit: { primary: "hsl(330 55% 45%)", secondary: "hsl(330 65% 60%)", accent: "hsl(48 100% 65%)" },
       x: "26%", scale: 1.0, flip: false,
-      curlyHair: true,
+      curlyHair: false,
     },
     {
       type: "boy-tux",
