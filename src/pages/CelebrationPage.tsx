@@ -936,7 +936,40 @@ const CelebrationPage = () => {
                   animate={{ scale: [1, 1.18, 1], opacity: [0.9, 1, 0.9] }}
                   transition={{ duration: 0.7, repeat: Infinity, delay: 0.15 }}
                 />
-                <div className="absolute -top-1 left-1"><Bow colorIndex={0} size={20} /></div>
+                {/* Number "22" candle — centered, taller */}
+                <div
+                  className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center"
+                  style={{
+                    top: -34,
+                    width: 30,
+                    height: 24,
+                    background: "linear-gradient(180deg, hsl(330 75% 65%), hsl(330 70% 45%))",
+                    border: "1.5px solid hsl(330 70% 30%)",
+                    borderRadius: 4,
+                    boxShadow: "0 0 12px hsl(330 80% 55% / 0.7), inset 0 -2px 3px rgba(0,0,0,0.25)",
+                    fontFamily: "serif",
+                    fontWeight: 700,
+                    fontSize: 14,
+                    color: "hsl(0 0% 100%)",
+                    letterSpacing: "1px",
+                    textShadow: "0 1px 2px rgba(0,0,0,0.4)",
+                  }}
+                >
+                  22
+                </div>
+                {/* Wick */}
+                <div className="absolute left-1/2 -translate-x-1/2 w-[1.5px] h-2" style={{ top: -42, background: "hsl(0 0% 15%)" }} />
+                {/* Number candle flame */}
+                <motion.div
+                  className="absolute left-1/2 -translate-x-1/2 w-3 h-4 rounded-full"
+                  style={{
+                    top: -52,
+                    background: "radial-gradient(circle, hsl(48 100% 80%), hsl(15 95% 55%))",
+                    boxShadow: "0 0 18px hsl(45 100% 60%), 0 0 28px hsl(20 95% 55% / 0.6)",
+                  }}
+                  animate={{ scale: [1, 1.2, 1], opacity: [0.9, 1, 0.9] }}
+                  transition={{ duration: 0.55, repeat: Infinity }}
+                />
                 <div className="absolute -top-1 right-1"><Bow colorIndex={1} size={20} /></div>
               </div>
               {/* Tier 2 */}
