@@ -367,12 +367,19 @@ const Person = ({ skin, hair, outfit, type, x, scale = 1, flip = false, curlyHai
         )}
       </AnimatePresence>
       <svg width="68" height="140" viewBox="0 0 68 140">
-        {/* Long hair back (girls) */}
+        {/* Long straight shiny hair back (girls) */}
         {isGirl && !curlyHair && (
-          <path
-            d="M18 22 Q 14 50, 16 80 Q 20 90, 26 88 L 26 40 Z M 50 22 Q 54 50, 52 80 Q 48 90, 42 88 L 42 40 Z M 18 22 Q 34 8, 50 22 L 50 36 L 18 36 Z"
-            fill={hair}
-          />
+          <g>
+            <path
+              d="M14 22 Q 10 60, 12 100 Q 16 112, 24 110 L 28 40 Z M 54 22 Q 58 60, 56 100 Q 52 112, 44 110 L 40 40 Z M 14 22 Q 34 6, 54 22 L 54 36 L 14 36 Z"
+              fill={hair}
+            />
+            {/* Shine streaks */}
+            <path d="M18 30 Q 16 60, 18 100" stroke="hsl(0 0% 100% / 0.35)" strokeWidth="1.2" fill="none" strokeLinecap="round" />
+            <path d="M50 30 Q 52 60, 50 100" stroke="hsl(0 0% 100% / 0.35)" strokeWidth="1.2" fill="none" strokeLinecap="round" />
+            <path d="M22 38 Q 21 70, 22 105" stroke="hsl(0 0% 100% / 0.18)" strokeWidth="0.8" fill="none" />
+            <path d="M46 38 Q 47 70, 46 105" stroke="hsl(0 0% 100% / 0.18)" strokeWidth="0.8" fill="none" />
+          </g>
         )}
         {/* Curly long hair back — fuller, longer, open */}
         {isGirl && curlyHair && (
