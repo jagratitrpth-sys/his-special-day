@@ -970,6 +970,7 @@ const CelebrationPage = () => {
                   animate={{ scale: [1, 1.2, 1], opacity: [0.9, 1, 0.9] }}
                   transition={{ duration: 0.55, repeat: Infinity }}
                 />
+                <div className="absolute -top-1 left-1"><Bow colorIndex={0} size={20} /></div>
                 <div className="absolute -top-1 right-1"><Bow colorIndex={1} size={20} /></div>
               </div>
               {/* Tier 2 */}
