@@ -518,7 +518,23 @@ const CelebrationPage = () => {
   const [autoPopLeft, setAutoPopLeft] = useState<Set<number>>(new Set());
   const [autoPopRight, setAutoPopRight] = useState<Set<number>>(new Set());
   const [showGreeting, setShowGreeting] = useState(false);
+  const [popBursts, setPopBursts] = useState<{ id: number; x: number; y: number }[]>([]);
   const GLASSES_GIFT_INDEX = 0;
+
+  const triggerPopBurst = (x: number, y: number) => {
+    const id = Date.now() + Math.random();
+    setPopBursts((b) => [...b, { id, x, y }]);
+    window.setTimeout(() => {
+      setPopBursts((b) => b.filter((p) => p.id !== id));
+    }, 1600);
+  };
+
+  // Auto-hide greeting bubbles after a few seconds
+  useEffect(() => {
+    if (!showGreeting) return;
+    const t = window.setTimeout(() => setShowGreeting(false), 4500);
+    return () => window.clearTimeout(t);
+  }, [showGreeting]);
 
   const handleEnter = () => {
     // Pop 6 random balloons (3 left, 3 right) sequentially
