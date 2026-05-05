@@ -42,7 +42,29 @@ type BalloonInfo = {
   stringLen: number;
 };
 
-const Balloon = ({ info, index, forcePop = false }: { info: BalloonInfo; index: number; forcePop?: boolean }) => {
+const playPopSound = () => {
+  try {
+    const AC = (window.AudioContext || (window as any).webkitAudioContext);
+    if (!AC) return;
+    const ctx = new AC();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "triangle";
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    const t = ctx.currentTime;
+    osc.frequency.setValueAtTime(900, t);
+    osc.frequency.exponentialRampToValueAtTime(80, t + 0.18);
+    gain.gain.setValueAtTime(0.001, t);
+    gain.gain.exponentialRampToValueAtTime(0.35, t + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+    osc.start(t);
+    osc.stop(t + 0.24);
+    window.setTimeout(() => ctx.close(), 350);
+  } catch {}
+};
+
+const Balloon = ({ info, index, forcePop = false, onPop }: { info: BalloonInfo; index: number; forcePop?: boolean; onPop?: () => void }) => {
   const c = balloonColors[info.colorIndex];
   const [popped, setPopped] = useState(false);
   const [sparks] = useState(() =>
@@ -54,9 +76,17 @@ const Balloon = ({ info, index, forcePop = false }: { info: BalloonInfo; index: 
     }))
   );
 
+  const doPop = () => {
+    if (popped) return;
+    setPopped(true);
+    playPopSound();
+    onPop?.();
+  };
+
   useEffect(() => {
-    if (forcePop && !popped) setPopped(true);
-  }, [forcePop, popped]);
+    if (forcePop && !popped) doPop();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [forcePop]);
 
   return (
     <motion.div
@@ -69,7 +99,7 @@ const Balloon = ({ info, index, forcePop = false }: { info: BalloonInfo; index: 
         {!popped && (
           <motion.button
             type="button"
-            onClick={() => setPopped(true)}
+            onClick={doPop}
             className="rounded-full relative cursor-pointer focus:outline-none border-0 p-0"
             exit={{ scale: [1, 1.4, 0], opacity: [1, 1, 0] }}
             transition={{ duration: 0.3 }}
@@ -344,28 +374,37 @@ const Person = ({ skin, hair, outfit, type, x, scale = 1, flip = false, curlyHai
             fill={hair}
           />
         )}
-        {/* Curly long hair back */}
+        {/* Curly long hair back — fuller, longer, open */}
         {isGirl && curlyHair && (
           <g fill={hair}>
-            <path d="M18 22 Q 34 6, 50 22 L 50 36 L 18 36 Z" />
-            {/* Left curls */}
-            <circle cx="14" cy="36" r="7" />
-            <circle cx="11" cy="48" r="7" />
-            <circle cx="14" cy="60" r="7" />
-            <circle cx="11" cy="72" r="7" />
-            <circle cx="15" cy="84" r="7" />
-            <circle cx="20" cy="92" r="6" />
-            {/* Right curls */}
-            <circle cx="54" cy="36" r="7" />
-            <circle cx="57" cy="48" r="7" />
-            <circle cx="54" cy="60" r="7" />
-            <circle cx="57" cy="72" r="7" />
-            <circle cx="53" cy="84" r="7" />
-            <circle cx="48" cy="92" r="6" />
-            {/* Volume on top */}
-            <circle cx="22" cy="18" r="6" />
-            <circle cx="34" cy="14" r="7" />
-            <circle cx="46" cy="18" r="6" />
+            <path d="M14 22 Q 34 4, 54 22 L 56 40 L 12 40 Z" />
+            {/* Left flowing curls */}
+            <circle cx="11" cy="34" r="8" />
+            <circle cx="8" cy="46" r="8" />
+            <circle cx="11" cy="58" r="8" />
+            <circle cx="8" cy="70" r="8" />
+            <circle cx="11" cy="82" r="8" />
+            <circle cx="14" cy="94" r="7" />
+            <circle cx="18" cy="104" r="6" />
+            <circle cx="22" cy="112" r="5" />
+            {/* Right flowing curls */}
+            <circle cx="57" cy="34" r="8" />
+            <circle cx="60" cy="46" r="8" />
+            <circle cx="57" cy="58" r="8" />
+            <circle cx="60" cy="70" r="8" />
+            <circle cx="57" cy="82" r="8" />
+            <circle cx="54" cy="94" r="7" />
+            <circle cx="50" cy="104" r="6" />
+            <circle cx="46" cy="112" r="5" />
+            {/* Voluminous top */}
+            <circle cx="20" cy="14" r="7" />
+            <circle cx="28" cy="10" r="7" />
+            <circle cx="36" cy="10" r="7" />
+            <circle cx="44" cy="12" r="7" />
+            <circle cx="50" cy="16" r="6" />
+            {/* Side framing curls near face */}
+            <circle cx="18" cy="26" r="5" />
+            <circle cx="50" cy="26" r="5" />
           </g>
         )}
         {/* Hair cap back */}
@@ -394,15 +433,35 @@ const Person = ({ skin, hair, outfit, type, x, scale = 1, flip = false, curlyHai
         {/* Outfit */}
         {type === "girl-gown" && (
           <>
-            {/* Long flowing gown */}
-            <path d="M14 40 Q 34 36, 54 40 L 58 118 L 10 118 Z" fill={outfit.primary} />
-            <path d="M14 40 Q 34 36, 54 40 L 52 50 L 16 50 Z" fill={outfit.secondary} />
-            {/* Belt accent */}
-            <rect x="18" y="58" width="32" height="3" fill={outfit.accent} />
-            {/* Sparkle dots */}
-            <circle cx="22" cy="80" r="0.8" fill={outfit.accent} />
-            <circle cx="40" cy="92" r="0.8" fill={outfit.accent} />
-            <circle cx="30" cy="105" r="0.8" fill={outfit.accent} />
+            {/* Sweetheart bodice — fitted to cinched waist (hourglass) */}
+            <path
+              d="M16 40 Q 22 38, 28 40 Q 34 44, 40 40 Q 46 38, 52 40 L 46 56 Q 40 64, 34 64 Q 28 64, 22 56 Z"
+              fill={outfit.primary}
+            />
+            {/* Bodice highlight */}
+            <path d="M22 42 Q 34 46, 46 42 L 44 50 Q 34 54, 24 50 Z" fill={outfit.secondary} opacity="0.7" />
+            {/* Cinched waist sash */}
+            <path d="M22 60 Q 34 66, 46 60 L 46 65 Q 34 70, 22 65 Z" fill={outfit.accent} />
+            <circle cx="34" cy="64" r="1.6" fill={outfit.secondary} />
+            {/* Flowing A-line skirt — flares wide for hourglass silhouette */}
+            <path
+              d="M22 64 Q 34 70, 46 64 L 60 118 L 8 118 Z"
+              fill={outfit.primary}
+            />
+            {/* Skirt drape highlights */}
+            <path d="M28 70 Q 34 76, 40 70 L 46 118 L 22 118 Z" fill={outfit.secondary} opacity="0.45" />
+            <path d="M22 64 L 14 118 L 18 118 L 26 70 Z" fill={outfit.secondary} opacity="0.35" />
+            <path d="M46 64 L 54 118 L 50 118 L 42 70 Z" fill={outfit.secondary} opacity="0.35" />
+            {/* Sparkle dots scattered on skirt */}
+            <circle cx="20" cy="84" r="0.9" fill={outfit.accent} />
+            <circle cx="30" cy="92" r="0.8" fill="hsl(48 100% 80%)" />
+            <circle cx="40" cy="88" r="0.9" fill={outfit.accent} />
+            <circle cx="48" cy="100" r="0.8" fill="hsl(48 100% 80%)" />
+            <circle cx="26" cy="106" r="0.9" fill={outfit.accent} />
+            <circle cx="38" cy="110" r="0.9" fill="hsl(48 100% 80%)" />
+            <circle cx="34" cy="78" r="0.6" fill="hsl(0 0% 100%)" />
+            {/* Neckline jewel */}
+            <circle cx="34" cy="42" r="1.4" fill="hsl(48 100% 75%)" />
           </>
         )}
         {type === "girl-dress" && (
@@ -488,7 +547,23 @@ const CelebrationPage = () => {
   const [autoPopLeft, setAutoPopLeft] = useState<Set<number>>(new Set());
   const [autoPopRight, setAutoPopRight] = useState<Set<number>>(new Set());
   const [showGreeting, setShowGreeting] = useState(false);
+  const [popBursts, setPopBursts] = useState<{ id: number; x: number; y: number }[]>([]);
   const GLASSES_GIFT_INDEX = 0;
+
+  const triggerPopBurst = (x: number, y: number) => {
+    const id = Date.now() + Math.random();
+    setPopBursts((b) => [...b, { id, x, y }]);
+    window.setTimeout(() => {
+      setPopBursts((b) => b.filter((p) => p.id !== id));
+    }, 1600);
+  };
+
+  // Auto-hide greeting bubbles after a few seconds
+  useEffect(() => {
+    if (!showGreeting) return;
+    const t = window.setTimeout(() => setShowGreeting(false), 4500);
+    return () => window.clearTimeout(t);
+  }, [showGreeting]);
 
   const handleEnter = () => {
     // Pop 6 random balloons (3 left, 3 right) sequentially
@@ -742,11 +817,30 @@ const CelebrationPage = () => {
       </motion.button>
 
       {leftBalloons.map((b, i) => (
-        <Balloon key={`l-${i}`} info={b} index={i} forcePop={autoPopLeft.has(i)} />
+        <Balloon
+          key={`l-${i}`}
+          info={b}
+          index={i}
+          forcePop={autoPopLeft.has(i)}
+          onPop={() => triggerPopBurst(b.sidePct + 2, b.topPct + 3)}
+        />
       ))}
       {rightBalloons.map((b, i) => (
-        <Balloon key={`r-${i}`} info={b} index={i} forcePop={autoPopRight.has(i)} />
+        <Balloon
+          key={`r-${i}`}
+          info={b}
+          index={i}
+          forcePop={autoPopRight.has(i)}
+          onPop={() => triggerPopBurst(100 - b.sidePct - 2, b.topPct + 3)}
+        />
       ))}
+
+      {/* Per-balloon pop confetti */}
+      <div className="pointer-events-none fixed inset-0 z-40">
+        {popBursts.map((p) => (
+          <Confetti key={p.id} active originX={p.x} originY={p.y} />
+        ))}
+      </div>
 
       <motion.h1
         className="relative z-10 font-display text-2xl md:text-4xl text-center max-w-3xl px-6 mt-8 mb-4 text-primary animate-glow-pulse"
