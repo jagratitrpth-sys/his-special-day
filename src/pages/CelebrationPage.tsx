@@ -42,7 +42,29 @@ type BalloonInfo = {
   stringLen: number;
 };
 
-const Balloon = ({ info, index, forcePop = false }: { info: BalloonInfo; index: number; forcePop?: boolean }) => {
+const playPopSound = () => {
+  try {
+    const AC = (window.AudioContext || (window as any).webkitAudioContext);
+    if (!AC) return;
+    const ctx = new AC();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "triangle";
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    const t = ctx.currentTime;
+    osc.frequency.setValueAtTime(900, t);
+    osc.frequency.exponentialRampToValueAtTime(80, t + 0.18);
+    gain.gain.setValueAtTime(0.001, t);
+    gain.gain.exponentialRampToValueAtTime(0.35, t + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+    osc.start(t);
+    osc.stop(t + 0.24);
+    window.setTimeout(() => ctx.close(), 350);
+  } catch {}
+};
+
+const Balloon = ({ info, index, forcePop = false, onPop }: { info: BalloonInfo; index: number; forcePop?: boolean; onPop?: () => void }) => {
   const c = balloonColors[info.colorIndex];
   const [popped, setPopped] = useState(false);
   const [sparks] = useState(() =>
@@ -54,9 +76,17 @@ const Balloon = ({ info, index, forcePop = false }: { info: BalloonInfo; index: 
     }))
   );
 
+  const doPop = () => {
+    if (popped) return;
+    setPopped(true);
+    playPopSound();
+    onPop?.();
+  };
+
   useEffect(() => {
-    if (forcePop && !popped) setPopped(true);
-  }, [forcePop, popped]);
+    if (forcePop && !popped) doPop();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [forcePop]);
 
   return (
     <motion.div
