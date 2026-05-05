@@ -99,7 +99,7 @@ const Balloon = ({ info, index, forcePop = false, onPop }: { info: BalloonInfo; 
         {!popped && (
           <motion.button
             type="button"
-            onClick={() => setPopped(true)}
+            onClick={doPop}
             className="rounded-full relative cursor-pointer focus:outline-none border-0 p-0"
             exit={{ scale: [1, 1.4, 0], opacity: [1, 1, 0] }}
             transition={{ duration: 0.3 }}
