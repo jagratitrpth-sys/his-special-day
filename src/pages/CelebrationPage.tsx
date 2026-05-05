@@ -374,28 +374,37 @@ const Person = ({ skin, hair, outfit, type, x, scale = 1, flip = false, curlyHai
             fill={hair}
           />
         )}
-        {/* Curly long hair back */}
+        {/* Curly long hair back — fuller, longer, open */}
         {isGirl && curlyHair && (
           <g fill={hair}>
-            <path d="M18 22 Q 34 6, 50 22 L 50 36 L 18 36 Z" />
-            {/* Left curls */}
-            <circle cx="14" cy="36" r="7" />
-            <circle cx="11" cy="48" r="7" />
-            <circle cx="14" cy="60" r="7" />
-            <circle cx="11" cy="72" r="7" />
-            <circle cx="15" cy="84" r="7" />
-            <circle cx="20" cy="92" r="6" />
-            {/* Right curls */}
-            <circle cx="54" cy="36" r="7" />
-            <circle cx="57" cy="48" r="7" />
-            <circle cx="54" cy="60" r="7" />
-            <circle cx="57" cy="72" r="7" />
-            <circle cx="53" cy="84" r="7" />
-            <circle cx="48" cy="92" r="6" />
-            {/* Volume on top */}
-            <circle cx="22" cy="18" r="6" />
-            <circle cx="34" cy="14" r="7" />
-            <circle cx="46" cy="18" r="6" />
+            <path d="M14 22 Q 34 4, 54 22 L 56 40 L 12 40 Z" />
+            {/* Left flowing curls */}
+            <circle cx="11" cy="34" r="8" />
+            <circle cx="8" cy="46" r="8" />
+            <circle cx="11" cy="58" r="8" />
+            <circle cx="8" cy="70" r="8" />
+            <circle cx="11" cy="82" r="8" />
+            <circle cx="14" cy="94" r="7" />
+            <circle cx="18" cy="104" r="6" />
+            <circle cx="22" cy="112" r="5" />
+            {/* Right flowing curls */}
+            <circle cx="57" cy="34" r="8" />
+            <circle cx="60" cy="46" r="8" />
+            <circle cx="57" cy="58" r="8" />
+            <circle cx="60" cy="70" r="8" />
+            <circle cx="57" cy="82" r="8" />
+            <circle cx="54" cy="94" r="7" />
+            <circle cx="50" cy="104" r="6" />
+            <circle cx="46" cy="112" r="5" />
+            {/* Voluminous top */}
+            <circle cx="20" cy="14" r="7" />
+            <circle cx="28" cy="10" r="7" />
+            <circle cx="36" cy="10" r="7" />
+            <circle cx="44" cy="12" r="7" />
+            <circle cx="50" cy="16" r="6" />
+            {/* Side framing curls near face */}
+            <circle cx="18" cy="26" r="5" />
+            <circle cx="50" cy="26" r="5" />
           </g>
         )}
         {/* Hair cap back */}
