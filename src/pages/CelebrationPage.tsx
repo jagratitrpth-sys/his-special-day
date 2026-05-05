@@ -788,11 +788,30 @@ const CelebrationPage = () => {
       </motion.button>
 
       {leftBalloons.map((b, i) => (
-        <Balloon key={`l-${i}`} info={b} index={i} forcePop={autoPopLeft.has(i)} />
+        <Balloon
+          key={`l-${i}`}
+          info={b}
+          index={i}
+          forcePop={autoPopLeft.has(i)}
+          onPop={() => triggerPopBurst(b.sidePct + 2, b.topPct + 3)}
+        />
       ))}
       {rightBalloons.map((b, i) => (
-        <Balloon key={`r-${i}`} info={b} index={i} forcePop={autoPopRight.has(i)} />
+        <Balloon
+          key={`r-${i}`}
+          info={b}
+          index={i}
+          forcePop={autoPopRight.has(i)}
+          onPop={() => triggerPopBurst(100 - b.sidePct - 2, b.topPct + 3)}
+        />
       ))}
+
+      {/* Per-balloon pop confetti */}
+      <div className="pointer-events-none fixed inset-0 z-40">
+        {popBursts.map((p) => (
+          <Confetti key={p.id} active originX={p.x} originY={p.y} />
+        ))}
+      </div>
 
       <motion.h1
         className="relative z-10 font-display text-2xl md:text-4xl text-center max-w-3xl px-6 mt-8 mb-4 text-primary animate-glow-pulse"
