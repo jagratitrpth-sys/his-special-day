@@ -810,38 +810,7 @@ const CelebrationPage = () => {
         title="Background Music"
         allow="autoplay; encrypted-media"
         style={{ position: "absolute", width: 1, height: 1, opacity: 0, pointerEvents: "none", border: "none" }}
-                {/* Number "22" candle — centered, taller */}
-                <div
-                  className="absolute -top-16 left-1/2 -translate-x-1/2 flex items-center justify-center"
-                  style={{
-                    width: 28,
-                    height: 22,
-                    background: "linear-gradient(180deg, hsl(48 100% 70%), hsl(40 95% 45%))",
-                    border: "1.5px solid hsl(45 80% 35%)",
-                    borderRadius: 4,
-                    boxShadow: "0 0 12px hsl(48 100% 55% / 0.8), inset 0 -2px 3px rgba(0,0,0,0.25)",
-                    fontFamily: "serif",
-                    fontWeight: 700,
-                    fontSize: 14,
-                    color: "hsl(225 70% 12%)",
-                    letterSpacing: "1px",
-                  }}
-                >
-                  22
-                </div>
-                {/* Wick */}
-                <div className="absolute left-1/2 -translate-x-1/2 w-[1.5px] h-2" style={{ top: "calc(-16px - 22px - 4px)", background: "hsl(0 0% 15%)" }} />
-                {/* Number candle flame */}
-                <motion.div
-                  className="absolute left-1/2 -translate-x-1/2 w-3 h-4 rounded-full"
-                  style={{
-                    top: "calc(-16px - 22px - 14px)",
-                    background: "radial-gradient(circle, hsl(48 100% 80%), hsl(15 95% 55%))",
-                    boxShadow: "0 0 18px hsl(45 100% 60%), 0 0 32px hsl(20 95% 55% / 0.6)",
-                  }}
-                  animate={{ scale: [1, 1.2, 1], opacity: [0.9, 1, 0.9] }}
-                  transition={{ duration: 0.55, repeat: Infinity }}
-                />
+      />
 
       <motion.button
         onClick={() => navigate("/")}
