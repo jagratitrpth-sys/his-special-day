@@ -433,15 +433,35 @@ const Person = ({ skin, hair, outfit, type, x, scale = 1, flip = false, curlyHai
         {/* Outfit */}
         {type === "girl-gown" && (
           <>
-            {/* Long flowing gown */}
-            <path d="M14 40 Q 34 36, 54 40 L 58 118 L 10 118 Z" fill={outfit.primary} />
-            <path d="M14 40 Q 34 36, 54 40 L 52 50 L 16 50 Z" fill={outfit.secondary} />
-            {/* Belt accent */}
-            <rect x="18" y="58" width="32" height="3" fill={outfit.accent} />
-            {/* Sparkle dots */}
-            <circle cx="22" cy="80" r="0.8" fill={outfit.accent} />
-            <circle cx="40" cy="92" r="0.8" fill={outfit.accent} />
-            <circle cx="30" cy="105" r="0.8" fill={outfit.accent} />
+            {/* Sweetheart bodice — fitted to cinched waist (hourglass) */}
+            <path
+              d="M16 40 Q 22 38, 28 40 Q 34 44, 40 40 Q 46 38, 52 40 L 46 56 Q 40 64, 34 64 Q 28 64, 22 56 Z"
+              fill={outfit.primary}
+            />
+            {/* Bodice highlight */}
+            <path d="M22 42 Q 34 46, 46 42 L 44 50 Q 34 54, 24 50 Z" fill={outfit.secondary} opacity="0.7" />
+            {/* Cinched waist sash */}
+            <path d="M22 60 Q 34 66, 46 60 L 46 65 Q 34 70, 22 65 Z" fill={outfit.accent} />
+            <circle cx="34" cy="64" r="1.6" fill={outfit.secondary} />
+            {/* Flowing A-line skirt — flares wide for hourglass silhouette */}
+            <path
+              d="M22 64 Q 34 70, 46 64 L 60 118 L 8 118 Z"
+              fill={outfit.primary}
+            />
+            {/* Skirt drape highlights */}
+            <path d="M28 70 Q 34 76, 40 70 L 46 118 L 22 118 Z" fill={outfit.secondary} opacity="0.45" />
+            <path d="M22 64 L 14 118 L 18 118 L 26 70 Z" fill={outfit.secondary} opacity="0.35" />
+            <path d="M46 64 L 54 118 L 50 118 L 42 70 Z" fill={outfit.secondary} opacity="0.35" />
+            {/* Sparkle dots scattered on skirt */}
+            <circle cx="20" cy="84" r="0.9" fill={outfit.accent} />
+            <circle cx="30" cy="92" r="0.8" fill="hsl(48 100% 80%)" />
+            <circle cx="40" cy="88" r="0.9" fill={outfit.accent} />
+            <circle cx="48" cy="100" r="0.8" fill="hsl(48 100% 80%)" />
+            <circle cx="26" cy="106" r="0.9" fill={outfit.accent} />
+            <circle cx="38" cy="110" r="0.9" fill="hsl(48 100% 80%)" />
+            <circle cx="34" cy="78" r="0.6" fill="hsl(0 0% 100%)" />
+            {/* Neckline jewel */}
+            <circle cx="34" cy="42" r="1.4" fill="hsl(48 100% 75%)" />
           </>
         )}
         {type === "girl-dress" && (
