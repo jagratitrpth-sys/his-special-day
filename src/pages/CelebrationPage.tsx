@@ -982,9 +982,23 @@ const CelebrationPage = () => {
                     background: "radial-gradient(circle, hsl(48 100% 80%), hsl(15 95% 55%))",
                     boxShadow: "0 0 18px hsl(45 100% 60%), 0 0 28px hsl(20 95% 55% / 0.6)",
                   }}
-                  animate={{ scale: [1, 1.2, 1], opacity: [0.9, 1, 0.9] }}
+                  animate={{ scale: [1, 1.25, 0.92, 1.2, 1], opacity: [0.85, 1, 0.92, 1, 0.85], rotate: [-3, 3, -1, 2, -3] }}
                   transition={{ duration: 0.55, repeat: Infinity }}
                 />
+                {/* sparkles around 22 candle */}
+                {[
+                  { left: "30%", delay: 0 },
+                  { left: "70%", delay: 0.5 },
+                  { left: "50%", delay: 1.0 },
+                ].map((s, i) => (
+                  <motion.div
+                    key={i}
+                    className="absolute text-[10px] pointer-events-none"
+                    style={{ top: -62, left: s.left, color: "hsl(330 90% 80%)", textShadow: "0 0 6px hsl(330 90% 60%)" }}
+                    animate={{ opacity: [0, 1, 0], scale: [0.5, 1.3, 0.5], y: [0, -6, -12] }}
+                    transition={{ duration: 1.8, repeat: Infinity, delay: s.delay }}
+                  >✦</motion.div>
+                ))}
                 <div className="absolute -top-1 left-1"><Bow colorIndex={0} size={20} /></div>
                 <div className="absolute -top-1 right-1"><Bow colorIndex={1} size={20} /></div>
               </div>
