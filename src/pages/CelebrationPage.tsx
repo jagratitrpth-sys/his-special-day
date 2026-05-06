@@ -924,9 +924,16 @@ const CelebrationPage = () => {
                     background: "radial-gradient(circle, hsl(45 100% 75%), hsl(20 90% 55%))",
                     boxShadow: "0 0 16px hsl(45 100% 60%)",
                   }}
-                  animate={{ scale: [1, 1.18, 1], opacity: [0.9, 1, 0.9] }}
-                  transition={{ duration: 0.6, repeat: Infinity }}
+                  animate={{ scale: [1, 1.25, 0.95, 1.15, 1], opacity: [0.85, 1, 0.9, 1, 0.85], rotate: [-2, 2, -1, 1, -2] }}
+                  transition={{ duration: 0.55, repeat: Infinity }}
                 />
+                {/* sparkle for gold candle */}
+                <motion.div
+                  className="absolute -top-12 left-[35%] -translate-x-1/2 text-[10px]"
+                  animate={{ opacity: [0, 1, 0], scale: [0.6, 1.2, 0.6], y: [0, -4, -8] }}
+                  transition={{ duration: 1.6, repeat: Infinity, delay: 0.3 }}
+                  style={{ color: "hsl(48 100% 80%)", textShadow: "0 0 6px hsl(48 100% 60%)" }}
+                >✦</motion.div>
                 {/* Blue candle (right) */}
                 <div className="absolute -top-7 left-[65%] -translate-x-1/2 w-1.5 h-7 rounded-sm" style={{ background: "linear-gradient(180deg, hsl(215 90% 75%), hsl(225 85% 35%))", boxShadow: "0 0 4px hsl(220 100% 55% / 0.6)" }} />
                 <motion.div
