@@ -942,9 +942,15 @@ const CelebrationPage = () => {
                     background: "radial-gradient(circle, hsl(200 100% 85%), hsl(220 100% 55%))",
                     boxShadow: "0 0 16px hsl(220 100% 60%)",
                   }}
-                  animate={{ scale: [1, 1.18, 1], opacity: [0.9, 1, 0.9] }}
+                  animate={{ scale: [1, 1.22, 0.95, 1.18, 1], opacity: [0.85, 1, 0.92, 1, 0.85], rotate: [2, -2, 1, -1, 2] }}
                   transition={{ duration: 0.7, repeat: Infinity, delay: 0.15 }}
                 />
+                <motion.div
+                  className="absolute -top-12 left-[65%] -translate-x-1/2 text-[10px]"
+                  animate={{ opacity: [0, 1, 0], scale: [0.6, 1.2, 0.6], y: [0, -4, -8] }}
+                  transition={{ duration: 1.8, repeat: Infinity, delay: 0.8 }}
+                  style={{ color: "hsl(200 100% 85%)", textShadow: "0 0 6px hsl(220 100% 60%)" }}
+                >✦</motion.div>
                 {/* Number "22" candle — centered, taller */}
                 <div
                   className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center"
