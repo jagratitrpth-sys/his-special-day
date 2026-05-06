@@ -898,7 +898,7 @@ const CelebrationPage = () => {
             >
               {/* Tier 3 (top) - gold */}
               <div
-                className="mx-auto w-24 h-14 rounded-md relative overflow-hidden"
+                className="mx-auto w-24 h-14 rounded-md relative"
                 style={{
                   background: "linear-gradient(180deg, hsl(48 100% 78%) 0%, hsl(45 95% 55%) 100%)",
                   boxShadow: "0 0 14px hsl(48 100% 60% / 0.6), 0 4px 8px rgba(0,0,0,0.3)",
