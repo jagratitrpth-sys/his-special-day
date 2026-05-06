@@ -905,12 +905,14 @@ const CelebrationPage = () => {
                   border: "1px solid hsl(45 80% 45%)",
                 }}
               >
-                <motion.div
-                  className="absolute inset-0"
-                  style={{ background: "linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.55) 50%, transparent 65%)" }}
-                  animate={{ x: ["-100%", "100%"] }}
-                  transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", repeatDelay: 1.2 }}
-                />
+                <div className="absolute inset-0 rounded-md overflow-hidden">
+                  <motion.div
+                    className="absolute inset-0"
+                    style={{ background: "linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.55) 50%, transparent 65%)" }}
+                    animate={{ x: ["-100%", "100%"] }}
+                    transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", repeatDelay: 1.2 }}
+                  />
+                </div>
                 {[20, 50, 80].map((p) => (
                   <div key={p} className="absolute top-2 w-1 h-1 rounded-full bg-cream" style={{ left: `${p}%`, boxShadow: "0 0 4px hsl(48 100% 80%)" }} />
                 ))}
