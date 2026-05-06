@@ -924,9 +924,16 @@ const CelebrationPage = () => {
                     background: "radial-gradient(circle, hsl(45 100% 75%), hsl(20 90% 55%))",
                     boxShadow: "0 0 16px hsl(45 100% 60%)",
                   }}
-                  animate={{ scale: [1, 1.18, 1], opacity: [0.9, 1, 0.9] }}
-                  transition={{ duration: 0.6, repeat: Infinity }}
+                  animate={{ scale: [1, 1.25, 0.95, 1.15, 1], opacity: [0.85, 1, 0.9, 1, 0.85], rotate: [-2, 2, -1, 1, -2] }}
+                  transition={{ duration: 0.55, repeat: Infinity }}
                 />
+                {/* sparkle for gold candle */}
+                <motion.div
+                  className="absolute -top-12 left-[35%] -translate-x-1/2 text-[10px]"
+                  animate={{ opacity: [0, 1, 0], scale: [0.6, 1.2, 0.6], y: [0, -4, -8] }}
+                  transition={{ duration: 1.6, repeat: Infinity, delay: 0.3 }}
+                  style={{ color: "hsl(48 100% 80%)", textShadow: "0 0 6px hsl(48 100% 60%)" }}
+                >✦</motion.div>
                 {/* Blue candle (right) */}
                 <div className="absolute -top-7 left-[65%] -translate-x-1/2 w-1.5 h-7 rounded-sm" style={{ background: "linear-gradient(180deg, hsl(215 90% 75%), hsl(225 85% 35%))", boxShadow: "0 0 4px hsl(220 100% 55% / 0.6)" }} />
                 <motion.div
@@ -935,9 +942,15 @@ const CelebrationPage = () => {
                     background: "radial-gradient(circle, hsl(200 100% 85%), hsl(220 100% 55%))",
                     boxShadow: "0 0 16px hsl(220 100% 60%)",
                   }}
-                  animate={{ scale: [1, 1.18, 1], opacity: [0.9, 1, 0.9] }}
+                  animate={{ scale: [1, 1.22, 0.95, 1.18, 1], opacity: [0.85, 1, 0.92, 1, 0.85], rotate: [2, -2, 1, -1, 2] }}
                   transition={{ duration: 0.7, repeat: Infinity, delay: 0.15 }}
                 />
+                <motion.div
+                  className="absolute -top-12 left-[65%] -translate-x-1/2 text-[10px]"
+                  animate={{ opacity: [0, 1, 0], scale: [0.6, 1.2, 0.6], y: [0, -4, -8] }}
+                  transition={{ duration: 1.8, repeat: Infinity, delay: 0.8 }}
+                  style={{ color: "hsl(200 100% 85%)", textShadow: "0 0 6px hsl(220 100% 60%)" }}
+                >✦</motion.div>
                 {/* Number "22" candle — centered, taller */}
                 <div
                   className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center"
@@ -969,9 +982,23 @@ const CelebrationPage = () => {
                     background: "radial-gradient(circle, hsl(48 100% 80%), hsl(15 95% 55%))",
                     boxShadow: "0 0 18px hsl(45 100% 60%), 0 0 28px hsl(20 95% 55% / 0.6)",
                   }}
-                  animate={{ scale: [1, 1.2, 1], opacity: [0.9, 1, 0.9] }}
+                  animate={{ scale: [1, 1.25, 0.92, 1.2, 1], opacity: [0.85, 1, 0.92, 1, 0.85], rotate: [-3, 3, -1, 2, -3] }}
                   transition={{ duration: 0.55, repeat: Infinity }}
                 />
+                {/* sparkles around 22 candle */}
+                {[
+                  { left: "30%", delay: 0 },
+                  { left: "70%", delay: 0.5 },
+                  { left: "50%", delay: 1.0 },
+                ].map((s, i) => (
+                  <motion.div
+                    key={i}
+                    className="absolute text-[10px] pointer-events-none"
+                    style={{ top: -62, left: s.left, color: "hsl(330 90% 80%)", textShadow: "0 0 6px hsl(330 90% 60%)" }}
+                    animate={{ opacity: [0, 1, 0], scale: [0.5, 1.3, 0.5], y: [0, -6, -12] }}
+                    transition={{ duration: 1.8, repeat: Infinity, delay: s.delay }}
+                  >✦</motion.div>
+                ))}
                 <div className="absolute -top-1 left-1"><Bow colorIndex={0} size={20} /></div>
                 <div className="absolute -top-1 right-1"><Bow colorIndex={1} size={20} /></div>
               </div>
