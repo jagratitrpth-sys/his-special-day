@@ -307,7 +307,7 @@ const Index = () => {
               {/* Gift items inside (visible when open) */}
               <AnimatePresence>
                 {isOpen && (
-                  <div className="absolute inset-0 grid grid-cols-4 place-items-center gap-2 p-3 z-30">
+                  <div className="absolute inset-0 flex flex-wrap items-center justify-center content-center gap-x-2 gap-y-2 p-3 z-30 [&>*]:basis-[22%]">
                     {giftItems.map((item, i) => (
                       <motion.button
                         key={item.id}
