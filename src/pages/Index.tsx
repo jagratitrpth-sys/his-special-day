@@ -331,7 +331,7 @@ const Index = () => {
                         >
                           <item.icon className="w-6 h-6 md:w-7 md:h-7 text-white drop-shadow-md" />
                         </div>
-                        <span className="text-[10px] md:text-xs font-serif text-gold-light whitespace-nowrap">
+                        <span className="text-[10px] md:text-xs font-serif text-gold-light whitespace-nowrap drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)]">
                           {item.label}
                         </span>
                       </motion.button>
