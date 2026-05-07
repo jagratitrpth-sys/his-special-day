@@ -7,6 +7,8 @@ import sunflower from "@/assets/things-sunflower.png";
 import sun from "@/assets/things-sun.png";
 import angryBird from "@/assets/things-angrybird.png";
 import flynn from "@/assets/things-flynn.png";
+import grumpy from "@/assets/things-grumpy.png";
+import road from "@/assets/things-road.png";
 
 type Thing = {
   title: string;
@@ -38,14 +40,32 @@ const things: Thing[] = [
     image: angryBird,
     imageSide: "left",
     accent: "hsl(0 80% 60%)",
-    message: "",
+    message:
+      "because you get angry like this red Angry Bird — you blast like this when you get jal kukdhu, my jealous baby 😚😚😚😂😂 but i love you like this only, fully mine……… and extra red like hot chilly.",
   },
   {
     title: "Flynn Rider",
     image: flynn,
     imageSide: "right",
     accent: "hsl(200 70% 60%)",
-    message: "",
+    message:
+      "you know he is considered the most attractive and charming character in disney and i really did not know that earlier, when i even told you that you are most alike this character — but now i can proudly say that you are the most attractive and charming person in my eyes.",
+  },
+  {
+    title: "Grumpy",
+    image: grumpy,
+    imageSide: "left",
+    accent: "hsl(15 80% 55%)",
+    message:
+      "because you get grumpy even when I don't try to make you mad, and when you get mad i become like…… tu devta mai poojaran saajna, mai tujhpe mai arpaan 🙏🏻🙏🏻🙏🏻😂😂",
+  },
+  {
+    title: "A long…………… Road",
+    image: road,
+    imageSide: "right",
+    accent: "hsl(150 40% 55%)",
+    message:
+      "because i keep waiting for soooo long but many a times you don't come, and that's the only thing that reminds me of you in a sad or bad way 🥺🥺🥺🥺🥺🥺🥺🥺🥺🥺🥺🥺🥺🥺🥺🥺🥺🥺🥺🥺🥺🥺🥺🥺🥺🥺🥺🥺🥺🥺🥺🥺  it's like i keep waiting but you never come……………",
   },
 ];
 
