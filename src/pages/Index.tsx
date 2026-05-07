@@ -12,10 +12,10 @@ const giftItems = [
   { id: "music", icon: Music, label: "A Song For You", route: "/darkhaast", color: "hsl(42 80% 55%)" },
   { id: "clock", icon: Clock, label: "Countdown", route: "/countdown", color: "hsl(205 65% 62%)" },
   { id: "scroll", icon: Star, label: "A Letter", route: "/scroll-letter", color: "hsl(280 50% 60%)" },
+  { id: "things", icon: Flower, label: "You Are…", route: "/things", color: "hsl(340 70% 60%)" },
   { id: "cake", icon: Cake, label: "Birthday Cake", route: "/cake", color: "hsl(340 50% 55%)" },
   { id: "digital-gifts", icon: Gift, label: "Digital Gifts", route: "/digital-gifts", color: "hsl(42 70% 75%)" },
   { id: "celebration", icon: PartyPopper, label: "Late Celebration", route: "/celebration", color: "hsl(220 70% 55%)" },
-  { id: "things", icon: Flower, label: "You Are…", route: "/things", color: "hsl(340 70% 60%)" },
 ];
 
 const Index = () => {
@@ -307,7 +307,7 @@ const Index = () => {
               {/* Gift items inside (visible when open) */}
               <AnimatePresence>
                 {isOpen && (
-                  <div className="absolute inset-0 flex flex-wrap items-center justify-center gap-3 p-4 z-30">
+                  <div className="absolute inset-0 flex flex-wrap items-center justify-center content-center gap-x-2 gap-y-2 p-3 z-30 [&>*]:basis-[22%]">
                     {giftItems.map((item, i) => (
                       <motion.button
                         key={item.id}
