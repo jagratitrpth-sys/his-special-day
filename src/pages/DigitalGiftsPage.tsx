@@ -47,13 +47,13 @@ const gifts: DigitalGift[] = [
   },
   {
     id: "soon-2",
-    title: "Coming Soon",
+    title: "We'll make more gifts for each other later, puri umar toh bakki hai 💛",
     icon: <Gift size={36} className="text-primary" />,
     type: "placeholder",
   },
   {
     id: "soon-3",
-    title: "Coming Soon",
+    title: "We'll make more gifts for each other later, puri umar toh bakki hai 💛",
     icon: <Gift size={36} className="text-primary" />,
     type: "placeholder",
   },

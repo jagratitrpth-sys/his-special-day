@@ -951,54 +951,6 @@ const CelebrationPage = () => {
                   transition={{ duration: 1.8, repeat: Infinity, delay: 0.8 }}
                   style={{ color: "hsl(200 100% 85%)", textShadow: "0 0 6px hsl(220 100% 60%)" }}
                 >✦</motion.div>
-                {/* Number "22" candle — centered, taller */}
-                <div
-                  className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center"
-                  style={{
-                    top: -34,
-                    width: 30,
-                    height: 24,
-                    background: "linear-gradient(180deg, hsl(330 75% 65%), hsl(330 70% 45%))",
-                    border: "1.5px solid hsl(330 70% 30%)",
-                    borderRadius: 4,
-                    boxShadow: "0 0 12px hsl(330 80% 55% / 0.7), inset 0 -2px 3px rgba(0,0,0,0.25)",
-                    fontFamily: "serif",
-                    fontWeight: 700,
-                    fontSize: 14,
-                    color: "hsl(0 0% 100%)",
-                    letterSpacing: "1px",
-                    textShadow: "0 1px 2px rgba(0,0,0,0.4)",
-                  }}
-                >
-                  22
-                </div>
-                {/* Wick */}
-                <div className="absolute left-1/2 -translate-x-1/2 w-[1.5px] h-2" style={{ top: -42, background: "hsl(0 0% 15%)" }} />
-                {/* Number candle flame */}
-                <motion.div
-                  className="absolute left-1/2 -translate-x-1/2 w-3 h-4 rounded-full"
-                  style={{
-                    top: -52,
-                    background: "radial-gradient(circle, hsl(48 100% 80%), hsl(15 95% 55%))",
-                    boxShadow: "0 0 18px hsl(45 100% 60%), 0 0 28px hsl(20 95% 55% / 0.6)",
-                  }}
-                  animate={{ scale: [1, 1.25, 0.92, 1.2, 1], opacity: [0.85, 1, 0.92, 1, 0.85], rotate: [-3, 3, -1, 2, -3] }}
-                  transition={{ duration: 0.55, repeat: Infinity }}
-                />
-                {/* sparkles around 22 candle */}
-                {[
-                  { left: "30%", delay: 0 },
-                  { left: "70%", delay: 0.5 },
-                  { left: "50%", delay: 1.0 },
-                ].map((s, i) => (
-                  <motion.div
-                    key={i}
-                    className="absolute text-[10px] pointer-events-none"
-                    style={{ top: -62, left: s.left, color: "hsl(330 90% 80%)", textShadow: "0 0 6px hsl(330 90% 60%)" }}
-                    animate={{ opacity: [0, 1, 0], scale: [0.5, 1.3, 0.5], y: [0, -6, -12] }}
-                    transition={{ duration: 1.8, repeat: Infinity, delay: s.delay }}
-                  >✦</motion.div>
-                ))}
                 <div className="absolute -top-1 left-1"><Bow colorIndex={0} size={20} /></div>
                 <div className="absolute -top-1 right-1"><Bow colorIndex={1} size={20} /></div>
               </div>
