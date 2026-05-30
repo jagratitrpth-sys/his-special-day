@@ -1,74 +1,41 @@
-# Welcome to your Lovable project
+# His Special Day 🎉
 
-## Project info
+A highly interactive, personalized digital birthday celebration web application. Designed as a romantic and immersive digital gift, this project combines heartfelt messages with engaging mini-interactions, beautiful animations, and an elegant visual aesthetic. 
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## 🚀 Features
 
-## How can I edit this code?
+* **Interactive Unwrapping:** A starry "Happy Birthday Darling" home screen featuring a central gift box that the user can tap to unwrap, revealing a hidden navigation menu.
+* **Dedicated Music Page:** A "Song For You" section that integrates an embedded YouTube player with beautifully formatted, synchronized lyrics on a starry background.
+* **Live Countdown:** A custom countdown timer tracking the exact days, hours, minutes, and seconds remaining until the special date (May 29th, 2026).
+* **Virtual Affection:** A charming "Virtual Hugs & Kisses" page featuring a 2D avatar and interactive buttons to send affection, complete with active React state counters.
+* **Interactive Cake Cutting:** A virtual birthday cake component that allows the user to click a glowing slice to physically "take a bite" out of it.
+* **Digital Gift Gallery:** A clean, grid-based layout presenting a collection of digital gifts with rounded borders, including a bouquet, balloons, and secret messages.
+* **Immersive Visual Design:** A cohesive, animated starry night sky background with floating light particles, elegant cursive typography, and a global "Play Music" audio toggle.
 
-There are several ways of editing your application.
+## 🛠️ Tech Stack
 
-**Use Lovable**
+**Frontend**
+* React.js
+* JavaScript (ES6+) / JSX
+* Custom CSS (particle animations, hover states, component-scoped styling)
+* Responsive design utilizing Flexbox/Grid for layout architecture
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+**Media & Integration**
+* YouTube Iframe API (for background/embedded music)
+* Hosted custom images and SVG graphics
 
-Changes made via Lovable will be committed automatically to this repo.
+## 📂 Project Structure
 
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
-<img width="1920" height="1020" alt="Screenshot 2026-05-07 184033" src="https://github.com/user-attachments/assets/5c6f1eda-42a4-42a5-9cd8-14f4b3450d12" />
+```text
+his-special-day/
+│
+├── public/                 # Static assets (index.html, favicon, global media)
+├── src/                    
+│   ├── assets/             # Images, graphics, and background assets
+│   ├── components/         # Reusable React components (Avatar, Cake, Gift Cards)
+│   ├── pages/              # Main route views (Countdown, Music, Digital Gifts)
+│   ├── styles/             # CSS files for animations, starry background, typography
+│   ├── App.jsx             # Main application component and routing logic
+│   └── main.jsx            # React DOM entry point
+├── package.json            # Project dependencies and build scripts
+└── README.md               # Project documentation
