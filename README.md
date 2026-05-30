@@ -39,3 +39,9 @@ his-special-day/
 │   └── main.jsx            # React DOM entry point
 ├── package.json            # Project dependencies and build scripts
 └── README.md               # Project documentation
+
+
+```
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/6b7e794e-21d9-4e1c-b195-5b5da9527ef3" />
+
